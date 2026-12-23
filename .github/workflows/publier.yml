@@ -1,0 +1,50 @@
+name: APK et site
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publier
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Déballer l'archive si elle est à la racine
+        run: |
+          if [ -f compagnon-jdr.zip ]; then unzip -qo compagnon-jdr.zip; fi
+          test -d android && test -d web
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compiler l'APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../compagnon-jdr.apk
+      - name: Publier l'APK dans Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" compagnon-jdr.apk --title "Compagnon JDR ${{ github.run_number }}" --notes "Télécharge compagnon-jdr.apk sur ton téléphone Android et ouvre-le."
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          if [ -f compagnon-jdr.zip ]; then unzip -qo compagnon-jdr.zip; fi
+          test -d web
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: pages
+        uses: actions/deploy-pages@v5

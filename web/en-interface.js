@@ -1,0 +1,1018 @@
+/* English interface: French|English pairs, then sentence patterns */
+const EN_UI = `Joueur|Player
+Maître du jeu|Game Master
+MJ|GM
+Compagnon|Tabletop
+de table|companion
+Fiches, sorts, combats et campagne. Compatible 5e, règles 2014.|Sheets, spells, combat and campaign. 5E compatible, 2014 rules.
+Ma fiche, mon tour, mes sorts, mon sac|My sheet, my turn, my spells, my bag
+Combat, bestiaire, campagne, outils|Combat, bestiary, campaign, tools
+Tu as reçu un code de table ?|Got a table code?
+Rejoindre|Join
+Essayer avec un exemple|Try with an example
+Restaurer une sauvegarde|Restore a backup
+Tout s'enregistre sur cet appareil, sans compte.|Everything is saved on this device, no account needed.
+Code de table|Table code
+Fiche|Sheet
+Mon tour|My turn
+Sorts|Spells
+Sac|Bag
+Groupe|Party
+Combat|Combat
+Bestiaire|Bestiary
+Campagne|Campaign
+Outils|Tools
+Local|Local
+En ligne|Online
+Connexion…|Connecting…
+Erreur|Error
+Menu|Menu
+Aide de jeu|Rules help
+Lancer des dés|Roll dice
+Sections|Sections
+Fermer|Close
+Portrait : ajouter ou changer|Portrait: add or change
++ Photo|+ Photo
+CA|AC
+Dégâts, soins|Damage, healing
+Initiative|Initiative
+Vitesse|Speed
+Perc. passive|Passive Perc.
+Maîtrise|Proficiency
+État|Condition
+Inspiration|Inspiration
+Modifier|Edit
+Caractéristiques|Abilities
+Compétences|Skills
+Attaques|Attacks
+Ressources|Resources
+Capacités|Features
+Capacité|Feature
+Notes|Notes
+Désav.|Disadv.
+Normal|Normal
+Avant.|Adv.
+Prochain jet|Next roll
+Force|Strength
+Dextérité|Dexterity
+Constitution|Constitution
+Intelligence|Intelligence
+Sagesse|Wisdom
+Charisme|Charisma
+FOR|STR
+SAG|WIS
+FOR, expertise|STR, expertise
+SAG, expertise|WIS, expertise
+DEX, désavantage|DEX, disadvantage
+DEX, expertise, désavantage|DEX, expertise, disadvantage
+Acrobaties|Acrobatics
+Arcanes|Arcana
+Athlétisme|Athletics
+Discrétion|Stealth
+Dressage|Animal Handling
+Escamotage|Sleight of Hand
+Histoire|History
+Intimidation|Intimidation
+Intuition|Insight
+Investigation|Investigation
+Médecine|Medicine
+Nature|Nature
+Perception|Perception
+Persuasion|Persuasion
+Religion|Religion
+Représentation|Performance
+Survie|Survival
+Tromperie|Deception
+Arme|Weapon
+Dégâts|Damage
+Aucune arme pour l'instant.|No weapon yet.
+Dés de vie|Hit dice
+Illimité|Unlimited
+Repos court|Short rest
+Repos long|Long rest
+Traits de race|Racial traits
+Vision dans le noir.|Darkvision.
+Langues et maîtrises|Languages and proficiencies
+Notes du personnage|Character notes
+Historique, objectifs, liens…|Background, goals, bonds…
+Action|Action
+Bonus|Bonus
+Action bonus|Bonus action
+Réaction|Reaction
+Gratuit|Free
+Permanent|Passive
+Action.|Action.
+Action bonus.|Bonus action.
+Réaction.|Reaction.
+Gratuit.|Free.
+Utiliser|Use
+Disponible : dépenser|Available: spend
+Dépensé : rendre|Spent: restore
+À 0 PV : jet contre la mort au début de ton tour|At 0 HP: death save at the start of your turn
+Lancer le jet contre la mort|Roll the death save
+Stable, inconscient à 0 PV.|Stable, unconscious at 0 HP.
+prête|ready
+utilisée|used
+à bouger|to move
+Fin de mon tour|End my turn
+Nouveau tour|New turn
+Lancer l'initiative|Roll initiative
+À toi de jouer !|Your turn!
+Que veux-tu faire ?|What do you want to do?
+Tout|All
+Tous|All
+Toutes|All
+Frapper|Strike
+Soigner|Heal
+Protéger|Protect
+Contrôler|Control
+Bouger|Move
+Explorer|Explore
+Invoquer|Summon
+Disponible|Available
+Utilisée|Used
+Actions que tout le monde peut faire|Actions anyone can take
+Toujours possible|Always possible
+Tes états donnent un désavantage à tes attaques, déjà appliqué.|Your conditions give disadvantage on your attacks, already applied.
+Tes états donnent l'avantage à tes attaques, déjà appliqué.|Your conditions give advantage on your attacks, already applied.
+Voir|View
+Voir le sort|View the spell
+Entre en rage avec ton action bonus avant de frapper.|Rage with your bonus action before you strike.
+Plus d'emplacements : tes sorts mineurs restent illimités.|No slots left: your cantrips are still unlimited.
+conc.|conc.
+Ajouter|Add
+Arrêter|Stop
+Sorts mineurs|Cantrips
+Ton grimoire est vide. Choisis tes sorts dans la liste de ta classe.|Your spellbook is empty. Pick spells from your class list.
+Choisir mes sorts|Choose my spells
+1 action|1 action
+concentration|concentration
+rituel|ritual
+Objet|Item
+Platine|Platinum
+Or|Gold
+Électr.|Electr.
+Électrum|Electrum
+Argent|Silver
+Cuivre|Copper
+Potions|Potions
+Équipement|Gear
+Boire|Drink
+Un de moins|One less
+Un de plus|One more
+Avec bouclier.|With shield.
+Lié.|Attuned.
+Contient tous mes sorts.|Holds all my spells.
+Grimoire|Spellbook
+Inviter|Invite
+Code|Code
+Personnages|Characters
+(toi)|(you)
+Inviter des joueurs|Invite players
+Personne pour l'instant. Partage le code de table : les fiches de tes joueurs apparaîtront ici.|No one yet. Share the table code: your players' sheets will show up here.
+Tout le groupe|Whole party
+Donner des PX|Give XP
+Jet de groupe|Group check
+Ce que vous savez|What you know
+Derniers jets|Latest rolls
+Aucun jet pour l'instant.|No rolls yet.
+Quête|Quest
+PNJ|NPC
+Lieu|Place
+Note|Note
+Quêtes|Quests
+Lieux|Places
+Rumeur|Rumor
+En cours|In progress
+Réussie|Completed
+Échouée|Failed
+Allié|Ally
+Amical|Friendly
+Neutre|Neutral
+Méfiant|Wary
+Hostile|Hostile
+Mort|Dead
+Indemne|Unhurt
+Blessé|Hurt
+Mal en point|Badly hurt
+Au bord de la mort|Near death
+Hors de combat|Down
+Prêt à commencer|Ready to start
+Aucun combat en cours|No fight in progress
+Commencer le combat|Start the fight
+Tour précédent|Previous turn
+Tour suivant|Next turn
+Terminer|End
+Vider|Clear
+caché|hidden
+concentré|concentrating
+Ajoute ton groupe et des créatures pour lancer un combat.|Add your party and some creatures to start a fight.
+Ajouter tout le groupe|Add the whole party
+Choisir des monstres|Choose monsters
+Des personnages n'ont pas encore lancé l'initiative.|Some characters haven't rolled initiative yet.
+Lancer pour eux|Roll for them
+Créer|Create
+Chercher une créature|Search a creature
+Famille|Family
+Toutes les familles|All families
+Aberration|Aberration
+Bête|Beast
+Céleste|Celestial
+Créature artificielle|Construct
+Dragon|Dragon
+Élémentaire|Elemental
+Fée|Fey
+Fiélon|Fiend
+Géant|Giant
+Humanoïde|Humanoid
+Mort-vivant|Undead
+Monstruosité|Monstrosity
+Plante|Plant
+Vase|Ooze
+FP 0 à 1/2|CR 0 to 1/2
+1 à 2|1 to 2
+3 à 5|3 to 5
+6 à 10|6 to 10
+11 et plus|11 and up
+Aucune créature trouvée.|No creature found.
+Envoyer au combat|Send to combat
+Ajoute des personnages pour évaluer|Add characters to rate it
+Changer la météo|Change the weather
+Modifier la campagne|Edit the campaign
+Visible|Visible
+Secret|Secret
+Sans titre|Untitled
+Rien de noté. Commence par la quête en cours ou un PNJ. Tu choisis ensuite ce que les joueurs voient.|Nothing yet. Start with the current quest or an NPC, then choose what players can see.
+De quoi improviser sans quitter la table|Everything you need to improvise at the table
+Improviser|Improvise
+Un PNJ|An NPC
+Une taverne|A tavern
+Un lieu|A place
+Une complication|A complication
+Une météo|Weather
+Garder|Keep
+Noms|Names
+Peuple|People
+Tirer six noms|Roll six names
+Trésors|Treasure
+FP du vaincu|Defeated CR
+0 à 3|0 to 3
+4 à 8|4 to 8
+9 à 14|9 to 14
+15 et plus|15 and up
+Modifié pour droits d'auteur|Changed for copyright reasons
+Nom modifié pour droits d'auteur|Renamed for copyright reasons
+Type|Type
+Sur une créature|On a creature
+Trésor de repaire|Hoard
+Tirer le trésor|Roll the treasure
+Objets magiques|Magic items
+Objet magique|Magic item
+Choisir un DD|Choosing a DC
+Très facile|Very easy
+Facile|Easy
+Moyen|Medium
+Difficile|Hard
+Très difficile|Very hard
+Presque impossible|Nearly impossible
+Dégâts improvisés|Improvised damage
+Gênant|Setback
+Dangereux|Dangerous
+Mortel|Deadly
+Table|Table
+Règles et états|Rules and conditions
+Tous les sorts|All spells
+Tes jets|Your rolls
+Cacher mes jets aux joueurs|Hide my rolls from players
+Aucun|None
+Aucune|None
+Nom|Name
+Race|Race
+Classe|Class
+Niveau|Level
+Nom de la race|Race name
+Base|Base
+Autres|Other
+Total|Total
+Tableau 15-14-13-12-10-8|Array 15-14-13-12-10-8
+Lancer 4d6|Roll 4d6
+Autres : dons, améliorations de niveau 4, 8, 12, objets.|Other: feats, improvements at levels 4, 8, 12, items.
+Points de vie|Hit points
+Maximum|Maximum
+Armure|Armor
+Portée|Worn
+Bouclier (+2)|Shield (+2)
+Autre bonus de CA|Other AC bonus
+Compétences maîtrisées|Skill proficiencies
+Une touche : maîtrise. Deux : expertise.|One tap: proficiency. Two: expertise.
+Plus de réglages|More settings
+Sauvegardes maîtrisées en plus de la classe|Save proficiencies beyond your class
+Historique|Background
+Alignement|Alignment
+Expérience|Experience
+Vitesse imposée (m)|Fixed speed (in meters)
+Emplacements de sorts en plus, par niveau (multiclassage, objets)|Extra spell slots, by level (multiclassing, items)
+Supprimer ce personnage|Delete this character
+Terminé|Done
+Changer la photo|Change the photo
+Défense sans armure (CON)|Unarmored Defense (CON)
+Défense sans armure (SAG)|Unarmored Defense (WIS)
+Armure de mage / draconique|Mage armor / draconic
+Matelassée|Padded
+Cuir|Leather
+Cuir clouté|Studded leather
+Peaux|Hide
+Chemise de mailles|Chain shirt
+Écailles|Scale mail
+Cuirasse|Breastplate
+Demi-plate|Half plate
+Broigne|Ring mail
+Cotte de mailles|Chain mail
+Clibanion|Splint
+Harnois|Plate
+Supprimer ?|Delete?
+Supprimer|Delete
+Combien ?|How much?
+Nombre de points|Number of points
+Soins|Healing
+Dégâts, moitié|Damage, half
+PV temporaires|Temporary HP
+Moitié : résistance ou sauvegarde réussie. Les PV temporaires partent en premier.|Half: resistance or successful save. Temporary HP go first.
+Moitié : résistance ou sauvegarde réussie. Les PV temporaires partent en premier. Des dégâts déclencheront une sauvegarde de concentration.|Half: resistance or successful save. Temporary HP go first. Damage will trigger a concentration save.
+Remettre au maximum|Set to maximum
+Mettre à 0|Set to 0
+Épuisement|Exhaustion
+À terre|Prone
+Agrippé|Grappled
+Assourdi|Deafened
+Aveuglé|Blinded
+Charmé|Charmed
+Effrayé|Frightened
+Empoisonné|Poisoned
+Entravé|Restrained
+Étourdi|Stunned
+Inconscient|Unconscious
+Incapable d'agir|Incapacitated
+Invisible|Invisible
+Paralysé|Paralyzed
+Pétrifié|Petrified
+Désavantage à tes attaques. Avantage contre toi au contact, désavantage à distance. Se relever coûte la moitié de ta vitesse.|Disadvantage on your attacks. Advantage against you in melee, disadvantage at range. Standing up costs half your speed.
+Vitesse 0. S'échapper : action, Athlétisme ou Acrobaties contre l'Athlétisme de l'adversaire.|Speed 0. To escape: action, Athletics or Acrobatics against the opponent's Athletics.
+Tu n'entends rien.|You can't hear anything.
+Désavantage à tes attaques, avantage contre toi. Tu rates tout test qui demande la vue.|Disadvantage on your attacks, advantage against you. You fail any check that needs sight.
+Tu ne peux pas attaquer qui te charme. Avantage à ses tests sociaux sur toi.|You can't attack your charmer, who has advantage on social checks with you.
+Désavantage à tes attaques et tests tant que tu vois la source. Tu ne peux pas t'en approcher.|Disadvantage on your attacks and checks while you can see the source. You can't move closer to it.
+Désavantage à tes attaques et tests.|Disadvantage on your attacks and checks.
+Vitesse 0. Désavantage à tes attaques et sauvegardes de DEX, avantage contre toi.|Speed 0. Disadvantage on your attacks and DEX saves, advantage against you.
+Ni action, ni réaction, ni mouvement. Échec d'office en FOR et DEX. Avantage contre toi.|No action, reaction or movement. Automatic failure on STR and DEX saves. Advantage against you.
+À terre, sans action. Avantage contre toi, et tout coup au contact est critique. Échec d'office en FOR et DEX.|Prone, no actions. Advantage against you, and every melee hit is critical. Automatic failure on STR and DEX saves.
+Ni action ni réaction.|No action or reaction.
+Avantage à tes attaques, désavantage contre toi.|Advantage on your attacks, disadvantage against you.
+Ni action ni mouvement. Échec d'office en FOR et DEX. Avantage contre toi, et tout coup au contact est critique.|No action or movement. Automatic failure on STR and DEX saves. Advantage against you, and every melee hit is critical.
+Transformé en pierre, sans action. Résistance à tous les dégâts, avantage contre toi.|Turned to stone, no actions. Resistance to all damage, advantage against you.
+Aucun effet.|No effect.
+Désavantage aux tests de caractéristique.|Disadvantage on ability checks.
+Et vitesse divisée par deux.|And speed halved.
+Et désavantage aux attaques et sauvegardes.|And disadvantage on attacks and saves.
+Et maximum de PV divisé par deux.|And maximum HP halved.
+Et vitesse réduite à 0.|And speed reduced to 0.
+Mort.|Death.
+Ajouter une arme|Add a weapon
+Arme personnalisée|Custom weapon
+Bâton|Quarterstaff
+Dague|Dagger
+Gourdin|Club
+Hachette|Handaxe
+Javeline|Javelin
+Lance|Spear
+Marteau léger|Light hammer
+Masse d'armes|Mace
+Massue|Greatclub
+Serpe|Sickle
+Arbalète légère|Light crossbow
+Arc court|Shortbow
+Fronde|Sling
+Fléchette|Dart
+Cimeterre|Scimitar
+Coutille|Glaive
+Épée à deux mains|Greatsword
+Épée courte|Shortsword
+Épée longue|Longsword
+Fléau|Flail
+Fouet|Whip
+Hache à deux mains|Greataxe
+Hache d'armes|Battleaxe
+Hallebarde|Halberd
+Lance d'arçon|Lance
+Maillet d'armes|Maul
+Marteau de guerre|Warhammer
+Morgenstern|Morningstar
+Pic de guerre|War pick
+Pique|Pike
+Rapière|Rapier
+Trident|Trident
+Arbalète de poing|Hand crossbow
+Arbalète lourde|Heavy crossbow
+Arc long|Longbow
+Mains nues|Unarmed strike
+Filet|Net
+Sarbacane|Blowgun
+Dés de dégâts|Damage dice
+Propriétés|Properties
+Bonus magique|Magic bonus
+Caractéristique|Ability
+Automatique|Automatic
+Bonus au toucher|Attack bonus
+Bonus aux dégâts|Damage bonus
+Je ne maîtrise pas cette arme|I'm not proficient with this weapon
+Retirer|Remove
+Nouvelle capacité|New feature
+Don, trait de sous-classe, pouvoir d'objet : tout ce que tu veux suivre.|Feat, subclass trait, item power: anything you want to track.
+Effet|Effect
+Pas du chasseur|Hunter's step
+Utilisations (0 : illimité)|Uses (0: unlimited)
+Utilisations|Uses
+Revient au|Returns on
+Au moins une heure de calme. Les capacités de repos court reviennent quand tu valides.|At least one quiet hour. Short-rest features return when you confirm.
+Au moins une heure de calme. Les capacités de repos court et les emplacements de pacte reviennent quand tu valides.|At least one quiet hour. Short-rest features and pact slots return when you confirm.
+Terminer le repos|End the rest
+Choisir des sorts|Choose spells
+Chercher un sort|Search a spell
+Liste|List
+Toutes les classes|All classes
+Mineurs|Cantrips
+École|School
+Critère|Criterion
+Abjuration|Abjuration
+Divination|Divination
+Enchantement|Enchantment
+Évocation|Evocation
+Illusion|Illusion
+Invocation|Conjuration
+Nécromancie|Necromancy
+Transmutation|Transmutation
+Incantation longue|Long casting
+Avec concentration|With concentration
+Sans concentration|Without concentration
+Rituel|Ritual
+Pour frapper|To strike
+Pour soigner|To heal
+Pour protéger|To protect
+Pour contrôler|To control
+Pour bouger|To move
+Pour invoquer|To summon
+mineur|cantrip
+Créer un sort personnel|Create a custom spell
+Aucun sort trouvé. Essaie une autre liste ou un autre niveau.|No spell found. Try another list or level.
+Sort mineur|Cantrip
+Concentration|Concentration
+Instantanée|Instantaneous
+Permanente|Permanent
+Spéciale|Special
+Variable|Varies
+Personnelle|Self
+Contact|Touch
+Illimitée|Unlimited
+Vue|Sight
+, moitié des dégâts si réussie|, half damage on a success
+Avec quel emplacement ?|Which slot?
+Utiliser l'arcanum|Use the arcanum
+Plus d'emplacement disponible|No slot available
+Lancer, sans coût|Cast, no cost
+En rituel : 10 min de plus, sans emplacement|As a ritual: 10 more minutes, no slot
+Composante matérielle coûteuse.|Costly material component.
+Texte complet sur AideDD|Full text on AideDD
+Compléter ce sort|Fill in this spell
+Retirer de ma liste|Remove from my list
+Ajouter à mes sorts|Add to my spells
+Sort personnel|Custom spell
+Compléter le sort|Fill in the spell
+Pour les sorts hors SRD (autres livres, créations maison).|For spells outside the SRD (other books, homebrew).
+Hors SRD : complète la portée, les dés et l'effet.|Outside the SRD: fill in range, dice and effect.
+Temps|Time
+Plus long|Longer
+Durée|Duration
+But|Purpose
+Jet|Roll
+Attaque de sort|Spell attack
+Dés|Dice
+3d8 feu|3d8 fire
+Par niveau en plus|Per extra level
+Ajouter un objet|Add an item
+Parcourir les objets magiques|Browse magic items
+Autre objet|Other item
+Effet ou description|Effect or description
+Description|Description
+Quantité|Quantity
+Soin (si potion)|Healing (if potion)
+Soin|Healing
+Poids (kg)|Weight (kg)
+Lié à moi (harmonisation, 3 objets maximum)|Attuned to me (3 items at most)
+En donner un à|Give one to
+Bourse|Purse
+1 pp = 10 po. 1 po = 2 pe = 10 pa = 100 pc.|1 pp = 10 gp. 1 gp = 2 ep = 10 sp = 100 cp.
+Moitié|Half
+Touche un dé|Tap a die
+Lancer|Roll
+d20 avec avantage|d20 with advantage
+d20 avec désavantage|d20 with disadvantage
+Actions|Actions
+États|Conditions
+Règles|Rules
+Chercher : esquiver, concentration…|Search: dodge, concentration…
+Chercher dans l'aide|Search the help
+Rien trouvé.|Nothing found.
+Changer, créer ou copier depuis une autre table|Switch, create or copy from another table
+Sauvegarder dans un fichier|Save to a file
+Toutes tes tables et tous tes personnages|All your tables and characters
+Depuis un fichier ou un texte collé|From a file or pasted text
+Mentions|Credits
+L'enregistrement automatique est bloqué ici. Sauvegarde dans un fichier avant de fermer.|Automatic saving is blocked here. Save to a file before you close.
+Sur cet appareil|On this device
+Table en ligne|Table online
+Table de jeu|Game table
+Code à donner aux autres|Code to give the others
+Copier le code|Copy the code
+Arrêter le partage|Stop sharing
+Partager cette table|Share this table
+Pour l'instant, tout reste sur cet appareil.|For now, everything stays on this device.
+Tu obtiens un code. Chacun voit alors les fiches des autres, les PV, les états et l'ordre du combat en direct.|You get a code. Everyone then sees each other's sheets, HP, conditions and combat order live.
+Version Claude : les autres ouvrent cette même page, invités comme Éditeurs depuis Partager, puis entrent ce code. L'APK et le site ont leur propre synchro et ne communiquent pas avec cette version.|Claude version: the others open this same page, invited as Editors from Share, then enter this code. The APK and the website have their own sync and don't talk to this version.
+Les autres entrent ce code sur leur appareil. Les échanges sont chiffrés avec le code et passent par des relais publics gratuits. Quiconque a le code peut modifier les fiches.|The others enter this code on their device. Exchanges are encrypted with the code and go through free public relays. Anyone with the code can edit the sheets.
+Nom de la table|Table name
+Rejoindre une table|Join a table
+Mes tables|My tables
+Nouvelle table|New table
+Créer un personnage|Create a character
+Importer d'AideDD (XML)|Import from AideDD (XML)
+Copier depuis une autre table|Copy from another table
+Ajouter un personnage|Add a character
+Créer une fiche|Create a sheet
+Tes joueurs peuvent aussi créer ou importer la leur depuis leur appareil.|Your players can also create or import theirs from their own device.
+Sans nom|Unnamed
+Qui joues-tu ?|Who do you play?
+Crée ton personnage, importe-le d'AideDD, ou reprends-en un déjà présent à la table.|Create your character, import it from AideDD, or take over one already at the table.
+Choisir un personnage|Choose a character
+Restaurer|Restore
+Tes données actuelles sont gardées. Pour une même fiche, la version la plus récente l'emporte.|Your current data is kept. For the same sheet, the most recent version wins.
+Fichier de sauvegarde (.json)|Backup file (.json)
+Ou colle le texte de la sauvegarde|Or paste the backup text
+Restaurer le texte collé|Restore the pasted text
+Copie de sauvegarde|Backup copy
+Le téléchargement n'est pas disponible ici. Copie ce texte et garde-le dans une note.|Downloading isn't available here. Copy this text and keep it in a note.
+Copier|Copy
+Ajouter au combat|Add to combat
+Créatures du SRD ou les tiennes|SRD creatures or your own
+Ouvrir le bestiaire|Open the bestiary
+Combattant rapide|Quick combatant
+Garde du pont|Bridge guard
+PV|HP
+Bonus init.|Init. bonus
+C'est son tour|It's their turn
+Retirer du combat|Remove from combat
+Caché aux joueurs|Hidden from players
+Valider|Confirm
+Terminer le combat|End the fight
+Aucune créature vaincue.|No creature defeated.
+Terminer sans PX|End without XP
+Continuer le combat|Keep fighting
+Nouvelle créature|New creature
+Dessin|Drawing
+Chef des écorcheurs|Flayer chief
+FP|CR
+Traits|Traits
+Attaques, une par ligne|Attacks, one per line
+Hache ~ +5 ~ 1d12+3 tranchants ~ allonge 1,50 m|Axe ~ +5 ~ 1d12+3 slashing ~ reach 5 ft
+Format : nom ~ bonus ou DD ~ dégâts ~ note.|Format: name ~ bonus or DC ~ damage ~ note.
+Ajouter à la rencontre|Add to the encounter
+Au combat|To combat
+Fiche complète sur AideDD|Full stat block on AideDD
+Fiche courte : le SRD détaille ses attaques, à lire sur AideDD.|Short entry: its attacks are detailed in the SRD, readable on AideDD.
+Changer l'image|Change the image
+Mettre une image|Add an image
+Titre|Title
+Attitude|Attitude
+Visible par les joueurs|Visible to players
+Secret du MJ, jamais partagé|GM secret, never shared
+Pas encore de détails.|No details yet.
+Jour|Day
+Heure|Hour
+Météo|Weather
+À chacun|To each
+À partager|To split
+Test|Check
+DD|DC
+Lancer pour tous|Roll for everyone
+réussi|success
+raté|failure
+Image|Image
+Aucune photo pour l'instant : l'appli affiche un dessin.|No photo yet: the app shows a drawing.
+Choisir une image (JPG, PNG, WebP)|Choose an image (JPG, PNG, WebP)
+Remplacer par une autre image|Replace with another image
+Montrer cette image aux joueurs|Show this image to players
+Retirer l'image|Remove the image
+Tu pourras recadrer avant d'enregistrer. La photo est partagée avec la table.|You can crop before saving. The photo is shared with the table.
+Tu pourras recadrer avant d'enregistrer. Elle reste chez toi tant que tu ne la montres pas.|You can crop before saving. It stays with you until you show it.
+Image actuelle|Current image
+Recadrer|Crop
+Glisse pour déplacer, pince ou utilise la réglette pour zoomer.|Drag to move, pinch or use the slider to zoom.
+Zone de recadrage|Crop area
+Tourner|Rotate
+Enregistrer|Save
+Importer d'AideDD|Import from AideDD
+Sur AideDD, ouvre ton personnage dans le Character Builder et enregistre-le en local : tu obtiens un fichier XML.|On AideDD, open your character in the Character Builder and save it locally: you get an XML file.
+Fichier XML|XML file
+Ou colle son contenu|Or paste its content
+Lire le texte collé|Read the pasted text
+Règles 2014. Le format du créateur 2024 n'est pas garanti.|2014 rules. The 2024 creator's format may not work.
+À vérifier|To check
+Tout a été reconnu.|Everything was recognized.
+Créer ce personnage|Create this character
+Ou mettre à jour un personnage (garde ses PV actuels, son sac, son or et sa photo)|Or update a character (keeps current HP, bag, gold and photo)
+Chercher un objet|Search an item
+Chercher un objet magique|Search a magic item
+Rareté|Rarity
+Catégorie|Category
+Commun|Common
+Peu commun|Uncommon
+Rare|Rare
+Très rare|Very rare
+Légendaire|Legendary
+Potion|Potion
+Parchemin|Scroll
+Objet merveilleux|Wondrous item
+Anneau|Ring
+Baguette|Wand
+Harmonisation|Attunement
+harmonisation|attunement
+Mettre dans le sac de|Put in the bag of
+Aucun objet trouvé.|No item found.
+Attaquer|Attack
+Lancer un sort|Cast a spell
+Se désengager|Disengage
+Esquiver|Dodge
+Aider|Help
+Foncer|Dash
+Se cacher|Hide
+Se tenir prêt|Ready
+Chercher|Search
+Utiliser un objet|Use an object
+Agripper|Grapple
+Bousculer|Shove
+Stabiliser|Stabilize
+Attaque à deux armes|Two-weapon fighting
+Attaque d'opportunité|Opportunity attack
+Interagir avec un objet|Interact with an object
+Parler|Talk
+Tu veux blesser quelqu'un.|You want to hurt someone.
+Un jet d'attaque avec une arme. Certaines classes en font plusieurs.|One attack roll with a weapon. Some classes make several.
+Le sort demande 1 action.|The spell takes 1 action.
+Dépense un emplacement, sauf pour un sort mineur.|Spends a slot, except for a cantrip.
+Tu es au contact et veux partir sans danger.|You are in melee and want to leave safely.
+Ton déplacement ne provoque pas d'attaque d'opportunité ce tour.|Your movement provokes no opportunity attacks this turn.
+Tu es ciblé et dois tenir.|You are being targeted and must hold.
+Désavantage aux attaques contre toi, avantage à tes sauvegardes de DEX, jusqu'à ton prochain tour.|Disadvantage on attacks against you, advantage on your DEX saves, until your next turn.
+Un allié tente quelque chose de difficile.|An ally is trying something hard.
+Avantage à son prochain test, ou à sa prochaine attaque contre un ennemi à 1,50 m de toi.|Advantage on their next check, or on their next attack against an enemy within 5 ft of you.
+Tu es trop loin.|You are too far away.
+Ta vitesse est doublée pour ce tour.|Your speed is doubled this turn.
+Personne ne te voit clairement.|No one can see you clearly.
+Test de Discrétion contre la Perception passive. Réussi : avantage à ta prochaine attaque.|Stealth check against passive Perception. Success: advantage on your next attack.
+Le bon moment n'est pas encore là.|The right moment isn't here yet.
+Choisis un déclencheur. Tu agis avec ta réaction quand il arrive. Un sort préparé ainsi demande la concentration.|Choose a trigger. You act with your reaction when it happens. A spell readied this way takes concentration.
+Tu soupçonnes un piège, un ennemi caché ou un passage.|You suspect a trap, a hidden enemy or a passage.
+Test de Perception ou d'Investigation.|Perception or Investigation check.
+Boire une potion, allumer une torche, actionner un levier.|Drink a potion, light a torch, pull a lever.
+Un objet dont l'usage demande ton action.|An object that takes your action to use.
+Tu veux immobiliser un ennemi.|You want to hold an enemy.
+Remplace une attaque. Ton Athlétisme contre son Athlétisme ou ses Acrobaties : sa vitesse tombe à 0.|Replaces one attack. Your Athletics against their Athletics or Acrobatics: their speed drops to 0.
+Il est près du vide, ou tu veux le mettre à terre.|They are near a ledge, or you want them prone.
+Remplace une attaque. Même opposition : à terre, ou repoussé de 1,50 m.|Replaces one attack. Same contest: prone, or pushed 5 ft.
+Un allié est à 0 PV.|An ally is at 0 HP.
+Test de Médecine DD 10. Réussi : il ne risque plus de mourir.|Medicine check DC 10. Success: they are no longer dying.
+Tu as une idée.|You have an idea.
+Décris-la : le MJ choisit le test.|Describe it: the GM picks the check.
+Tu tiens deux armes légères et tu viens d'attaquer.|You hold two light weapons and just attacked.
+Une attaque avec l'autre main, sans ajouter ton modificateur aux dégâts.|One attack with the other hand, without adding your modifier to damage.
+Un ennemi quitte ton contact sans se désengager.|An enemy leaves your reach without disengaging.
+Une attaque de corps à corps immédiate.|One immediate melee attack.
+Une fois par tour.|Once per turn.
+Dégainer, ouvrir une porte, ramasser une arme. Une deuxième interaction coûte l'action.|Draw, open a door, pick up a weapon. A second interaction costs your action.
+À tout moment.|Any time.
+Quelques mots, un cri, un geste.|A few words, a shout, a gesture.
+Avantage et désavantage|Advantage and disadvantage
+Lance deux d20, garde le meilleur avec l'avantage, le pire avec le désavantage. Les deux s'annulent, et ne se cumulent pas.|Roll two d20s, keep the best with advantage, the worst with disadvantage. They cancel out and don't stack.
+Coup critique|Critical hit
+20 naturel à l'attaque : touche toujours et lance les dés de dégâts deux fois. 1 naturel : rate toujours.|Natural 20 on an attack: always hits, and roll the damage dice twice. Natural 1: always misses.
+Un seul sort à la fois. Blessé : sauvegarde de CON, DD 10 ou la moitié des dégâts, au plus élevé. Un nouveau sort à concentration met fin au premier.|One spell at a time. When hurt: CON save, DC 10 or half the damage, whichever is higher. A new concentration spell ends the first.
+Sort en action bonus|Bonus action spell
+Si tu lances un sort en action bonus, le seul autre sort permis à ton tour est un sort mineur d'une action.|If you cast a spell as a bonus action, the only other spell you can cast on your turn is a 1-action cantrip.
+À 0 PV|At 0 HP
+Au début de ton tour, d20 : 10 ou plus est un succès. Trois succès, stable. Trois échecs, mort. 20 : tu reviens à 1 PV. 1 : deux échecs. Être blessé : un échec, deux si critique.|At the start of your turn, d20: 10 or more is a success. Three successes, stable. Three failures, dead. 20: back to 1 HP. 1: two failures. Taking damage: one failure, two if critical.
+Mort instantanée|Instant death
+Si les dégâts restants après 0 PV atteignent ton maximum de PV.|If the damage left over after 0 HP reaches your maximum HP.
+1 h. Dépense des dés de vie : dé + CON PV chacun.|1 h. Spend hit dice: die + CON HP each.
+8 h, un par 24 h. Tous les PV, tous les emplacements, la moitié des dés de vie, un niveau d'épuisement en moins.|8 h, once per 24 h. All HP, all slots, half your hit dice, one less level of exhaustion.
+Abri|Cover
+Partiel : +2 à la CA et aux sauvegardes de DEX. Aux trois quarts : +5. Total : impossible à cibler.|Half: +2 to AC and DEX saves. Three-quarters: +5. Total: can't be targeted.
+Terrain difficile|Difficult terrain
+Chaque mètre en coûte deux.|Every foot costs two.
+Chute|Falling
+1d6 par tranche de 3 m, 20d6 maximum. Tu atterris à terre.|1d6 per 10 ft, 20d6 at most. You land prone.
+Surprise|Surprise
+Les créatures surprises n'agissent pas au premier tour, et n'ont pas de réaction avant sa fin.|Surprised creatures don't act on their first turn, and have no reaction until it ends.
+Attaque à distance au contact|Ranged attack in melee
+Désavantage si un ennemi capable d'agir est à 1,50 m de toi.|Disadvantage if an enemy able to act is within 5 ft of you.
+DD courants|Common DCs
+Très facile 5, facile 10, moyen 15, difficile 20, très difficile 25, presque impossible 30.|Very easy 5, easy 10, medium 15, hard 20, very hard 25, nearly impossible 30.
+Perception passive|Passive Perception
+10 + modificateur de Perception. +5 avec l'avantage, -5 avec le désavantage.|10 + Perception modifier. +5 with advantage, -5 with disadvantage.
+Perdus en premier. Ils ne se cumulent pas : garde les plus élevés.|Lost first. They don't stack: keep the highest.
+Résistance et vulnérabilité|Resistance and vulnerability
+Moitié ou double des dégâts, après tous les autres calculs.|Half or double damage, after everything else.
+Donnée par le MJ. À dépenser pour avoir l'avantage sur un jet.|Given by the GM. Spend it to get advantage on a roll.
+Sauter|Jumping
+En longueur : ta valeur de Force en pieds, soit 30 cm par point, avec 3 m d'élan. Moitié sans élan.|Long jump: your Strength score in feet, with a 10 ft run-up. Half without.
+Avantage aux sauvegardes contre le poison, et résistance au poison.|Advantage on saves against poison, and resistance to poison.
+Vitesse non réduite par l'armure lourde.|Speed not reduced by heavy armor.
++1 PV par niveau (déjà compté dans le calcul proposé).|+1 HP per level (already counted).
+Maîtrise des armures légères et intermédiaires.|Proficiency with light and medium armor.
+Avantage contre le charme, et la magie ne peut pas t'endormir.|Advantage against charm, and magic can't put you to sleep.
+Transe : 4 h de repos remplacent 8 h de sommeil.|Trance: 4 h of rest replace 8 h of sleep.
+Un sort mineur de magicien, basé sur l'Intelligence.|One wizard cantrip, based on Intelligence.
+Vision dans le noir à 36 m, mais désavantage en plein soleil.|Darkvision out to 120 ft, but disadvantage in sunlight.
+Chanceux : relance les 1 naturels aux attaques, tests et sauvegardes.|Lucky: reroll natural 1s on attacks, checks and saves.
+Avantage contre la peur.|Advantage against fear.
+Tu traverses l'espace des créatures plus grandes et peux te cacher derrière elles.|You can move through larger creatures' spaces and hide behind them.
+Avantage et résistance contre le poison.|Advantage and resistance against poison.
+Résistance à l'élément de ton ascendance.|Resistance to your ancestry's element.
+Souffle|Breath weapon
+Zone de ton ascendance. DD 8 + CON + maîtrise, moitié si réussi. 2d6, puis 3d6 au niveau 6, 4d6 au 11, 5d6 au 16.|Area set by your ancestry. DC 8 + CON + proficiency, half on a success. 2d6, then 3d6 at level 6, 4d6 at 11, 5d6 at 16.
+Avantage aux sauvegardes d'INT, SAG et CHA contre la magie.|Advantage on INT, WIS and CHA saves against magic.
+Tu connais Illusion mineure.|You know Minor Illusion.
++1 à deux autres caractéristiques au choix : note-les dans la colonne Autres.|+1 to two other abilities of your choice: enter them in the Other column.
++1 à deux caractéristiques au choix : note-les dans la colonne Autres.|+1 to two abilities of your choice: enter them in the Other column.
+Une compétence et un don au choix.|One skill and one feat of your choice.
+Deux compétences au choix.|Two skills of your choice.
+Coup critique au corps à corps : un dé de dégâts d'arme en plus.|Melee critical: one extra weapon damage die.
+Endurance implacable|Relentless Endurance
+Quand tu tombes à 0 PV sans mourir sur le coup, reste à 1 PV.|When you drop to 0 HP without dying outright, stay at 1 HP.
+Résistance au feu.|Resistance to fire.
+Tu connais Thaumaturgie. Représailles infernales au niveau 3 et Ténèbres au niveau 5, une fois par repos long.|You know Thaumaturgy. Hellish Rebuke at level 3 and Darkness at level 5, once per long rest.
+Race maison : note tes bonus dans la colonne Autres.|Homebrew race: enter your bonuses in the Other column.
+Conduit divin|Channel Divinity
+Points de sorcellerie|Sorcery points
+Ki|Ki
+Imposition des mains (PV)|Lay on Hands (HP)
+Restauration arcanique|Arcane Recovery
+Coup de chance|Stroke of Luck
+Voie du berserker|Path of the Berserker
+Collège du savoir|College of Lore
+Domaine de la vie|Life Domain
+Cercle de la terre|Circle of the Land
+Lignée draconique|Draconic Bloodline
+Champion|Champion
+École d'évocation|School of Evocation
+Voie de la paume|Way of the Open Hand
+Le Fiélon|The Fiend
+Serment de dévotion|Oath of Devotion
+Chasseur|Hunter
+Voleur|Thief
+Potion de guérison supérieure|Potion of Greater Healing
+Antidote|Antitoxin
+Baie nourricière|Goodberry
+Trousse de soins|Healer's kit
+Feu grégeois|Alchemist's fire
+Eau bénite|Holy water
+Acide (fiole)|Acid (vial)
+Huile (flasque)|Oil (flask)
+Torche|Torch
+Rations (1 jour)|Rations (1 day)
+Corde en chanvre (15 m)|Hempen rope (50 ft)
+Corde en soie (15 m)|Silk rope (50 ft)
+Grappin|Grappling hook
+Outils de voleur|Thieves' tools
+Carreaux|Crossbow bolts
+Flèches|Arrows
+Gourde|Waterskin
+Sac de couchage|Bedroll
+Sac à dos|Backpack
+Parchemin de sort|Spell scroll
+Boire ou faire boire : 1 action.|Drink it or give it to someone: 1 action.
+1 action. Avantage aux sauvegardes contre le poison pendant 1 h.|1 action. Advantage on saves against poison for 1 h.
+1 action, 10 usages. Stabilise sans jet une créature à 0 PV.|1 action, 10 uses. Stabilizes a creature at 0 HP with no roll.
+1 action, jet à 6 m. 1d4 feu au début de chaque tour, DEX DD 10 pour éteindre.|1 action, thrown 20 ft. 1d4 fire at the start of each turn, DEX DC 10 to put out.
+1 action, jet à 6 m. 2d6 radiants aux fiélons et morts-vivants.|1 action, thrown 20 ft. 2d6 radiant to fiends and undead.
+1 action, jet à 6 m. 2d6 acide.|1 action, thrown 20 ft. 2d6 acid.
+1 action, jet à 6 m. +5 dégâts de feu si la cible prend feu dans la minute.|1 action, thrown 20 ft. +5 fire damage if the target catches fire within the minute.
+Lumière vive à 6 m pendant 1 h.|Bright light for 20 ft for 1 h.
+1 action. Rend 1 PV.|1 action. Restores 1 HP.
+DEX + maîtrise pour crocheter ou désamorcer.|DEX + proficiency to pick locks or disarm.
+Lance le sort sans emplacement s'il est sur la liste de ta classe.|Casts the spell without a slot if it is on your class list.
+Absorption de vie|Life Drain
+Morsure|Bite
+Morsures|Bites
+Jet d'acide|Acid Spray
+Toile|Web
+Coup|Slam
+Épée|Sword
+Griffes|Claws
+Griffe|Claw
+Saut mortel|Deadly Leap
+Sabots|Hooves
+Souffle de feu|Fire Breath
+Cornes|Horns
+Pseudopode|Pseudopod
+Engloutir|Engulf
+Dard|Stinger
+Souffle glacé|Cold Breath
+Souffle acide|Acid Breath
+Queue|Tail
+Souffle empoisonné|Poison Breath
+Tourbillon|Whirlwind
+Submersion|Whelm
+Toucher|Touch
+Toucher flétrissant|Withering Touch
+Décharge|Shock
+Rocher|Rock
+Foudre|Lightning Strike
+Hache|Axe
+Coup de bouclier|Shield Bash
+Souffle pétrifiant|Petrifying Breath
+Bec|Beak
+Gourdin lourd|Heavy Club
+Toucher paralysant|Paralyzing Touch
+Pointe caudale|Tail Spike
+Chevelure|Snake Hair
+Poing putréfiant|Rotting Fist
+Absorption de force|Strength Drain
+Défenses|Tusks
+Pince|Pincer
+Drain de sang|Blood Drain
+Baiser|Draining Kiss
+Serres|Talons
+Attaque sournoise|Sneak Attack
+Jet contre la mort|Death save
+Dé de vie|Hit die
+d20|d20
+Elfe|Elf
+Nain|Dwarf
+Halfelin|Halfling
+Gnome|Gnome
+forgeron|blacksmith
+herboriste|herbalist
+contrebandier|smuggler
+aubergiste|innkeeper
+garde fatigué|tired guard
+scribe|scribe
+chasseuse de primes|bounty hunter
+ancien soldat|former soldier
+marchande d'épices|spice merchant
+fossoyeur|gravedigger
+batelier|boatman
+apprentie mage|apprentice mage
+prêtre défroqué|defrocked priest
+voleuse repentie|reformed thief
+éleveur de chèvres|goat herder
+cartographe|cartographer
+parle trop vite|talks too fast
+ne regarde jamais dans les yeux|never makes eye contact
+rit au mauvais moment|laughs at the wrong time
+collectionne les boutons|collects buttons
+sent la fumée|smells of smoke
+répète les fins de phrase|repeats the ends of sentences
+boite légèrement|has a slight limp
+porte un seul gant|wears a single glove
+chuchote toujours|always whispers
+mange en parlant|eats while talking
+cite des proverbes faux|quotes fake proverbs
+a peur des chats|is afraid of cats
+doit de l'argent à la guilde des voleurs|owes money to the thieves' guild
+a vu le crime et se tait|saw the crime and keeps quiet
+cherche son frère disparu|is looking for a missing brother
+travaille pour l'ennemi|works for the enemy
+possède une clé dont il ignore l'usage|owns a key and doesn't know what it opens
+est recherché dans la ville voisine|is wanted in the next town
+entend une voix la nuit|hears a voice at night
+connaît un passage sous la ville|knows a passage under the city
+n'est pas humain|isn't human
+a volé une relique|stole a relic
+L'auberge du Cerf borgne|The One-Eyed Stag Inn
+Le moulin abandonné|The abandoned mill
+La crypte des Trois Soeurs|The Crypt of the Three Sisters
+Le pont des Pendus|Hangman's Bridge
+La tour de l'astronome|The astronomer's tower
+Le marché couvert|The covered market
+La mine aux échos|The echoing mine
+Le sanctuaire noyé|The drowned shrine
+Le relais du Col gris|The Gray Pass waystation
+La bibliothèque brûlée|The burned library
+Un incendie se déclare|A fire breaks out
+Le sol cède|The ground gives way
+Une patrouille arrive|A patrol arrives
+Un allié est reconnu|An ally is recognized
+Le temps tourne à l'orage|A storm rolls in
+Un objet important a disparu|An important item is gone
+Un innocent est pris au milieu|A bystander is caught in the middle
+L'ennemi propose un marché|The enemy offers a deal
+Un cor sonne au loin|A horn sounds in the distance
+La lumière s'éteint|The lights go out
+Ciel clair|Clear sky
+Brume épaisse|Thick fog
+Pluie fine et froide|Cold drizzle
+Vent violent|Strong wind
+Orage|Thunderstorm
+Neige|Snow
+Chaleur lourde|Heavy heat
+Ciel gris et calme|Calm gray sky
+Le code compte 8 caractères, par exemple ABCD-EFGH.|The code has 8 characters, for example ABCD-EFGH.
+Table rejointe.|Table joined.
+Supprimé.|Deleted.
+Entre un nombre.|Enter a number.
+Concentration perdue.|Concentration lost.
+Actions et mouvement remis à neuf.|Actions and movement reset.
+Fin de tour envoyée au MJ.|End of turn sent to the GM.
+Donne un nom.|Enter a name.
+Donne un nom au sort.|Name the spell.
+Repos court terminé.|Short rest complete.
+Repos long : PV, sorts et capacités récupérés.|Long rest: HP, spells and features restored.
+Le groupe a dormi.|The party has slept.
+Combat terminé.|Fight over.
+Nouvelle table créée.|New table created.
+Ce texte n'est pas une sauvegarde de l'appli.|This text isn't a backup from this app.
+Copié.|Copied.
+Copie bloquée : sélectionne le texte à la main.|Copy blocked: select the text by hand.
+Sauvegarde enregistrée.|Backup saved.
+Cet écran n'a pas pu s'afficher.|This screen couldn't be displayed.
+Table d'exemple prête. Change de rôle dans le menu.|Example table ready. Switch roles in the menu.
+Dégâts massifs : mort instantanée.|Massive damage: instant death.
+Image illisible. Essaie un fichier JPG, PNG ou WebP.|Can't read this image. Try a JPG, PNG or WebP file.
+Image enregistrée.|Image saved.
+Image retirée.|Image removed.
+Mémoire de l'appareil pleine : l'image ne sera pas gardée après fermeture.|Device storage is full: the image won't be kept after closing.
+Ce fichier n'est pas un personnage du Character Builder d'AideDD.|This file isn't a character from AideDD's Character Builder.
+Déjà trois objets liés.|Three items are already attuned.
+Ma table|My table
+Pour moi|For me
+Pour un autre|For someone else
+Qui soigner ?|Who to heal?
+Appliquer à…|Apply to…
+Dégâts critiques|Critical damage
+Rayon suivant|Next ray
+Synchro impossible ici : ouvre l'appli en https ou dans l'APK.|Sync can't work here: open the app over https or in the APK.
+Lecture seule : demande au propriétaire de t'inviter comme Éditeur.|Read only: ask the owner to invite you as an Editor.
+Synchro indisponible ici : connecte-toi à Claude.|Sync unavailable here: sign in to Claude.
+juste après|next
+Illydia|Illydia
+Choisir une autre image|Choose another image
+Loyal bon|Lawful good
+Loyal neutre|Lawful neutral
+Loyal mauvais|Lawful evil
+Neutre bon|Neutral good
+Neutre mauvais|Neutral evil
+Chaotique bon|Chaotic good
+Chaotique neutre|Chaotic neutral
+Chaotique mauvais|Chaotic evil
+Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Anton et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Anton and Fira Sans fonts, OFL. AideDD is an independent website: the app reads its files and links to its pages, without copying its texts.`;
+const EN_TAV = { "borgne": ["One-Eyed ", ""], "aux mille feux": ["Blazing ", ""], "qui ronfle": ["Snoring ", ""], "du vieux pont": ["", " by the Old Bridge"], "aux trois cloches": ["", " and Three Bells"], "en colère": ["Angry ", ""], "de minuit": ["Midnight ", ""], "sans tête": ["Headless ", ""], "du bout du monde": ["", " at World's End"], "de la dernière chance": ["Last Chance ", ""] };
+const EN_ENS = { "Le Cerf": "Stag", "La Chope": "Tankard", "Le Dragon": "Dragon", "La Sirène": "Mermaid", "Le Bouc": "Goat", "L'Ancre": "Anchor", "Le Chaudron": "Cauldron", "La Licorne": "Unicorn", "Le Corbeau": "Raven", "L'Ogre": "Ogre" };
+const EN_DIFF = { "mortelle": "Deadly", "difficile": "Hard", "moyenne": "Medium", "facile": "Easy", "négligeable": "Trivial" };
+const s_ = (n, a) => n + " " + a + (+n > 1 ? "s" : "");
+const EN_REGLES = [
+  [/^Attaque sournoise : \+(\d+)d6 une fois ce tour, avec l'avantage ou un allié au contact de la cible\.$/, "Sneak Attack: +$1d6 once this turn, with advantage or an ally next to the target."],
+  [/^Arcanum niv\. (\d)$/, "Arcanum lvl $1"], [/^Niveau (\d+)$/, "Level $1"], [/^Niveau (\d+), (.+)$/, (n, e) => "Level " + n + ", " + trc(e, 1)], [/^Sort mineur, (.+)$/, e => "Cantrip, " + trc(e, 1)], [/^Pacte, niv\. (\d)$/, "Pact, lvl $1"], [/^Niv\. (\d)$/, "Lvl $1"],
+  [/^Mains? brûlantes$/, "Burning Hands"],
+  [/^Lancer au niveau (\d) \(reste (\d+)\)$/, "Cast at level $1 ($2 left)"], [/^Niv\. (\d), reste (\d+)$/, "Lvl $1, $2 left"], [/^niv\. (\d), (.+)$/, (n, x) => "lvl " + n + ", " + trc(x, 1)],
+  [/^Dégâts (?:critiques )?(.*\d.*)$/, a => "Damage " + jarg(a)], [/^Soins (.*\d.*)$/, a => "Healing " + jarg(a)], [/^Lancer (\d+d.*)$/, a => "Roll " + jarg(a)],
+  [/^Portée (.+)$/, a => "Range " + trc(a, 1)], [/^Attaque ([+\u2212]\d+)$/, "Attack $1"], [/^Attaquer avec (.+)$/, a => "Attack with " + trc(a, 1)], [/^Attaque (.+)$/, a => trc(a, 1) + " attack"],
+  [/^Emplacement supérieur : \+(.+) tous les (\d) niveaux\.$/, "Higher slot: +$1 every $2 levels."], [/^Emplacement supérieur : \+(.+) par niveau\.$/, "Higher slot: +$1 per level."],
+  [/^Ajouter (.+) à la rencontre$/, a => "Add " + trc(a, 1) + " to the encounter"], [/^Fiche de (.+)$/, a => trc(a, 1) + " sheet"], [/^PV de (.+)$/, a => trc(a, 1) + " HP"], [/^Initiative de (.+)$/, a => trc(a, 1) + " initiative"], [/^États de (.+)$/, a => a + ": conditions"], [/^Portrait de (.+)$/, "Portrait of $1"],
+  [/^Un (.+) de moins$/, a => "One less " + trc(a, 1)], [/^Un (.+) de plus$/, a => "One more " + trc(a, 1)], [/^Retirer (.+)$/, a => "Remove " + trc(a, 1)], [/^Ajouter (.+)$/, a => "Add " + trc(a, 1)], [/^(.+) préparé$/, a => trc(a, 1) + " prepared"],
+  [/^Sauvegarde (FOR|DEX|CON|INT|SAG|CHA)(?: DD (\d+))?$/, (c, d) => jarg(c) + " save" + (d ? " DC " + d : "")], [/^Sauvegarde de Constitution, DD (\d+)$/, "Constitution save, DC $1"], [/^Sauvegarde de (.+)$/, a => trc(a, 1) + " save"], [/^Sauv\. ([+\u2212]\d+)$/, "Save $1"], [/^Sauvegarde (FOR|DEX|CON|INT|SAG|CHA)½?$/, c => jarg(c) + " save"], [/^Sauv\. (FOR|DEX|CON|INT|SAG|CHA), moitié$/, c => jarg(c) + " save, half"], [/^Test de (.+)$/, a => trc(a, 1) + " check"],
+  [/^(FOR|DEX|CON|INT|SAG|CHA) DD (\d+)$/, (c, d) => jarg(c) + " DC " + d], [/^(\p{L}+), base$/u, a => trc(a, 1) + ", base"], [/^(\p{L}+), autres bonus$/u, a => trc(a, 1) + ", other bonuses"],
+  [/^Blessé en pleine concentration : (.+)$/, a => "Hurt while concentrating: " + trc(a, 1)], [/^Concentré : (.+)$/, a => "Concentrating: " + trc(a, 1)], [/^Conc\. : (.+)$/, a => "Conc.: " + trc(a, 1)], [/^Concentration :$/, "Concentration:"], [/^Concentration : (.+)$/, a => "Concentration: " + trc(a, 1)], [/^Concentration perdue : (.+)\.$/, a => "Concentration lost: " + trc(a, 1) + "."],
+  [/^Épuisement (\d)$/, "Exhaustion $1"], [/^sur (\d+) PV(?:, \+(\d+) temp\.)?$/, (a, b) => "of " + a + " HP" + (b ? ", +" + b + " temp." : "")], [/^sur (\d+)$/, "of $1"], [/^Points de vie : (\d+) sur (\d+)\. Modifier$/, "Hit points: $1 of $2. Edit"],
+  [/^Round (\d+)$/, "Round $1"], [/^Combat, round (\d+)$/, "Combat, round $1"], [/^Round (\d+), tu joues (.+)$/, (n, x) => "Round " + n + ", you act " + trc(x, 1)], [/^dans (\d+) tours$/, "in $1 turns"], [/^(\d+) PV sur (\d+), CA (\d+)$/, "$1 of $2 HP, AC $3"], [/^DD (\d+), attaque (.+)$/, "DC $1, attack $2"],
+  [/^Tour de (.+)$/, a => trc(a, 1) + "'s turn"], [/^C'est à (.+)$/, a => trc(a, 1) + " is up"], [/^Succès (\d) sur 3, échecs (\d) sur 3$/, "Successes $1 of 3, failures $2 of 3"], [/^(.+) est mort\.$/, "$1 is dead."], [/^(.+) est stable\.$/, "$1 is stable."], [/^20 naturel : (.+) revient à 1 PV !$/, "Natural 20: $1 is back at 1 HP!"],
+  [/^(.+), (\p{L}+) (\d+)\. CA (\d+), Perc\. (\d+)$/u, (r, c, n, ca, p) => trc(r, 1) + ", " + trc(c, 1) + " " + n + ". AC " + ca + ", Perc. " + p], [/^(\p{Ll}+) (\d+)$/u, (c, n) => { const t = trc(c, 1); return t === c ? c + " " + n : t.toLowerCase() + " " + n; }], [/^(.+), (\p{L}+) niveau (\d+)$/u, (r, c, n) => trc(r, 1) + ", level " + n + " " + trc(c, 1).toLowerCase()],
+  [/^Passifs : Intuition (\d+), Investigation (\d+)\.(?: DD de sorts (\d+)\.)? Sauvegardes : (.+)$/, (a, b, c, d) => "Passive: Insight " + a + ", Investigation " + b + "." + (c ? " Spell DC " + c + "." : "") + " Saves: " + jarg(d)],
+  [/^(.+), FP (\S+)$/, (f, n) => trc(f, 1) + ", CR " + n], [/^FP (\S+), (\d+|\?) PX(?:, (.+))?$/, (a, b, c) => "CR " + a + ", " + b + " XP" + (c ? ", " + jarg(c) : "")], [/^Voir les (\d+) suivante?s$/, "Show $1 more"], [/^(\d+) créatures du SRD 2014$/, "$1 creatures from the 2014 SRD"], [/^319 sorts du SRD 2014$/, "319 spells from the 2014 SRD"], [/^(\d+) objets, par rareté$/, "$1 items, by rarity"],
+  [/^Rencontre (.+), (\d+) PX ajustés$/, (d, n) => (EN_DIFF[d] ? EN_DIFF[d] + " encounter" : "Encounter") + ", " + n + " adjusted XP"], [/^(\d+) PX × ([\d,]+)\. Seuils : facile (\d+), moyenne (\d+), difficile (\d+), mortelle (\d+)\.$/, (a, b, c, d, e, f) => `${a} XP × ${b.replace(",", ".")}. Thresholds: easy ${c}, medium ${d}, hard ${e}, deadly ${f}.`],
+  [/^Pièges et dangers pour un groupe de niveau (\d+)$/, "Traps and hazards for a level $1 party"], [/^Chute (\d+) m$/, a => pied(a) + " ft fall"], [/^(.+) : (\d+) \/ (\d+) PV$/, (a, b, c) => trc(a, 1) + ": " + b + " / " + c + " HP"], [/^(\d+) \/ (\d+) PV, (\d+) dés? de vie disponibles?\.$/, (a, b, c) => `${a} / ${b} HP, ${c} hit ${+c > 1 ? "dice" : "die"} available.`], [/^Dépenser un dé : (.+)$/, "Spend a die: $1"],
+  [/^Revient au repos court$/, "Returns on a short rest"], [/^Revient au repos long$/, "Returns on a long rest"], [/^d(\d+), pour se soigner au repos court$/, "d$1, to heal on a short rest"], [/^(\d+) attaques par action Attaquer$/, "$1 attacks per Attack action"], [/^L'action Attaquer te donne (\d) attaques\.$/, "The Attack action gives you $1 attacks."],
+  [/^(?:Sorts mineurs (\d+) sur (\d+)\. ?)?(?:Préparés (\d+) sur (\d+)\. Coche ceux du jour\.|Connus (\d+) sur (\d+)\.)?$/, (a, b, c, d, e, f) => [a && `Cantrips ${a} of ${b}.`, c && `Prepared ${c} of ${d}. Tick today's spells.`, e && `Known ${e} of ${f}.`].filter(Boolean).join(" ")],
+  [/^(\p{L}+) : pas de magie de classe$/u, a => trc(a, 1) + ": no class magic"], [/^Rend (.+) PV\.$/, "Restores $1 HP."], [/^(\d+) gemmes de (\d+) po$/, "$1 gems worth $2 gp each"], [/^(\d+) objets d'art de (\d+) po$/, (n, v) => s_(n, "art object") + " worth " + v + " gp" + (+n > 1 ? " each" : "")],
+  [/^(?:Objets liés (\d) sur 3\. )?([\d,]+) kg sur ([\d,]+) kg$/, (l, a, b) => (l ? "Attuned " + l + " of 3. " : "") + Math.round(+a.replace(",", ".") * 20) / 10 + " of " + +b.replace(",", ".") * 2 + " lb"], [/^(?:Avec bouclier\. )?CA (\d+)$/, a => "AC " + a], [/^CA (\d+), (\d+) \/ (\d+) PV$/, "AC $1, $2 / $3 HP"], [/^CA (\d+), (\d+) PV$/, "AC $1, $2 HP"], [/^(\d+) \/ (\d+) PV$/, "$1 / $2 HP"], [/^(\d+) PV sur (\d+)$/, "$1 of $2 HP"],
+  [/^Jour (\d+), (\d+) h(?:, (.+))?$/, (j, h, m) => "Day " + j + ", " + h + ":00" + (m ? ", " + trc(m, 1) : "")], [/^(\d+) personnages?$/, n => s_(n, "character")], [/^Table : (.+)$/, "Table: $1"], [/^Sous-classe du SRD : (.+)$/, a => "SRD subclass: " + trc(a, 1)], [/^Maximum calculé avec la moyenne : (\d+)$/, "Maximum from the average: $1"], [/^auto : ([\d.]+)$/, "auto: $1"], [/^Accessibles \(0 à (\d)\)$/, "Available (0 to $1)"],
+  [/^([+\u2212]\d+) pour toucher, (.+)$/, (a, b) => a + " to hit, " + jarg(b)], [/^Qui reçoit (\d+) PV \?$/, "Who gets $1 HP?"], [/^Qui subit (\d+) dégâts \?$/, "Who takes $1 damage?"], [/^(.+) disparaîtra pour toute la table\. C'est définitif\.$/, "$1 will be gone for the whole table. This can't be undone."],
+  [/^(.+) : (\d+) PX$/, "$1: $2 XP"], [/^(.+) : (\d+) PX, niveau (\d+) à (\d+)$/, "$1: $2 XP, level $3 at $4"], [/^(.+) : (\d+) PX,$/, "$1: $2 XP,"], [/^peut passer niveau (\d+)$/, "can reach level $1"], [/^(\d+) sur (\d+) : le groupe (réussit|échoue) si la moitié suffit\.$/, (a, b, c) => `${a} of ${b}: the group ${c === "réussit" ? "succeeds" : "fails"} if half is enough.`], [/^(\d+) (réussi|raté)$/, (n, r) => n + (r === "réussi" ? " success" : " failure")],
+  [/^Créatures vaincues : (\d+) PX(?:, soit (\d+) par personnage)?\.$/, (a, b) => `Creatures defeated: ${a} XP${b ? ", or " + b + " per character" : ""}.`], [/^Donner (\d+) PX à chacun et terminer$/, "Give $1 XP to each and end"], [/^(\d+) PX pour chacun\.$/, "$1 XP for everyone."],
+  [/^Récupérer (\d+) PV$/, "Regain $1 HP"], [/^Prendre (\d+) PV temporaires$/, "Take $1 temporary HP"], [/^Souffle, DD (\d+)$/, "Breath weapon, DC $1"], [/^Utiliser$/, "Use"],
+  [/^Tu te concentres sur (.+)\. Un autre sort à concentration y mettrait fin\.$/, a => "You are concentrating on " + trc(a, 1) + ". Another concentration spell would end it."], [/^Action bonus libre : (.+)\. Ton action ne pourra alors lancer qu'un sort mineur\.$/, a => "Bonus action free: " + trc(a, 1) + ". Your action could then only cast a cantrip."], [/^Il te reste (\d+) PV\. Bois une potion, esquive ou désengage-toi\.$/, "You have $1 HP left. Drink a potion, dodge or disengage."], [/^Il te reste (\d+) PV : pense à Esquiver ou Se désengager\.$/, "You have $1 HP left: think about Dodge or Disengage."],
+  [/^(.+) est à 0 PV\. (.+) peut le relever\.$/, (a, b) => a + " is at 0 HP. " + trc(b, 1) + " can pick them up."], [/^(.+) est à 0 PV : potion, trousse de soins, ou Médecine DD 10 pour stabiliser\.$/, "$1 is at 0 HP: potion, healer's kit, or Medicine DC 10 to stabilize."], [/^(.+) : tu ne peux ni agir ni réagir ce tour\.$/, a => trc(a, 1) + ": you can't act or react this turn."], 
+  [/^(.+) lancé( en rituel)?\.(?: Concentration sur (.+) terminée\.)?$/, (a, r, c) => trc(a, 1) + " cast" + (r ? " as a ritual" : "") + "." + (c ? " Concentration on " + trc(c, 1) + " ended." : "")], [/^Plus d'utilisation de (.+)\.$/, a => "No uses of " + trc(a, 1) + " left."], [/^(.+) : utilisé\.$/, a => trc(a, 1) + ": used."], [/^(.+) ajoutée?\.$/, a => trc(a, 1) + " added."], [/^(.+) donné à (.+)\.$/, (a, b) => trc(a, 1) + " given to " + b + "."], [/^(.+) : dans le sac de (.+)\.$/, (a, b) => trc(a, 1) + ": in " + b + "'s bag."], [/^(.+) rejoint le combat\.$/, a => trc(a, 1) + " joins the fight."], [/^(.+) : (\d+) dans la rencontre\.$/, (a, n) => trc(a, 1) + ": " + n + " in the encounter."], [/^(.+) a fini son tour\.$/, "$1 ended their turn."],
+  [/^(.+) : ([+\u2212]\d+) PV\.$/, (a, n) => trc(a, 1) + ": " + n + " HP."], [/^Tu dépasses tes (\d+) sorts préparés\.$/, "That's more than your $1 prepared spells."], [/^Tu gardes les (\d+) PV temporaires actuels, plus élevés\.$/, "You keep your current $1 temporary HP, which are higher."], [/^(\d+) fiches restaurées\.$/, "$1 entries restored."], [/^(.+) importé\.$/, "$1 imported."], [/^(.+) mis à jour\.$/, "$1 updated."], [/^La synchro s'est arrêtée \((.+)\)\.$/, "Sync stopped ($1)."],
+  [/^(\d+) PV, CA (\d+)\. (\d+) compétences, (\d+) sorts, (\d+) armes, (\d+) objets\.$/, "$1 HP, AC $2. $3 skills, $4 spells, $5 weapons, $6 items."],
+  [new RegExp("^(" + Object.keys(EN_ENS).join("|") + ") (.+)$"), (a, b) => EN_TAV[b] ? "The " + EN_TAV[b][0] + EN_ENS[a] + EN_TAV[b][1] : "The " + EN_ENS[a] + " " + b],
+  [/^(.*d\d+ \(.*)$/, a => a.replace("désavantage", "disadvantage").replace("avantage", "advantage").replace("réussi contre DD", "success against DC").replace("raté contre DD", "failure against DC").replace("· critique", "· critical").replace("· raté", "· miss")]
+];
