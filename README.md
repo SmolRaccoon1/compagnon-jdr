@@ -2,21 +2,19 @@
 
 Appli de jeu de rôle compatible 5e, règles 2014 (SRD 5.1), en français et en anglais. Une seule base de code, trois façons de l'utiliser. L'écran s'adapte du petit téléphone (320 px) au grand moniteur.
 
+**Site : https://smolraccoon1.github.io/compagnon-jdr/**
+
+**APK Android : https://github.com/SmolRaccoon1/compagnon-jdr/releases/latest/download/compagnon-jdr.apk**
+
 | Appareil | Comment |
 |---|---|
-| Android | APK, dans l'onglet Releases du dépôt |
-| iPhone, iPad | Site GitHub Pages dans Safari, puis Partager, Sur l'écran d'accueil |
-| PC, Mac, Android | Le même site, installable depuis Chrome ou Edge |
+| Android | APK ci-dessus, ou le site dans Chrome |
+| iPhone, iPad | Le site dans Safari, puis Partager, Sur l'écran d'accueil |
+| PC, Mac | Le site, installable depuis Chrome ou Edge |
 
-## Obtenir l'APK et le site, sans rien installer
+À l'installation de l'APK, Android demande d'autoriser les applis de source inconnue : il ne vient pas du Play Store.
 
-1. Crée un compte sur github.com, puis un dépôt **public** vide.
-2. Dans le dépôt : Add file, Upload files, envoie `compagnon-jdr.zip`, puis Commit.
-3. Settings, Pages, Source : choisis **GitHub Actions**.
-4. Add file, Create new file. Nom : `.github/workflows/publier.yml`. Colle le contenu du fichier `publier.yml`, puis Commit.
-5. Onglet Actions : attends la fin (quelques minutes). L'APK est dans Releases, l'adresse du site dans Settings, Pages.
-
-À l'installation, Android demande d'autoriser les applis de source inconnue : l'APK ne vient pas du Play Store.
+Chaque modification envoyée sur la branche `main` recompile l'APK et met le site à jour, en quelques minutes.
 
 ## Jouer à plusieurs
 
