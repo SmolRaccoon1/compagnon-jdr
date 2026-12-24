@@ -973,12 +973,240 @@ Neutre mauvais|Neutral evil
 Chaotique bon|Chaotic good
 Chaotique neutre|Chaotic neutral
 Chaotique mauvais|Chaotic evil
-Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Anton et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Anton and Fira Sans fonts, OFL. AideDD is an independent website: the app reads its files and links to its pages, without copying its texts.`;
+Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Anton et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Anton and Fira Sans fonts, OFL. AideDD is an independent website: the app reads its files and links to its pages, without copying its texts.
+Démo|Demo
+Visibilité|Visibility
+Palmarès|Record
+Combats|Fights
+Ennemis abattus|Enemies slain
+Meilleure initiative|Best initiative
+Dégâts subis|Damage taken
+PV soignés|HP healed
+Fois à terre|Times down
+Mode démo|Demo mode
+Une table fictive pour tout essayer : un MJ, quatre joueurs, un combat en cours. En haut, passe du MJ à chaque joueur pour voir ce que chacun voit.|A made-up table to try everything: a GM, four players, a fight in progress. At the top, switch from the GM to each player to see what each one sees.
+MJ : tape un nom dans la barre de recherche du combat, mets un ennemi à 0 PV, puis termine le combat.|GM: type a name in the combat search bar, bring an enemy to 0 HP, then end the fight.
+MJ, Outils : crée un garde ou un vendeur.|GM, Tools: create a guard or a merchant.
+Lyra : un échange l'attend dans Groupe.|Lyra: a trade is waiting for her in Party.
+Brakka : son sac contient une arme sur mesure.|Brakka: there is a custom weapon in her bag.
+Nessa cache ses PV et son sac : regarde sa fiche depuis un autre joueur.|Nessa hides her HP and her bag: look at her sheet as another player.
+Rien n'est envoyé : la démo reste sur cet appareil et n'entre pas dans tes sauvegardes.|Nothing is sent: the demo stays on this device and isn't part of your backups.
+Remettre à zéro|Reset
+Quitter la démo|Leave the demo
+À propos de la démo|About the demo
+Échanger|Trade
+Créer un objet|Create an item
+Modifier l'objet|Edit the item
+Équipé|Equipped
+Équiper|Equip
+Échanges|Trades
+Tout voir|See all
+Nouveau|New
+Tout le monde|Everyone
+Combats passés|Past fights
+Aucun combat terminé pour l'instant.|No finished fight yet.
+Aucun échange pour l'instant.|No trades yet.
+Aucun PNJ pour l'instant.|No NPCs yet.
+Statistiques|Statistics
+En attente|Pending
+Accepté|Accepted
+Refusé|Declined
+Annulé|Canceled
+Message|Message
+Donne|Gives
+Demande|Asks for
+Abattu par|Slain by
+Ajouter : gobelin, 3 loups, un joueur, un PNJ…|Add: goblin, 3 wolves, a player, an NPC…
+Chercher à ajouter au combat|Search to add to the fight
+Gardé|Saved
+Gardés|Saved
+Citoyen, garde, vendeur… avec sa fiche, son caractère et sa boutique.|Citizen, guard, merchant… with a stat block, a personality and a shop.
+Objets sur mesure|Custom items
+Invente un objet avec ses effets, puis mets-le dans le sac d'un joueur.|Invent an item with its effects, then put it in a player's bag.
+À lier pour agir|Needs attunement
+Lié|Attuned
+Créer un objet sur mesure|Create a custom item
+Effets sur mesure|Custom effects
+Combats passés et palmarès|Past fights and records
+Un MJ, quatre joueurs et une campagne en cours, pour tout essayer|A GM, four players and a campaign in progress, to try everything
+Sac et bourse|Bag and purse
+Aucun sort.|No spells.
+Pour une créature ou un PNJ, tape son nom dans la barre de recherche du combat.|For a creature or an NPC, type its name in the combat search bar.
+Bilan du combat|Fight summary
+Tout est prérempli : corrige si besoin, puis enregistre.|Everything is filled in: fix it if needed, then save.
+Comment ça s'est fini ?|How did it end?
+Victoire|Victory
+Fuite|Escape
+Négocié|Parley
+Défaite|Defeat
+Qui les a abattus ?|Who took them down?
+Abattus|Slain
+abattus|slain
+Héros du combat|Hero of the fight
+Héros|Hero
+Difficulté ressentie|How hard it felt
+Équilibré|Balanced
+Rude|Tough
+Extrême|Extreme
+Un moment à retenir|A moment to remember
+Le pont s'est effondré|The bridge collapsed
+Terminer et enregistrer|End and save
+Terminer sans bilan|End without a summary
+Supprimer ce combat|Delete this fight
+Ennemis|Enemies
+Vaincu|Defeated
+En vie|Alive
+rounds|rounds
+Qui l'a abattu ?|Who took it down?
+Changer qui l'a abattu|Change who took it down
+est hors de combat.|is down.
+Personne en particulier|No one in particular
+Avec|With
+L'échange se fait quand l'autre accepte. Sans objet ni argent, c'est un simple message.|The trade happens when the other accepts. With no item or money, it's just a message.
+Je te laisse la potion si tu prends la garde|You get the potion if you take the watch
+Rendez-vous à la taverne|Meet at the tavern
+Je donne|I give
+Tu as|You have
+En échange de|In exchange for
+Son sac est caché : écris ta demande dans le message.|Their bag is hidden: write your request in the message.
+Envoyer|Send
+Échanges et messages|Trades and messages
+Nouvel échange|New trade
+Accepter|Accept
+Refuser|Decline
+Annuler l'offre|Cancel the offer
+Annuler|Cancel
+Répondre|Reply
+Effets quand il est équipé|Effects while equipped
+Ajouter un effet|Add an effect
+Valeur|Value
+Texte|Text
+Quand on l'utilise|When used
+Type d'action|Action type
+Rien de spécial|Nothing special
+Résultat|Result
+Autre|Other
+Recharge|Recharge
+Jamais|Never
+Doit être lié pour agir (harmonisation)|Must be attuned to work
+Consommable|Consumable
+Cape des brumes|Cloak of Mists
+tranchant|slashing
+feu|fire
+froid|cold
+acide|acid
+foudre|lightning
+tonnerre|thunder
+force|force
+perforant|piercing
+contondant|bludgeoning
+nécrotique|necrotic
+radiant|radiant
+psychique|psychic
+poison|poison
+Charges (0 : illimité)|Charges (0: unlimited)
+Toutes les sauvegardes|All saving throws
+Toucher avec une arme|Weapon attack bonus
+Dégâts avec une arme|Weapon damage
+DD et attaque des sorts|Spell DC and attack
+Vitesse, en m|Speed, in meters
+PV maximum|Maximum HP
+Force : valeur fixe|Strength set to
+Dextérité : valeur fixe|Dexterity set to
+Constitution : valeur fixe|Constitution set to
+Intelligence : valeur fixe|Intelligence set to
+Sagesse : valeur fixe|Wisdom set to
+Charisme : valeur fixe|Charisma set to
+Effet libre (texte)|Free effect (text)
+2d6 feu|2d6 fire
+Résistance au feu|Resistance to fire
+Coche ce que les autres joueurs peuvent voir. Le MJ voit toujours tout.|Tick what other players can see. The GM always sees everything.
+PV exacts|Exact HP
+Les autres voient seulement ton état : blessé, affaibli…|Others only see your state: wounded, weakened…
+Objets, armure et argent|Items, armor and money
+Ta liste et tes emplacements|Your list and your slots
+Caractéristiques et compétences|Abilities and skills
+Langues, historique, notes|Languages, background, notes
+En combat, les autres ne voient jamais tes PV exacts, seulement un état :|In combat, others never see your exact HP, only a state:
+Caché par ce joueur :|Hidden by this player:
+Clé MJ|GM key
+J'ai la clé MJ|I have the GM key
+Cette table a déjà un MJ. Entre la clé affichée sur son appareil, dans Table de jeu.|This table already has a GM. Enter the key shown on their device, under Game table.
+Pour reprendre ton rôle de MJ sur un autre appareil. Ne la donne pas aux joueurs.|To take back your GM role on another device. Don't give it to players.
+Vider l'historique|Clear the history
+Vider l'historique ?|Clear the history?
+Les PNJ gardés restent. Les autres sont supprimés pour de bon.|Saved NPCs stay. The others are deleted for good.
+Notes du MJ|GM notes
+Montrer aux joueurs|Show to players
+Ils voient le nom, l'allure, le caractère et la boutique. Jamais la fiche, le but ni le secret.|They see the name, looks, personality and shop. Never the stat block, goal or secret.
+Apparence|Looks
+Manie|Quirk
+Changer|Change
+Refaire|Redo
+Boutique|Shop
+Renouveler|Restock
+Peut acheter pour|Can buy up to
+En stock :|In stock:
+Prix en po|Price in gp
+Vendre à|Sell to
+Aucun personnage à la table.|No character at the table.
+Retirer du stock|Remove from stock
+Ton prix, en po|Your price, in gp
+Proposer l'achat au MJ|Offer to buy (sent to the GM)
+Créer un PNJ|Create an NPC
+Générer un PNJ|Generate an NPC
+Coche ce que tu veux imposer. Une rubrique vide est tirée au hasard.|Tick what you want to set. An empty section is rolled at random.
+Valeur du lieu|Size of the place
+Prix|Prices
+Âge|Age
+Tempérament|Temperament
+Genre|Gender
+Ce qui est vendu|What they sell
+Créer le PNJ|Create the NPC
+Tout décocher|Untick all
+Voir comme un joueur|View as a player
+Tu es joueur à cette table.|You are a player at this table.
+Ton rôle|Your role
+à cette table|at this table
+Choix définitif : un joueur ne peut pas devenir MJ|Final choice: a player can't become GM
+Un seul par table, protégé par une clé|One per table, protected by a key
+Rôle à choisir|Role to choose
+démo|demo
+Nouvelle table, comme joueur|New table, as a player
+Nouvelle table, comme MJ|New table, as GM
+Flamme sacrée, Assistance.|Sacred Flame, Guidance.
+Flamme sacrée, Soins (2 fois par jour).|Sacred Flame, Cure Wounds (twice per day).
+Flamme sacrée, Soins (3 fois par jour), Bénédiction.|Sacred Flame, Cure Wounds (3 times per day), Bless.
+Flamme sacrée, Soins (3 fois par jour), Bénédiction, Restauration partielle.|Sacred Flame, Cure Wounds (3 times per day), Bless, Lesser Restoration.
+Clé incorrecte.|Wrong key.
+Te voilà MJ de cette table.|You are now the GM of this table.
+Tu es joueur à cette table : ce rôle est définitif.|You are a player at this table: this role is final.
+Connexion à la table en cours…|Connecting to the table…
+Ajoute un objet, de l'argent ou un message.|Add an item, money or a message.
+Tu n'as pas assez d'argent.|You don't have enough money.
+Message envoyé.|Message sent.
+Offre envoyée.|Offer sent.
+Offre envoyée au MJ.|Offer sent to the GM.
+Échange conclu.|Trade complete.
+Offre refusée.|Offer declined.
+Objet enregistré.|Item saved.
+Plus de charge.|No charges left.
+Combat enregistré.|Fight saved.
+Démo remise à zéro.|Demo reset.
+Historique vidé.|History cleared.
+Plus en stock.|Out of stock.
+Ce personnage n'est plus à la table.|This character is no longer at the table.
+te propose un échange.|offers you a trade.
+t'a écrit.|wrote to you.
+a accepté ton offre.|accepted your offer.
+a refusé ton offre.|declined your offer.`;
 const EN_TAV = { "borgne": ["One-Eyed ", ""], "aux mille feux": ["Blazing ", ""], "qui ronfle": ["Snoring ", ""], "du vieux pont": ["", " by the Old Bridge"], "aux trois cloches": ["", " and Three Bells"], "en colère": ["Angry ", ""], "de minuit": ["Midnight ", ""], "sans tête": ["Headless ", ""], "du bout du monde": ["", " at World's End"], "de la dernière chance": ["Last Chance ", ""] };
 const EN_ENS = { "Le Cerf": "Stag", "La Chope": "Tankard", "Le Dragon": "Dragon", "La Sirène": "Mermaid", "Le Bouc": "Goat", "L'Ancre": "Anchor", "Le Chaudron": "Cauldron", "La Licorne": "Unicorn", "Le Corbeau": "Raven", "L'Ogre": "Ogre" };
 const EN_DIFF = { "mortelle": "Deadly", "difficile": "Hard", "moyenne": "Medium", "facile": "Easy", "négligeable": "Trivial" };
 const s_ = (n, a) => n + " " + a + (+n > 1 ? "s" : "");
 const EN_REGLES = [
+  [/^Donner (\d+) PX à chacun$/, "Give $1 XP to each"], [/^(\d+) dégâts subis$/, "$1 damage taken"], [/^(\d+) PV soignés$/, "$1 HP healed"], [/^(\d+) PX chacun$/, "$1 XP each"], [/^Marchander : Persuasion DD (\d+), 10 % de moins si réussi, 20 % avec 5 de plus\.$/, "Haggling: Persuasion DC $1, 10% off on a success, 20% if beaten by 5."], [/^À supprimer : (\d+)$/, "To delete: $1"], [/^Supprimer (.+)$/, "Delete $1"],
+  [/^(.+) n'a plus : (.+)\.$/, "$1 no longer has: $2."], [/^(.+) n'a pas assez d'argent\.$/, "$1 doesn't have enough money."], [/^(.+) modifié\.$/, "$1 updated."], [/^(\d+) (.+) : ajoutés au combat\.$/, "$1 $2 added to the fight."], [/^Initiative (-?\d+)$/, "Initiative $1"], [/^Jour (\d+)$/, "Day $1"],
   [/^Attaque sournoise : \+(\d+)d6 une fois ce tour, avec l'avantage ou un allié au contact de la cible\.$/, "Sneak Attack: +$1d6 once this turn, with advantage or an ally next to the target."],
   [/^Arcanum niv\. (\d)$/, "Arcanum lvl $1"], [/^Niveau (\d+)$/, "Level $1"], [/^Niveau (\d+), (.+)$/, (n, e) => "Level " + n + ", " + trc(e, 1)], [/^Sort mineur, (.+)$/, e => "Cantrip, " + trc(e, 1)], [/^Pacte, niv\. (\d)$/, "Pact, lvl $1"], [/^Niv\. (\d)$/, "Lvl $1"],
   [/^Mains? brûlantes$/, "Burning Hands"],

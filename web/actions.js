@@ -6,19 +6,18 @@ const PRIO = { Barbare: "for con dex sag cha int", Barde: "cha dex con sag int f
 const tableau = (cl, v = [15, 14, 13, 12, 10, 8]) => Object.fromEntries(PRIO[cl].split(" ").map((c, i) => [c, v[i]]));
 /* Après un changement de fiche : garde les PV cohérents avec le nouveau maximum */
 function ajuster(i, avant) { const p = D(i); if (!p || p.t !== "pj") return; const k = calc(p); if (p.pv > k.pvm || (avant && avant[0] >= avant[1])) { if (p.pv !== k.pvm) M(i, { pv: k.pvm }); } }
-function nouvelleTable(nom, code, sync) { code = code || nouveauCode(); Store.s.tables[code] = Store.s.tables[code] || { nom, sync: !!sync }; if (sync) Store.s.tables[code].sync = true; Store.s.camp = code; if (!Store.s.docs[TB()] && !sync) Store.creer("table", { nom, jour: 1, h: 8, sync: false }, TB()); Store.sauver(); return code; }
+function nouvelleTable(nom, code, sync, role) { code = code || nouveauCode(); const t = Store.s.tables[code] = Store.s.tables[code] || { nom, sync: !!sync, role: role || "", rej: Date.now() }; if (sync) t.sync = true; Store.s.camp = code; Store.s.role = t.role; if (!Store.s.docs[TB()] && !sync) Store.creer("table", { nom, jour: 1, h: 8, sync: false }, TB()); if (role === "mj") devenirMJ(code); Store.sauver(); return code; }
 function creerPj(f) { const i = Store.creer("pj", { dev: Store.s.dev, ...f }); const k = calc(D(i)); M(i, { pv: k.pvm }); return i; }
 const invit = (p, x) => ({ inv: [...p.inv, { id: uid("o"), q: 1, w: 0, ...x }] });
 const boire = (i, o) => { const p = D(i), x = p.inv.find(y => String(y.id) === o); if (!x || !(+x.q > 0)) return; M(i, { inv: p.inv.map(y => y === x ? { ...y, q: y.q - 1 } : y) }); utiliser(i, "A"); jetDes(x.n, x.dg, false, { soin: 1, qui: p.nom, bs: r => [["Pour moi", `cible|${i}|${r.t}|s`], ["Pour un autre", `ouvrir|cible|${r.t}|s`]] }); };
 
 const ACT = {
-  role(r) { Store.s.role = r; if (!Store.s.camp) { const c = Object.keys(Store.s.tables)[0]; if (c) Store.s.camp = c; else nouvelleTable(T("Ma table")); } UI.tab = TABS[r][0][0]; UI.sh = null; UI.pile = []; Store.sauver(); Synchro.maj(); if (r === "mj") publier(); scrollTo(0, 0); rendre(); },
-  rejoindre() { const c = normCode(UI.d.code || $("#u_code")?.value); if (!c) return dire("Le code compte 8 caractères, par exemple ABCD-EFGH."); nouvelleTable("Table " + c, c, true); if (!Store.s.role) Store.s.role = "joueur"; UI.tab = estMJ() ? "groupe" : "fiche"; UI.sh = null; UI.pile = []; UI.d = {}; Synchro.maj(); rendre(); dire("Table rejointe."); },
+  rejoindre() { const c = normCode(UI.d.code || $("#u_code")?.value); if (!c) return dire("Le code compte 8 caractères, par exemple ABCD-EFGH."); nouvelleTable("Table " + c, c, true); UI.tab = estMJ() ? "groupe" : "fiche"; UI.sh = null; UI.pile = []; UI.d = {}; Synchro.maj(); rendre(); dire("Table rejointe."); },
   ouvrir(n, ...a) { if (UI.sh) UI.pile.push([UI.sh, UI.d]); UI.sh = [n, ...a]; UI.d = {}; UI.voir = 60; if (n === "ajsorts" || n === "tsorts") { UI.q = ""; UI.fn = ""; UI.fe = ""; UI.fx = ""; UI.fc = n === "tsorts" ? "*" : ""; } if (n === "magie") { UI.qm = ""; UI.mr = ""; UI.mc = ""; } if (n === "aide") UI.aq = ""; haut = true; cacher(); rendre(); },
   fermer() { const x = UI.pile.pop(); UI.sh = x ? x[0] : null; UI.d = x ? x[1] : {}; rendre(); },
   tab(t) { UI.tab = t; UI.sh = null; UI.pile = []; UI.voir = 60; cacher(); rendre(); scrollTo(0, 0); },
   av(v) { UI.av = +v; rendre(); }, but(v = "") { UI.but = v; rendre(); }, bf(v = "") { UI.bf = v; UI.voir = 60; rendre(); }, cf(v = "") { UI.cf = v; rendre(); },
-  brou(k, v) { UI.d[k] = v; rendre(); }, mettren(v) { UI.d.n = v; rendre(); }, plusvoir() { UI.voir += 80; rendre(); },
+  brou(k, v) { UI.d[k] = v; rendre(); }, mettren(v, w = "") { UI.d.n = v; UI.src = w; rendre(); }, gf(v = "") { UI.gf = v; rendre(); }, gtout() { UI.gt = 1; rendre(); }, plusvoir() { UI.voir += 80; rendre(); },
   /* personnage */
   nouveau(mj) { UI.sh = null; UI.pile = []; const i = creerPj({ nom: "", cl: "Guerrier", base: tableau("Guerrier") }); if (!mj) { Store.s.moi[Store.s.camp] = i; UI.tab = "fiche"; } ACT.ouvrir("perso", i); },
   jouer(i) { Store.s.moi[Store.s.camp] = i; Store.sauver(); UI.tab = "fiche"; UI.sh = null; UI.pile = []; rendre(); },
@@ -36,9 +35,9 @@ const ACT = {
   test(i, c) { const p = D(i), k = calc(p); d20("Test de " + CARS.find(x => x[0] === c)[1], k.m[c], { qui: p.nom, auto: tAuto(p) }); },
   sauv(i, c) { const p = D(i), k = calc(p); d20("Sauvegarde de " + CARS.find(x => x[0] === c)[1], k.sv[c], { qui: p.nom, auto: (p.ep >= 3 ? -1 : 0) + (c === "dex" && p.et.includes("Entravé") ? -1 : 0) }); },
   comp(i, n) { const p = D(i), k = calc(p); d20(n, k.comp(n), { qui: p.nom, auto: tAuto(p) + (n === "Discrétion" && k.disc ? -1 : 0) }); },
-  ini(i) { const p = D(i), k = calc(p), co = D(CO()), r = d20("Initiative", k.m.dex + (p.cl === "Barde" && k.niv > 1 ? Math.floor(k.pb / 2) : 0), { qui: p.nom, auto: (p.cl === "Barbare" && k.niv >= 7 ? 1 : 0) + tAuto(p) }); M(i, { ini: r.t, iniC: co?.cid || fight().cid || "" }); },
-  att(i, j) { const p = D(i), k = calc(p), a = p.arms[j], c = armeCalc(p, k, a); utiliser(i, "A"); d20(a.n, c.b, { att: 1, crit: k.crit, auto: autoAv(p, k), qui: p.nom, bs: r => r.k === "rate" ? [] : [[r.k === "crit" ? "Dégâts critiques" : "Dégâts " + c.d, `degarme|${i}|${j}${r.k === "crit" ? "|1" : ""}`]] }); },
-  degarme(i, j, cr) { const p = D(i), c = armeCalc(p, calc(p), p.arms[j]); jetDes(p.arms[j].n, c.d, !!cr, { qui: p.nom, bs: appl }); },
+  ini(i) { const p = D(i), k = calc(p), co = D(CO()), r = d20("Initiative", k.ini + (p.cl === "Barde" && k.niv > 1 ? Math.floor(k.pb / 2) : 0), { qui: p.nom, auto: (p.cl === "Barbare" && k.niv >= 7 ? 1 : 0) + tAuto(p) }); M(i, { ini: r.t, iniC: co?.cid || fight().cid || "" }); },
+  att(i, j) { const p = D(i), k = calc(p), a = armes(p)[j], c = armeCalc(p, k, a); utiliser(i, "A"); d20(a.n, c.b, { att: 1, crit: k.crit, auto: autoAv(p, k), qui: p.nom, bs: r => r.k === "rate" ? [] : [[r.k === "crit" ? "Dégâts critiques" : "Dégâts " + c.d, `degarme|${i}|${j}${r.k === "crit" ? "|1" : ""}`]] }); },
+  degarme(i, j, cr) { const p = D(i), a = armes(p)[j], c = armeCalc(p, calc(p), a); jetDes(a.n, c.d, !!cr, { qui: p.nom, bs: appl }); },
   res(i, r, d) { const p = D(i), x = calc(p).res.find(y => y.k === r); M(i, { res: { ...p.res, [r]: cl01((+p.res[r] || 0) + +d, 0, x?.max || 0) } }); },
   cap(i, r, t, n) { if (!depenser(i, r)) return; utiliser(i, t); const p = D(i), k = calc(p); if (r === "sec") return jetDes(n, "1d10+" + k.niv, false, { soin: 1, qui: p.nom, bs: x => [["Récupérer " + x.t + " PV", `cible|${i}|${x.t}|s`]] }); if (r === "fou") M(i, { tr: { ...p.tr, a: 0 } }); if (r === "imp") return ACT.ouvrir("cible", "1", "s"); if (r === "souffle") return jetDes("Souffle, DD " + (8 + k.pb + k.m.con), (k.niv >= 16 ? 5 : k.niv >= 11 ? 4 : k.niv >= 6 ? 3 : 2) + "d6", false, { qui: p.nom, bs: appl }); if (r === "endurance") M(i, { pv: 1, mort: { s: 0, e: 0 }, et: p.et.filter(e => e !== "Inconscient" && e !== "À terre") }); dire(n + " : utilisé."); },
   tr(i, c) { const p = D(i); M(i, { tr: { ...p.tr, [c]: p.tr[c] ? 0 : 1 } }); },
@@ -65,15 +64,15 @@ const ACT = {
   suparme(i, j) { M(i, { arms: D(i).arms.filter((_, x) => x !== +j) }); ACT.fermer(); },
   ajcap(i) { const d = UI.d, p = D(i); if (!d.cn) return dire("Donne un nom."); M(i, { caps: [...p.caps, { id: uid("k"), n: d.cn, tx: d.ctx || "", t: d.ct || "A", max: cl01(d.cm, 0, 99), r: d.cr || "l" }] }); ACT.fermer(); },
   supcap(i, c) { M(i, { caps: D(i).caps.filter(x => String(x.id) !== c) }); ACT.fermer(); },
-  ajobj(i, n) { const p = D(i), d = UI.d; if (n === "-1") { if (!d.on) return dire("Donne un nom."); M(i, invit(p, { n: d.on, tx: d.otx || "", q: cl01(d.oq ?? 1, 0, 9999), dg: d.odg || "" })); return ACT.fermer(); } const o = OBJETS[n], x = p.inv.find(y => y.n === o[0]); M(i, x ? { inv: p.inv.map(y => y === x ? { ...y, q: (+y.q || 0) + o[1] } : y) } : invit(p, { n: o[0], q: o[1], dg: o[2] || "" })); dire(o[0] + " ajouté."); },
+  ajobj(i, n) { const p = D(i); const o = OBJETS[n], x = p.inv.find(y => y.n === o[0]); M(i, x ? { inv: p.inv.map(y => y === x ? { ...y, q: (+y.q || 0) + o[1] } : y) } : invit(p, { n: o[0], q: o[1], dg: o[2] || "" })); dire(o[0] + " ajouté."); },
   supobj(i, o) { M(i, { inv: D(i).inv.filter(x => String(x.id) !== o) }); ACT.fermer(); },
   qte(i, o, d) { M(i, { inv: D(i).inv.map(x => String(x.id) === o ? { ...x, q: Math.max(0, (+x.q || 0) + +d) } : x) }); },
-  boire, donner(i, o, j) { const p = D(i), x = p.inv.find(y => String(y.id) === o), q = D(j), z = q.inv.find(y => y.n === x.n); ACT.qte(i, o, -1); M(j, z ? { inv: q.inv.map(y => y === z ? { ...y, q: (+y.q || 0) + 1 } : y) } : invit(q, { n: x.n, tx: x.tx || "", dg: x.dg || "", w: x.w || 0 })); dire(x.n + " donné à " + q.nom + "."); },
-  cible(i, n, t, m) { n = m ? Math.floor(n / 2) : +n; if (i.startsWith("c:")) { const x = fight().l.find(y => y.id === i.slice(2)); setCb(x.id, { pv: cl01(x.pv + (t === "s" ? n : -n), 0, x.max) }); dire(x.n + (t === "s" ? " : +" : " : \u2212") + n + " PV."); } else { t === "s" ? soigner(i, n) : degats(i, n); dire(D(i).nom + (t === "s" ? " : +" : " : \u2212") + n + " PV."); } cacher(); if (t === "s" && UI.sh?.[0] === "cible") ACT.fermer(); },
+  boire, donner(i, o, j) { const p = D(i), x = p.inv.find(y => String(y.id) === o), q = D(j); ACT.qte(i, o, -1); M(j, { inv: ajoutInv(q.inv, x, 1) }); dire(x.n + " donné à " + q.nom + "."); },
+  cible(i, n, t, m) { n = m ? Math.floor(n / 2) : +n; if (i.startsWith("c:")) { const x = fight().l.find(y => y.id === i.slice(2)); setCb(x.id, { pv: cl01(x.pv + (t === "s" ? n : -n), 0, x.max) }); dire(x.n + (t === "s" ? " : +" : " : \u2212") + n + " PV."); cacher(); if (t !== "s") { UI.src = UI.src || ""; return demanderTueur(x.id, x.pv); } } else { t === "s" ? soigner(i, n) : degats(i, n); dire(D(i).nom + (t === "s" ? " : +" : " : \u2212") + n + " PV."); } cacher(); if (t === "s" && UI.sh?.[0] === "cible") ACT.fermer(); },
   /* repos */
   dv(i) { const p = D(i), k = calc(p); M(i, { dvu: p.dvu + 1 }); const r = jetDes("Dé de vie", "1d" + k.dv + (k.m.con ? sg(k.m.con).replace("\u2212", "-") : ""), false, { soin: 1, qui: p.nom }); soigner(i, r.t); },
-  reposcourt(i) { const p = D(i), k = calc(p), r = { ...p.res }; for (const x of k.res) if (x.r === "c") r[x.k] = 0; M(i, { res: r, emp: { ...p.emp, p: 0 } }); ACT.fermer(); dire("Repos court terminé."); },
-  reposlong(i, muet) { const p = D(i), k = calc(p), ep = Math.max(0, p.ep - 1), mx = calc({ ...p, ep }).pvm; M(i, { pv: mx, pvt: 0, res: {}, emp: {}, ep, dvu: Math.max(0, p.dvu - Math.max(1, Math.floor(k.niv / 2))), conc: "", cdd: 0, mort: { s: 0, e: 0 }, et: p.et.filter(e => e !== "Inconscient" && e !== "À terre"), tr: { a: 0, b: 0, r: 0, m: 0 } }); if (!muet) dire("Repos long : PV, sorts et capacités récupérés."); },
+  reposcourt(i) { const p = D(i), k = calc(p), r = { ...p.res }; for (const x of k.res) if (x.r === "c") r[x.k] = 0; M(i, { inv: p.inv.map(x => x.cu && x.cr === "c" ? { ...x, cu: 0 } : x), res: r, emp: { ...p.emp, p: 0 } }); ACT.fermer(); dire("Repos court terminé."); },
+  reposlong(i, muet) { const p = D(i), k = calc(p), ep = Math.max(0, p.ep - 1), mx = calc({ ...p, ep }).pvm; M(i, { inv: p.inv.map(x => x.cu && x.cr !== "n" ? { ...x, cu: 0 } : x), pv: mx, pvt: 0, res: {}, emp: {}, ep, dvu: Math.max(0, p.dvu - Math.max(1, Math.floor(k.niv / 2))), conc: "", cdd: 0, mort: { s: 0, e: 0 }, et: p.et.filter(e => e !== "Inconscient" && e !== "À terre"), tr: { a: 0, b: 0, r: 0, m: 0 } }); if (!muet) dire("Repos long : PV, sorts et capacités récupérés."); },
   tousrepos() { for (const p of groupe()) ACT.reposlong(p.id, 1); const t = D(TB()); if (t) ACT.heure(8); dire("Le groupe a dormi."); },
   /* dés */
   dplus(n) { UI.dq[n] = (UI.dq[n] || 0) + 1; rendre(); }, dmod(n) { UI.dm += +n; rendre(); }, dvide() { UI.dq = {}; UI.dm = 0; rendre(); },
@@ -81,16 +80,16 @@ const ACT = {
   dav(v) { UI.av = +v; d20("d20", UI.dm); UI.dm = 0; rendre(); }, des(l, f, c) { jetDes(l, f, !!c, { bs: appl }); },
   cache(_, el) { Store.s.opt.cache = !(Store.s.opt.cache !== false); Store.sauver(); rendre(); },
   /* combat */
-  ajgroupe() { const f = fight(), g = groupe().filter(p => !f.l.some(x => x.pj === p.id)); setFight({ cid: f.cid || uid("c"), l: [...f.l, ...g.map(p => ({ id: uid("c"), n: p.nom, k: "pj", pj: p.id, dx: calc(p).m.dex }))] }); UI.sh = null; rendre(); },
-  ajpj(i) { const f = fight(), p = D(i); setFight({ cid: f.cid || uid("c"), l: [...f.l, { id: uid("c"), n: p.nom, k: "pj", pj: i, dx: calc(p).m.dex }] }); },
+  ajgroupe() { const f = fight(), g = groupe().filter(p => !f.l.some(x => x.pj === p.id)); setFight({ cid: f.cid || uid("c"), l: [...f.l, ...g.map(p => ({ id: uid("c"), n: p.nom, k: "pj", pj: p.id, dx: calc(p).ini }))] }); UI.sh = null; rendre(); },
+  ajpj(i) { const f = fight(), p = D(i); setFight({ cid: f.cid || uid("c"), l: [...f.l, { id: uid("c"), n: p.nom, k: "pj", pj: i, dx: calc(p).ini }] }); if (UI.cq) { UI.cq = ""; rendre(); dire(p.nom + " rejoint le combat."); } },
   ajx() { const d = UI.d, f = fight(), pv = cl01(d.xpv ?? 11, 1, 9999), b = cl01(d.xi ?? 1, -10, 30); setFight({ cid: f.cid || uid("c"), l: [...f.l, { id: uid("c"), n: d.xn || "Combattant", k: "m", ini: de(20) + b, dx: b, pv, max: pv, ca: cl01(d.xca ?? 13, 1, 40), st: [] }] }); ACT.fermer(); },
-  aucbt(n) { ajouterMonstre(monstre(n), 1); dire(n + " rejoint le combat."); },
+  aucbt(n, q = 1) { ajouterMonstre(monstre(n), +q); if (UI.cq) { UI.cq = ""; rendre(); } dire(+q > 1 ? q + " " + T(n) + " : ajoutés au combat." : n + " rejoint le combat."); },
   debut() { const f = fight(), cid = f.cid || uid("c"); setFight({ cid, on: true, rd: 1, prep: true, cur: tri({ ...f, cid })[0]?.id || "" }); attendreIni(); },
-  inimanq() { const f = fight(); for (const x of f.l) if (x.pj && iniDe(x, f) == null) { const p = D(x.pj); if (p) M(x.pj, { ini: de(20) + calc(p).m.dex, iniC: f.cid }); } attendreIni(); },
+  inimanq() { const f = fight(); for (const x of f.l) if (x.pj && iniDe(x, f) == null) { const p = D(x.pj); if (p) M(x.pj, { ini: de(20) + calc(p).ini, iniC: f.cid }); } attendreIni(); },
   inival(id) { fixIni(id, cl01(UI.d.n, -20, 99)); ACT.fermer(); }, inijet(id) { const x = fight().l.find(y => y.id === id); fixIni(id, de(20) + (x.dx || 0)); ACT.fermer(); },
   suiv() { suivant(1); vibre(); }, prec() { suivant(-1); }, vider() { setFight({ l: [], on: false, cid: "", cur: "", rd: 1 }); },
   finir(px) { if (+px) for (const p of groupe()) M(p.id, { px: p.px + +px }); setFight({ l: [], on: false, cid: "", cur: "", rd: 1 }); UI.sh = null; UI.pile = []; rendre(); dire("Combat terminé."); },
-  cpv(id, s) { const x = fight().l.find(y => y.id === id); if (s !== "0" && !N()) return dire("Entre un nombre."); const n = s === "0" ? -x.pv : +s === 1 ? N() : +s === -1 ? -N() : -Math.floor(N() / 2); setCb(id, { pv: cl01(x.pv + n, 0, x.max) }); ACT.fermer(); },
+  cpv(id, s) { const x = fight().l.find(y => y.id === id); if (s !== "0" && !N()) return dire("Entre un nombre."); const n = s === "0" ? -x.pv : +s === 1 ? N() : +s === -1 ? -N() : -Math.floor(N() / 2); const pv = cl01(x.pv + n, 0, x.max); setCb(id, { pv, ...(pv > 0 ? { tu: "" } : {}) }); ACT.fermer(); demanderTueur(id, x.pv); },
   cbtetat(id, e) { const x = fight().l.find(y => y.id === id), s = x.st || []; setCb(id, { st: s.includes(e) ? s.filter(z => z !== e) : [...s, e] }); },
   cbtcache(id) { const x = fight().l.find(y => y.id === id); setCb(id, { h: !x.h }); }, aqui(id) { setFight({ cur: id, on: true }); ACT.fermer(); },
   cbtsup(id) { const f = fight(); if (f.cur === id && f.l.length > 1) suivant(1); setFight({ l: fight().l.filter(x => x.id !== id) }); ACT.fermer(); },
@@ -102,7 +101,7 @@ const ACT = {
   /* campagne */
   nouvinfo(t) { const i = Store.creer(t, { titre: "", txt: "", secret: "", pub: false, st: DEF[t].st, cree: Date.now() }); ACT.ouvrir("info", i); },
   heure(n) { const t = D(TB()); if (!t) return; const h = t.h + +n; M(TB(), { h: h % 24, jour: t.jour + Math.floor(h / 24) }); }, meteo() { M(TB(), { met: pioche(GEN.meteo) }); },
-  gen(k) { const r = pioche(Object.keys(NOMS_R)), t = k === "pnj" ? `${nomRaceAleatoire(r)}, ${r.toLowerCase()}, ${pioche(GEN.metiers)}, ${pioche(GEN.traits)}, ${pioche(GEN.secrets)}.` : k === "taverne" ? pioche(GEN.tav1) + " " + pioche(GEN.tav2) : pioche(GEN[k]) + (k === "lieux" ? "" : "."); UI.gen = { k, t }; rendre(); },
+  gen(k) { const t = k === "taverne" ? pioche(GEN.tav1) + " " + pioche(GEN.tav2) : pioche(GEN[k]) + (k === "lieux" ? "" : "."); UI.gen = { k, t }; rendre(); },
   gengarde() { const g = UI.gen, pnj = g.k === "pnj", s = g.t.replace(/\.$/, "").split(", "); const i = Store.creer(pnj ? "pnj" : "lieu", { titre: pnj ? s[0] : T(s[0]), txt: pnj ? s.slice(1, 4).map(T).join(", ") : "", secret: pnj ? s.slice(4).map(T).join(", ") : "", pub: false, st: pnj ? "Neutre" : "", cree: Date.now() }); UI.gen = null; ACT.ouvrir("info", i); },
   noms() { const r = UI.d.gr || Object.keys(NOMS_R)[0], l = new Set(); while (l.size < 6) l.add(nomRaceAleatoire(r)); UI.noms = [...l]; rendre(); },
   tresor() { UI.tre = { l: tresor(+(UI.d.tfp || 0), UI.d.tty || "i") }; rendre(); },
@@ -112,16 +111,16 @@ const ACT = {
   jetgroupe() { const t = UI.d.jg || "Perception", dd = cl01(UI.d.jdd ?? 15, 0, 60); UI.d.jr = groupe().map(p => { const k = calc(p), b = t.startsWith("s:") ? k.sv[t.slice(2)] : k.comp(t), d = de(20); return { n: p.nom, d, b, t: d + b, ok: d + b >= dd }; }); rendre(); },
   /* tables et sauvegarde */
   sync(v) { const t = Store.s.tables[Store.s.camp]; t.sync = v === "1"; if (D(TB())) M(TB(), { sync: t.sync }); Store.sauver(); Synchro.maj(); rendre(); },
-  camp(c) { Store.s.camp = c; Store.sauver(); Synchro.maj(); UI.sh = null; UI.pile = []; UI.hist = []; if (estMJ()) publier(); rendre(); }, nouvtable() { nouvelleTable("Table " + (Object.keys(Store.s.tables).length + 1)); ACT.camp(Store.s.camp); dire("Nouvelle table créée."); },
+  camp(c) { Store.s.camp = c; Store.s.role = Store.s.tables[c]?.role || ""; Store.sauver(); Synchro.maj(); UI.sh = null; UI.pile = []; UI.hist = []; UI.vu = ""; if (estMJ()) publier(); rendre(); }, nouvtable(r) { nouvelleTable("Table " + (Object.keys(Store.s.tables).length + 1), "", false, r); ACT.camp(Store.s.camp); dire("Nouvelle table créée."); },
   copier(t) { copier(t); }, copiertxt() { copier(UI.d.txt); },
   export() { const t = Store.exporter(true), d = new Date(); enregistrer(`jdr-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`, t); },
-  importer(txt) { try { const n = Store.importer(typeof txt === "string" && txt ? txt : UI.d.imp || ""); UI.sh = null; UI.pile = []; if (!Store.s.role) Store.s.role = "joueur"; UI.tab = TABS[Store.s.role][0][0]; Synchro.maj(); rendre(); dire(n + " fiches restaurées."); } catch { dire("Ce texte n'est pas une sauvegarde de l'appli."); } },
+  importer(txt) { try { const n = Store.importer(typeof txt === "string" && txt ? txt : UI.d.imp || ""); UI.sh = null; UI.pile = []; rolesAnciens(); UI.tab = TABS[Store.s.role]?.[0][0] || ""; Synchro.maj(); rendre(); dire(n + " fiches restaurées."); } catch { dire("Ce texte n'est pas une sauvegarde de l'appli."); } },
   /* images et AideDD */
   imgpub(o) { M("img-" + o, { pub: !D("img-" + o)?.pub }); }, imgsup(o) { M("img-" + o, { d: "", pub: true }); ACT.fermer(); dire("Image retirée."); }, tourner() { if (CR) tournerCR(); }, garderphoto() { garderPhoto(); },
   adlire() { analyserAidedd(UI.d.xt || ""); },
   adcreer() { const f = UI.d.ad.f, mj = estMJ(); UI.sh = null; UI.pile = []; const i = creerPj(f); if (!mj) { Store.s.moi[Store.s.camp] = i; UI.tab = "fiche"; } rendre(); scrollTo(0, 0); dire(f.nom + " importé."); },
   admaj(i) { const { inv, or, ...f } = UI.d.ad.f, p = D(i), av = [p.pv, calc(p).pvm]; M(i, f); ajuster(i, av); UI.sh = null; UI.pile = []; rendre(); dire(f.nom + " mis à jour."); },
-  langue(l) { choisirLangue(l); }, exemple() { exemple(); }, "": () => {}
+  langue(l) { choisirLangue(l); }, "": () => {}
 };
 const tAuto = p => p.et.includes("Empoisonné") || p.et.includes("Effrayé") || p.ep >= 1 ? -1 : 0;
 const appl = r => !estMJ() ? [] : [["Appliquer à…", `ouvrir|cible|${r.t}|d`]];
@@ -163,17 +162,17 @@ const champActif = () => { const a = document.activeElement; return a && a.match
 let attente = false;
 function rendre() {
   attente = false; const S = Store.s, app = $("#app"), nav = $("nav"), dlg = $("#dlg"), ac = document.activeElement, fid = ac?.id, sel = champActif() && ac.type !== "search" ? [ac.selectionStart, ac.selectionEnd] : null;
-  const acc = !S.role || !S.camp; document.body.className = (S.role === "mj" ? "mj" : "") + (acc ? " acc" : "");
+  const acc = !S.role || !S.camp || !S.tables[S.camp], choix = acc && S.camp && S.tables[S.camp]; document.body.className = (S.role === "mj" ? "mj" : "") + (acc ? " acc" : "");
   $("#de").hidden = nav.hidden = $(".top").hidden = acc; app.style.paddingBottom = acc ? "0" : "";
   try {
-    if (acc) app.innerHTML = vAccueil();
+    if (acc) app.innerHTML = choix ? vRole() : vAccueil();
     else {
       const tabs = TABS[S.role]; if (!tabs.some(t => t[0] === UI.tab)) UI.tab = tabs[0][0]; const [e, x] = Synchro.etat(), t = S.tables[S.camp], p = moi();
       const nm = D(TB())?.nom || t.nom; if (nm !== t.nom) { t.nom = nm; Store.sauver(); }
-      $(".top").innerHTML = `<div><button class="ib" data-do="ouvrir|menu" aria-label="Menu">${ic("menu")}</button><button class="nt ib" style="width:auto" data-do="ouvrir|table"><b>${esc(t.nom)}</b><small><span class="pt ${e}"></span>${{ local: "Local", ok: "En ligne", att: "Connexion…", err: "Erreur" }[e]}</small></button><button class="ib" data-do="ouvrir|aide" aria-label="Aide de jeu">${ic("aide")}</button></div>`;
+      $(".top").innerHTML = `<div><button class="ib" data-do="ouvrir|menu" aria-label="Menu">${ic("menu")}</button><button class="nt ib" style="width:auto" data-do="ouvrir|table"><b>${esc(t.nom)}</b><small><span class="pt ${e}"></span>${{ local: "Local", ok: "En ligne", att: "Connexion…", err: "Erreur" }[e]}</small></button><button class="ib" data-do="ouvrir|aide" aria-label="Aide de jeu">${ic("aide")}</button></div>${barreDemo()}`;
       const sansPj = !estMJ() && !p && UI.tab !== "groupe";
       app.innerHTML = sansPj ? `<div class="g"><div class="sec">${vide(`<span class="an" style="font-size:44px;line-height:1.05;color:var(--ink)">Qui joues-tu ?</span><br>Crée ton personnage, importe-le d'AideDD, ou reprends-en un déjà présent à la table.`, btn(ic("plus") + "Créer un personnage", "nouveau", "p") + btn("Importer d'AideDD (XML)", "ouvrir|aidedd") + (groupe().length || Object.values(S.docs).some(d => d.t === "pj" && d.m) ? btn("Choisir un personnage", "ouvrir|choix") : ""))}</div></div>` : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => vFiche(p), tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]();
-      nav.innerHTML = `<div>${tabs.map(([k, n]) => `<button data-do="tab|${k}" ${UI.tab === k ? 'aria-current="page"' : ""}>${ic(k)}${n}</button>`).join("")}</div>`; $("#de").innerHTML = ic("de");
+      const nl = nonLus(); nav.innerHTML = `<div>${tabs.map(([k, n]) => `<button data-do="tab|${k}" ${UI.tab === k ? 'aria-current="page"' : ""}>${ic(k)}${n}${k === "groupe" && nl ? `<i class="nb1">${nl}</i>` : ""}</button>`).join("")}</div>`; $("#de").innerHTML = ic("de");
     }
     if (UI.sh) {
       const [t, h] = SH[UI.sh[0]](...UI.sh.slice(1)); if (!t && !h) { UI.sh = null; UI.pile = []; } else {
@@ -193,6 +192,7 @@ Store.cb = (id, distant) => {
     if (d.t === "pj" && estMJ()) { const f = D(FI()); if (f?.on) { const x = f.l.find(y => y.id === f.cur); if (distant && x?.pj === id && D(id)?.fin === f.cid + ":" + f.rd) { suivant(1); dire((D(id).nom || "Le joueur") + " a fini son tour."); } else { publier(); attendreIni(); } } }
     if (d.t === "combat" && !estMJ()) { const co = D(id), p = moi(), x = co?.on && co.l.find(y => y.id === co.cur), v = co ? co.cid + ":" + co.rd + ":" + co.cur : ""; if (x && p && x.pj === p.id && UI.vu !== v) { UI.vu = v; M(p.id, { tr: { a: 0, b: 0, r: 0, m: 0 } }); dire("À toi de jouer !"); vibre(); } }
   }
+  if (distant && d.c === Store.s.camp && d.t === "ech") { const e = D(id), v = e && e.st + ego(); if (e && UI.ve?.[id] !== v) { (UI.ve ??= {})[id] = v; if (pourMoi(e) && Date.now() - e.cree < 6e5 && (e.st === "att" || e.st === "msg") && !Store.s.lu?.[cleLu(id)]) { dire(T(nomDe(e.de)) + (e.st === "att" ? " " + T("te propose un échange.") : " " + T("t'a écrit."))); vibre(); } else if (e.de === ego() && (e.st === "ok" || e.st === "non") && Date.now() - e.cree < 864e5) dire(T(nomDe(e.a)) + (e.st === "ok" ? " " + T("a accepté ton offre.") : " " + T("a refusé ton offre."))); } }
   if (distant && champActif()) attente = true; else planifier();
 };
 
@@ -202,42 +202,26 @@ function chemin(f, v) { const [i, k, ...r] = f.split("/"), p = D(i); if (!p) ret
 document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
   if (d.f) { let v = t.value; const p = D(d.f.split("/")[0]), k = d.f.split("/"); if (t.hasAttribute("data-n") || (k.length === 2 && typeof p?.[k[1]] === "number")) v = parseFloat(String(v).replace(",", ".")) || 0; if (k[1] === "h") v = cl01(v, 0, 23); chemin(d.f, v); }
-  else if (d.c) chemin(d.c, t.checked); else if (d.uc) UI.d[d.uc] = t.checked; else if (d.v) { UI[d.v] = t.value; UI.voir = 60; rendre(); } else if (d.cn) setCb(d.cn, { note: t.value });
+  else if (d.c) chemin(d.c, t.checked); else if (d.uc) UI.d[d.uc] = t.checked; else if (d.r) rendre(); else if (d.tu) { const b = UI.d.b, x = fight().l.find(y => y.id === d.tu); for (const [k, s] of [[x.tu, -1], [t.value, 1]]) if (b.p[k]) b.p[k].tu = Math.max(0, b.p[k].tu + s); setCb(d.tu, { tu: t.value || "-" }); } else if (d.b) { const [i, k] = d.b.split("/"); UI.d.b.p[i][k] = t.value === "" ? "" : Math.max(-20, Math.min(99, parseInt(t.value, 10) || 0)); rendre(); } else if (d.v) { UI[d.v] = t.value; UI.voir = 60; rendre(); } else if (d.cn) setCb(d.cn, { note: t.value });
   else if (t.id === "fimg" && t.files[0]) chargerPhoto(t.files[0], d.own, d.ty === "pj" ? true : null);
   else if (t.id === "fxml" && t.files[0]) fichierAidedd(t.files[0]);
   else if (t.id === "fic" && t.files[0]) t.files[0].text().then(x => ACT.importer(x));
 });
 document.addEventListener("input", e => {
   const t = e.target, d = t.dataset; if (d.u) UI.d[d.u] = t.value;
-  if (d.q) { UI[d.q] = t.value; UI.voir = 60; if (d.q === "bq") { $("#lb").innerHTML = lBete(); traduire($("#lb")); } else if (d.q === "q") { const i = UI.sh[1] || "", p = i && D(i); $("#ls").innerHTML = lSorts(i, p ? Math.max(0, ...emplacements(p).map(x => x.niv)) : 9); traduire($("#ls")); } else if (d.q === "qm") { $("#lm").innerHTML = lMagie(); traduire($("#lm")); } else rendre(); }
+  if (d.q) { UI[d.q] = t.value; UI.voir = 60; if (d.q === "bq") { $("#lb").innerHTML = lBete(); traduire($("#lb")); } else if (d.q === "q") { const i = UI.sh[1] || "", p = i && D(i); $("#ls").innerHTML = lSorts(i, p ? Math.max(0, ...emplacements(p).map(x => x.niv)) : 9); traduire($("#ls")); } else if (d.q === "qm") { $("#lm").innerHTML = lMagie(); traduire($("#lm")); } else if (d.q === "cq") { $("#lc").innerHTML = lCq(); traduire($("#lc")); } else rendre(); }
 });
 document.addEventListener("focusout", () => setTimeout(() => { if (attente && !champActif()) planifier(); }, 80));
-document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "u_code") ACT.rejoindre(); if (e.key === "Enter" && e.target.matches("input[data-f]")) e.target.blur(); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "u_code") ACT.rejoindre(); if (e.key === "Enter" && e.target.id === "u_km") ACT.cleok(); if (e.key === "Enter" && e.target.matches("input[data-f]")) e.target.blur(); });
 globalThis.retour = () => { if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } const t = Store.s.role && TABS[Store.s.role][0][0]; if (t && UI.tab !== t) { ACT.tab(t); return true; } return false; };
 
-/* ---------- Exemple ---------- */
 const X = (f, e) => LANG === "en" ? e : f;
-function exemple() {
-  nouvelleTable(X("Exemple : la mine aux échos", "Example: the echoing mine"));
-  const S = a => a.map(n => ({ n, p: true }));
-  const ly = creerPj({ nom: "Lyra", race: "Haut-elfe", cl: "Magicien", sous: true, niv: 5, joueur: "Alix", base: tableau("Magicien"), aut: { ...zero(), int: 2 }, comp: { Arcanes: 1, Histoire: 1, Investigation: 1, Perception: 1 }, arm: "Armure de mage / draconique", sorts: S(["Trait de feu", "Rayon de givre", "Main de mage", "Lumière", "Bouclier", "Projectile magique", "Détection de la magie", "Sommeil", "Foulée brumeuse", "Rayon ardent", "Toile d'araignée", "Boule de feu", "Contresort"]).concat([{ n: "Identification", p: false }]), arms: [{ n: "Dague", b: "Dague" }], inv: [{ id: "o1", n: "Potion de guérison", q: 2, dg: "2d4+2", w: 0.2 }, { id: "o2", n: "Rations (1 jour)", q: 5, w: 1 }, { id: "o3", n: "Grimoire", q: 1, w: 1.5, tx: "Contient tous mes sorts." }], or: { pp: 0, po: 64, pe: 0, pa: 12, pc: 0 }, px: 6800, emp: { 1: 1, 2: 1 } });
-  const th = creerPj({ nom: "Torvald", race: "Nain des collines", cl: "Clerc", sous: true, niv: 5, joueur: "Noé", base: tableau("Clerc"), aut: { ...zero(), sag: 2 }, comp: { "Médecine": 1, Religion: 1, Intuition: 1 }, arm: "Cotte de mailles", bcl: true, sorts: S(["Flamme sacrée", "Assistance", "Stabilisation", "Thaumaturgie", "Soins", "Mot de guérison", "Bénédiction", "Éclair traçant", "Arme spirituelle", "Aide", "Esprits gardiens", "Retour à la vie"]), arms: [{ n: "Marteau de guerre", b: "Marteau de guerre" }], inv: [{ id: "o1", n: "Trousse de soins", q: 1, w: 1.5 }, { id: "o2", n: "Eau bénite", q: 1, w: 0.5 }], px: 6800, conc: "Bénédiction" });
-  const br = creerPj({ nom: "Brakka", race: "Demi-orque", cl: "Barbare", sous: true, niv: 5, joueur: "Sacha", base: tableau("Barbare"), aut: { ...zero(), for: 2 }, comp: { "Athlétisme": 1, Intimidation: 1, Survie: 1, Perception: 1 }, arm: "Défense sans armure (CON)", arms: [{ n: "Hache à deux mains", b: "Hache à deux mains" }, { n: "Javeline", b: "Javeline" }], inv: [{ id: "o1", n: "Potion de guérison", q: 1, dg: "2d4+2", w: 0.2 }], px: 6800, res: { rage: 1 } });
-  degats(ly, 9); degats(br, 21);
-  const c = (t, f) => Store.creer(t, { secret: "", pub: true, cree: Date.now(), ...f });
-  c("quete", { titre: X("Retrouver les mineurs disparus", "Find the missing miners"), st: "En cours", txt: X("Six mineurs ne sont pas remontés. Le contremaître offre 200 po.", "Six miners never came back up. The foreman offers 200 gp."), secret: X("Deux d'entre eux travaillent pour les gobelins.", "Two of them work for the goblins.") });
-  c("pnj", { titre: X("Hesta, contremaître", "Hesta, foreman"), st: "Amical", txt: X("Boite légèrement, parle fort, paie comptant.", "Slight limp, loud voice, pays cash."), secret: X("Doit de l'argent à la guilde des voleurs.", "Owes money to the thieves' guild.") });
-  c("lieu", { titre: X("La mine aux échos", "The echoing mine"), st: "", pub: false, txt: X("Trois niveaux, un ours-hibou au fond.", "Three levels, an owlbear at the bottom."), secret: "" });
-  ajouterMonstre(MONS["Hobgobelin"], 1); ajouterMonstre(MONS["Gobelin"], 3);
-  const f = fight(); setFight({ l: [...f.l, ...[ly, th, br].map(i => ({ id: uid("c"), n: D(i).nom, k: "pj", pj: i, dx: calc(D(i)).m.dex }))] });
-  for (const i of [ly, th, br]) M(i, { ini: de(20) + calc(D(i)).m.dex, iniC: fight().cid });
-  Store.s.moi[Store.s.camp] = ly; Store.s.role = "mj"; publier(); ACT.debut(); Store.s.role = "joueur"; UI.tab = "fiche"; Synchro.maj(); rendre(); scrollTo(0, 0); dire("Table d'exemple prête. Change de rôle dans le menu.");
-}
+Object.assign(ACT, ACT_PNJ, ACT_TABLE);
 
 /* ---------- Démarrage ---------- */
 $("#dlg").addEventListener("cancel", e => { if (e.target !== $("#dlg")) return; /* le sélecteur de fichiers émet aussi « cancel » */ e.preventDefault(); ACT.fermer(); });
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) { UI.pile = []; ACT.fermer(); } });
 Synchro.sur = () => { if (champActif()) attente = true; else planifier(); };
-function demarrer(etat) { if (etat && typeof etat === "object" && etat.UI) Object.assign(UI, etat.UI); Store.charger(); choisirLangue(Store.s.opt.lang || (/^fr/i.test(navigator.language || "fr") ? "fr" : "en"), false); if (!UI.tab && Store.s.role) UI.tab = TABS[Store.s.role]?.[0][0] || ""; rendre(); Synchro.demarrer(); }
+function demarrer(etat) { if (etat && typeof etat === "object" && etat.UI) Object.assign(UI, etat.UI); Store.charger(); choisirLangue(Store.s.opt.lang || (/^fr/i.test(navigator.language || "fr") ? "fr" : "en"), false); rolesAnciens(); if (!UI.tab && Store.s.role) UI.tab = TABS[Store.s.role]?.[0][0] || ""; rendre(); Synchro.demarrer(); }
 { const h = globalThis.claude?.hot; h?.snapshot?.(() => ({ UI: JSON.parse(JSON.stringify({ ...UI, sh: UI.sh?.[0] === "cadre" ? null : UI.sh })) })); if (h?.ready) h.ready(demarrer); else demarrer(h?.data); }
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !WEBC() && !globalThis.JDR_CLAUDE && !globalThis.AndroidJDR && globalThis.top === globalThis) navigator.serviceWorker.register("sw.js").catch(() => {});

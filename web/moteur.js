@@ -27,9 +27,13 @@ const LETTRE = Object.fromEntries(Object.entries(CLASSES).filter(([, c]) => c.l)
 
 const zero = () => ({ for: 0, dex: 0, con: 0, int: 0, sag: 0, cha: 0 });
 const DEF = {
-  pj: { nom: "", joueur: "", race: "Humain", raceP: "", cl: "Guerrier", sous: false, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "" },
+  pj: { nom: "", joueur: "", race: "Humain", raceP: "", cl: "Guerrier", sous: false, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
   fight: { on: false, prep: false, cid: "", rd: 1, cur: "", l: [] }, combat: { on: false, cid: "", rd: 1, cur: "", l: [] },
-  jets: { l: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false },
+  jets: { l: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "" },
+  ech: { de: "", a: "", txt: "", don: [], dor: {}, dem: [], dmo: {}, st: "att", cree: 0 },
+  bilan: { cree: 0, jour: 1, rd: 1, iss: 0, dif: 1, mvp: "", note: "", px: 0, pj: [], mo: [] },
+  objet: { o: {}, cree: 0 },
+  gens: { nom: "", typ: "citoyen", lieu: 0, race: "Humain", sx: 0, age: 1, ans: 30, tmp: [], met: 0, app: [], man: 0, stock: [], prix: 1, bourse: 0, note: "", pub: false, sv: false, cree: 0, secret: {}, fic: {} },
   quete: { titre: "", txt: "", secret: "", pub: false, st: "En cours", cree: 0 }, pnj: { titre: "", txt: "", secret: "", pub: false, st: "Neutre", cree: 0 },
   lieu: { titre: "", txt: "", secret: "", pub: false, st: "", cree: 0 }, note: { titre: "", txt: "", secret: "", pub: false, st: "", cree: 0 },
   img: { d: "", pub: false },
@@ -54,6 +58,9 @@ function D(id) {
   if (d.t === "pj") { for (const k of ["caps", "sorts", "psorts", "inv", "arms"]) o[k] = o[k].filter(x => typeof x === "object" && typeof x.n === "string"); o.et = o.et.filter(x => typeof x === "string");
     const libre = n => SORTS[n] || o.psorts.some(x => x.n === n) ? n : nomLibre(n) || n; o.sorts = o.sorts.map(x => { const n = libre(x.n); return n === x.n ? x : { ...x, n }; }); if (o.conc) o.conc = libre(o.conc);
     if (!RACES[o.race]) { const r = AD_RACE[plat(o.race)]; if (!r) o.raceP = o.race; o.race = r || "Autre"; } }
+  if (d.t === "ech") for (const k of ["don", "dem"]) o[k] = o[k].filter(x => typeof x === "object" && typeof x.n === "string");
+  if (d.t === "bilan") for (const k of ["pj", "mo"]) o[k] = o[k].filter(x => typeof x === "object" && typeof x.n === "string");
+  if (d.t === "gens") o.stock = o.stock.filter(x => typeof x === "object" && typeof x.n === "string");
   if (d.t === "fight" || d.t === "combat") o.l = o.l.filter(x => typeof x === "object" && typeof x.id === "string");
   return Store.cache[id] = o;
 }
@@ -61,28 +68,39 @@ const M = (id, f) => Store.mettre(id, f);
 const tous = t => Store.de(t).map(d => D(d.id)).filter(Boolean);
 const groupe = () => tous("pj").sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 const estMJ = () => Store.s.role === "mj";
+const moiId = () => Store.s.moi[Store.s.camp] || "";
+/* Rubrique cachée à celui qui regarde ? Le MJ et le propriétaire voient tout */
+const cache = (p, k) => !estMJ() && p.id !== moiId() && (!!p.vis[k] || (k === "pv" && !!D(CO())?.on && D(CO()).l.some(x => x.pj === p.id)));
 const moi = () => D(Store.s.moi[Store.s.camp]);
 const TB = () => "table-" + Store.s.camp;
 
+/* Effets des objets portés : { ca, sv, att, deg, dd, vit, pvm, ini, "car:for", "fix:for", "comp:Discrétion" } */
+const actif = x => !!x.ac && +x.q > 0 && (!x.al || !!x.li);
+function effets(p) {
+  const e = {}; for (const x of p.inv) if (actif(x) && Array.isArray(x.ef)) for (const f of x.ef) { const k = String(f?.k || ""), v = Math.max(-30, Math.min(k === "pvm" ? 200 : 30, +f?.v || 0)); if (!k || k === "txt") continue; e[k] = k.startsWith("fix:") ? Math.max(e[k] || 0, v) : (e[k] || 0) + v; }
+  return e;
+}
+/* Attaques : armes de la fiche, puis armes sur mesure équipées */
+const armes = p => [...p.arms, ...p.inv.filter(x => x.am && typeof x.am === "object" && actif(x)).map(x => ({ ...x.am, n: x.n, b: "", inv: String(x.id) }))];
 function calc(p) {
-  const cl = CLASSES[p.cl] || CLASSES.Guerrier, ra = RACES[p.race] || RACES.Autre, niv = cl01(p.niv, 1, 20), pb = 2 + Math.floor((niv - 1) / 4), car = {}, m = {};
-  for (const [k] of CARS) { car[k] = cl01((+p.base[k] || 0) + (ra.b[k] || 0) + (+p.aut[k] || 0), 1, 30); m[k] = mod(car[k]); }
+  const cl = CLASSES[p.cl] || CLASSES.Guerrier, ra = RACES[p.race] || RACES.Autre, niv = cl01(p.niv, 1, 20), pb = 2 + Math.floor((niv - 1) / 4), car = {}, m = {}, ef = effets(p);
+  for (const [k] of CARS) { car[k] = cl01((+p.base[k] || 0) + (ra.b[k] || 0) + (+p.aut[k] || 0) + (ef["car:" + k] || 0), 1, 30); if (ef["fix:" + k] > car[k]) car[k] = Math.min(30, ef["fix:" + k]); m[k] = mod(car[k]); }
   const aura = p.cl === "Paladin" && niv >= 6 ? Math.max(1, m.cha) : 0;
   const mait = k => cl.sv.includes(k) || !!p.sv[k] || (p.cl === "Moine" && niv >= 14), sv = {};
-  for (const [k] of CARS) sv[k] = m[k] + (mait(k) ? pb : 0) + aura;
+  for (const [k] of CARS) sv[k] = m[k] + (mait(k) ? pb : 0) + aura + (ef.sv || 0);
   const tat = p.cl === "Barde" && niv >= 2 ? Math.floor(pb / 2) : 0;
-  const comp = n => { const c = COMPS.find(x => x[0] === n), r = +p.comp[n] || 0; return m[c[1]] + (r ? pb * Math.min(2, r) : tat); };
+  const comp = n => { const c = COMPS.find(x => x[0] === n), r = +p.comp[n] || 0; return m[c[1]] + (r ? pb * Math.min(2, r) : tat) + (ef["comp:" + n] || 0); };
   const a = ARMURES[p.arm] || ARMURES.Aucune;
-  const ca = a[0] + (a[1] ? Math.min(m.dex, a[1]) : 0) /* armure lourde : ni bonus ni malus de DEX */ + (a[3] ? m[a[3]] : 0) + (p.bcl ? 2 : 0) + (+p.cab || 0);
+  const ca = a[0] + (a[1] ? Math.min(m.dex, a[1]) : 0) /* armure lourde : ni bonus ni malus de DEX */ + (a[3] ? m[a[3]] : 0) + (p.bcl ? 2 : 0) + (+p.cab || 0) + (ef.ca || 0);
   const nu = a[0] === 10 && !p.bcl;
   let vit = +p.vit || (ra.v + (p.cl === "Barbare" && niv >= 5 && !(a[1] === 0) ? 3 : 0) + (p.cl === "Moine" && nu && niv >= 2 ? [3, 4.5, 6, 7.5, 9][Math.floor((niv - 2) / 4)] : 0));
-  if (p.ep >= 2) vit /= 2;
+  vit = Math.max(0, vit + (ef.vit || 0)); if (p.ep >= 2) vit /= 2;
   if (p.ep >= 5 || p.et.some(e => ["Agrippé", "Entravé", "Étourdi", "Paralysé", "Pétrifié", "Inconscient"].includes(e))) vit = 0;
-  const inc = cl.inc, dd = inc ? 8 + pb + m[inc] : 0, att = inc ? pb + m[inc] : 0;
+  const inc = cl.inc, dd = inc ? 8 + pb + m[inc] + (ef.dd || 0) : 0, att = inc ? pb + m[inc] + (ef.dd || 0) : 0;
   const dv = cl.dv, base = dv + m.con + (niv - 1) * Math.max(1, dv / 2 + 1 + m.con) + (ra.pvn ? niv : 0) + (p.cl === "Ensorceleur" && p.sous ? niv : 0);
-  const pvm = Math.max(1, p.pva ? base : +p.pvm || 1), pvx = p.ep >= 4 ? Math.floor(pvm / 2) : pvm;
+  const pvm = Math.max(1, (p.pva ? base : +p.pvm || 1) + (ef.pvm || 0)), pvx = p.ep >= 4 ? Math.floor(pvm / 2) : pvm;
   const res = [...cl.ress.map(([k, n, r, f]) => ({ k, n, r: typeof r === "function" ? r(niv) : r, max: f(niv, m) })), ...(ra.c || []).filter(c => c[3]).map(c => ({ k: c[3], n: c[1], r: c[5], max: c[4] })), ...p.caps.filter(c => +c.max > 0).map(c => ({ k: String(c.id), n: c.n, r: c.r === "c" ? "c" : "l", max: +c.max }))].filter(r => r.max > 0);
-  return { cl, ra, niv, pb, car, m, sv, mait, comp, ca, vit, inc, dd, att, dv, pvm: pvx, res, pp: 10 + comp("Perception"), disc: !!a[2], crit: p.sous && cl.crit ? cl.crit(niv) : 20, natt: cl.att ? cl.att(niv) : 1, prep: cl.prep ? Math.max(1, cl.prep(niv, m)) : cl.l && CONNUS[cl.l] ? CONNUS[cl.l][niv - 1] : 0, min: cl.min ? cl.min(niv) : 0 };
+  return { ef, ini: m.dex + (ef.ini || 0), cl, ra, niv, pb, car, m, sv, mait, comp, ca, vit, inc, dd, att, dv, pvm: pvx, res, pp: 10 + comp("Perception"), disc: !!a[2], crit: p.sous && cl.crit ? cl.crit(niv) : 20, natt: cl.att ? cl.att(niv) : 1, prep: cl.prep ? Math.max(1, cl.prep(niv, m)) : cl.l && CONNUS[cl.l] ? CONNUS[cl.l][niv - 1] : 0, min: cl.min ? cl.min(niv) : 0 };
 }
 function emplacements(p, k = calc(p)) {
   const o = [], c = k.cl; let t = [];
@@ -120,16 +138,16 @@ function sortDes(s, niv, p, k) {
 function armeCalc(p, k, a) {
   const b = ARMES.find(x => x.n === a.b) || { d: a.d || "1d4", t: a.ty || "", p: a.p || "" }, pr = b.p || "";
   const st = CARS.some(c => c[0] === a.st) ? a.st : /distance/.test(pr) ? "dex" : /finesse/.test(pr) || (p.cl === "Moine" && !/lourde|deux mains/.test(pr)) ? (k.m.dex > k.m.for ? "dex" : "for") : "for";
-  const mg = +a.m || 0, md = k.m[st] + mg + (+a.bd || 0); let d = b.d;
+  const mg = +a.m || 0, md = k.m[st] + mg + (+a.bd || 0) + (k.ef.deg || 0); let d = b.d;
   if (p.cl === "Moine" && b.n === "Mains nues") d = "1d" + [4, 6, 8, 10][k.niv >= 17 ? 3 : k.niv >= 11 ? 2 : k.niv >= 5 ? 1 : 0];
-  return { n: a.n, pr, st, b: k.m[st] + (a.np ? 0 : k.pb) + mg + (+a.bt || 0), d: d + (md ? (md > 0 ? "+" : "-") + Math.abs(md) : "") + (b.t ? " " + b.t : "") };
+  return { n: a.n, pr, st, b: k.m[st] + (a.np ? 0 : k.pb) + mg + (+a.bt || 0) + (k.ef.att || 0), d: d + (md ? (md > 0 ? "+" : "-") + Math.abs(md) : "") + (b.t ? " " + b.t : "") };
 }
 
 /* ---------- Images ---------- */
 const IMG_OK = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const image = id => { const d = D("img-" + id); return d && IMG_OK.test(d.d) ? d.d : ""; };
 /* Picto et image d'une créature : { ty: famille, pi: picto, im: identifiant d'image } */
-const art = m => { const s = P_MO[m.n] || P_MO[m.ic] || "sFangedSkull"; return { ty: s[0], pi: s.slice(1), im: m.id || "m-" + slug(m.n || "x"), fo: fondDragon(P_MO[m.n] ? m.n : m.ic || "") }; };
+const art = m => { const s = m.pi ? "h" + m.pi : P_MO[m.n] || P_MO[m.ic] || "sFangedSkull"; return { ty: s[0], pi: s.slice(1), im: m.id || "m-" + slug(m.n || "x"), fo: fondDragon(P_MO[m.n] ? m.n : m.ic || "") }; };
 const DRAGONS = { blanc: "#56788e", bleu: "#1f4fa0", airain: "#8f6a2a", argent: "#5f6b75", or: "#94700f", bronze: "#7a5a24", cuivre: "#9a4f24", noir: "#2b2631", rouge: "#a3261d", vert: "#2b6a36" };
 const fondDragon = n => { if (!n.startsWith("Dragon")) return ""; const p = plat(n).split(" "); return Object.keys(DRAGONS).find(c => p.includes(c)) || ""; };
 const nomRace = p => p.race === "Autre" && p.raceP ? p.raceP : p.race;
@@ -166,6 +184,13 @@ function jetDes(l, f, crit, o = {}) { const r = lancerDes(f, crit), x = { l, t: 
 const autoAv = (p, k) => { let a = 0, d = 0; for (const e of p.et) { if (["À terre", "Aveuglé", "Effrayé", "Empoisonné", "Entravé"].includes(e)) d = 1; if (e === "Invisible") a = 1; } if (p.ep >= 3) d = 1; return a - d; };
 
 /* ---------- PV ---------- */
+/* Compteurs du combat en cours, pour le bilan : dégâts subis, soins reçus, chutes à 0 PV */
+const cidCb = () => { const f = estMJ() ? fight() : D(CO()); return f?.on ? f.cid : ""; };
+const compter = (p, k, n) => { const c = cidCb(); if (!c) return {}; const b = p.cs.c === c ? p.cs : { c, d: 0, s: 0, k: 0 }; return { cs: { ...b, [k]: (+b[k] || 0) + n } }; };
+/* Cinq états de santé, du plus grave au meilleur */
+const SANTE = [["À terre", "Down"], ["Blessé", "Wounded"], ["Affaibli", "Weakened"], ["Correct", "Fair"], ["Pleine santé", "Full health"]];
+const santeDe = (pv, mx) => pv <= 0 ? 0 : pv >= mx ? 4 : pv <= mx * .25 ? 1 : pv <= mx * .5 ? 2 : 3;
+const sante = n => { n = cl01(n, 0, 4); return `<span class="sn h${n}" data-nt="1"><i></i>${SANTE[n][LANG === "en" ? 1 : 0]}</span>`; };
 function degats(id, n) {
   const p = D(id); if (!p) return; n = cl01(n, 0, 9999); if (!n) return; const k = calc(p), f = {}; const abs = Math.min(+p.pvt || 0, n); let r = n - abs;
   if (abs) f.pvt = p.pvt - abs;
@@ -175,12 +200,13 @@ function degats(id, n) {
     if (!f.pv) { f.mort = { s: 0, e: r - p.pv >= k.pvm ? 3 : 0 }; f.conc = ""; f.cdd = 0; f.et = [...new Set([...p.et, "Inconscient", "À terre"])]; if (f.mort.e === 3) dire("Dégâts massifs : mort instantanée."); }
   }
   if (p.conc && f.conc === undefined) f.cdd = Math.max(10, Math.floor(n / 2), p.cdd);
+  Object.assign(f, compter(p, "d", n)); if (f.pv === 0 && p.pv > 0 && f.cs) f.cs.k++;
   M(id, f);
 }
 function soigner(id, n) {
   const p = D(id); if (!p) return; n = cl01(n, 0, 9999); if (!n) return; const k = calc(p), f = { pv: Math.min(k.pvm, Math.max(0, p.pv) + n) };
   if (p.pv <= 0) { f.mort = { s: 0, e: 0 }; f.et = p.et.filter(e => e !== "Inconscient"); }
-  M(id, f);
+  const g = f.pv - Math.max(0, p.pv); if (g > 0) Object.assign(f, compter(p, "s", g)); M(id, f);
 }
 function jetMort(id) {
   const p = D(id), r = d20("Jet contre la mort", 0, { dd: 10, qui: p.nom }), m = { ...p.mort };
@@ -196,12 +222,11 @@ const FI = () => "fight-" + Store.s.camp, CO = () => "combat-" + Store.s.camp;
 const fight = () => D(FI()) || DEF.fight;
 const iniDe = (x, f) => { if (x.pj) { const p = D(x.pj); if (p && p.iniC === f.cid && f.cid) return p.ini; } return typeof x.ini === "number" ? x.ini : null; };
 const tri = f => [...f.l].sort((a, b) => { const i = iniDe(a, f), j = iniDe(b, f); return (j ?? -99) - (i ?? -99) || (b.dx || 0) - (a.dx || 0) || a.n.localeCompare(b.n, "fr"); });
-const etatPv = (pv, max) => pv <= 0 ? "Hors de combat" : pv >= max ? "Indemne" : pv > max / 2 ? "Blessé" : pv > max / 4 ? "Mal en point" : "Au bord de la mort";
 function setFight(f) { if (D(FI())) M(FI(), f); else Store.creer("fight", { ...structuredClone(DEF.fight), ...f }, FI()); publier(); }
 const setCb = (id, g) => setFight({ l: fight().l.map(x => x.id === id ? { ...x, ...g } : x) });
 function publier() {
   if (!estMJ()) return; const f = fight();
-  const o = { on: f.on, cid: f.cid, rd: f.rd, cur: f.l.find(x => x.id === f.cur)?.h ? "" : f.cur, l: f.on ? tri(f).filter(x => !x.h).map(x => ({ id: x.id, n: x.n, k: x.k, pj: x.pj || "", ini: iniDe(x, f), e: x.pj ? "" : etatPv(x.pv, x.max), st: x.pj ? [] : x.st || [], ...(x.pj ? {} : art(monstre(x.mo) || { n: x.mo || "" })) })) : [] };
+  const o = { on: f.on, cid: f.cid, rd: f.rd, cur: f.l.find(x => x.id === f.cur)?.h ? "" : f.cur, l: f.on ? tri(f).filter(x => !x.h).map(x => ({ id: x.id, n: x.n, k: x.k, pj: x.pj || "", ini: iniDe(x, f), e: x.pj ? -1 : santeDe(x.pv, x.max), tu: x.tu || "", st: x.pj ? [] : x.st || [], ...(x.pj ? {} : art(monstre(x.mo) || { n: x.mo || "" })) })) : [] };
   const a = D(CO()); if (!a) { if (f.on) Store.creer("combat", o, CO()); return; }
   const g = {}; for (const k in o) if (JSON.stringify(a[k]) !== JSON.stringify(o[k])) g[k] = o[k]; if (Object.keys(g).length) M(CO(), g);
 }
@@ -217,8 +242,8 @@ function ajouterMonstre(m, n) {
   for (let i = 0; i < n; i++) l.push({ id: uid("c"), n: m.n + (n + dej > 1 ? " " + (dej + i + 1) : ""), k: "m", mo: m.n, ini, dx, pv: m.pv, max: m.pv, ca: m.ca, st: [] });
   setFight({ l, ...(f.cid ? {} : { cid: uid("c") }) });
 }
-const bestiaire = () => [...tous("monstre").map(x => ({ n: x.n || "Sans nom", fp: PX_FP[x.fp] != null ? x.fp : "0", ca: x.ca, pv: x.pv, ty: x.ty, vi: x.vi, tr: x.tr, at: lireAttaques(x.at.replace(/\n/g, ";")), id: x.id, ic: x.ic })), ...MONS_L];
-const monstre = n => bestiaire().find(m => m.n === n);
+const bestiaire = () => [...tous("monstre").map(x => ({ n: x.n || "Sans nom", fp: PX_FP[x.fp] != null ? x.fp : "0", ca: x.ca, pv: x.pv, ty: x.ty, vi: x.vi, tr: x.tr, at: lireAttaques(x.at.replace(/\n/g, ";")), id: x.id, ic: x.ic })), ...tous("gens").filter(x => x.sv).map(gensMonstre), ...MONS_L];
+const monstre = n => bestiaire().find(m => m.n === n) || tous("gens").filter(x => x.nom === n).map(gensMonstre)[0];
 function difficulte() {
   const g = groupe(), l = Object.entries(UI.renc).map(([n, q]) => [monstre(n), q]).filter(x => x[0]), nb = l.reduce((a, x) => a + x[1], 0), px = l.reduce((a, x) => a + (PX_FP[x[0].fp] || 0) * x[1], 0);
   const x = Math.min(3, 1 + .25 * Math.max(0, nb - 1)); /* le nombre pèse : +0,25 par ennemi en plus, 3 au maximum */

@@ -2,21 +2,19 @@
 
 Appli de jeu de rôle compatible 5e, règles 2014 (SRD 5.1), en français et en anglais. Une seule base de code, trois façons de l'utiliser. L'écran s'adapte du petit téléphone (320 px) au grand moniteur.
 
+**Site : https://smolraccoon1.github.io/compagnon-jdr/**
+
+**APK Android : https://github.com/SmolRaccoon1/compagnon-jdr/releases/latest/download/compagnon-jdr.apk**
+
 | Appareil | Comment |
 |---|---|
-| Android | APK, dans l'onglet Releases du dépôt |
-| iPhone, iPad | Site GitHub Pages dans Safari, puis Partager, Sur l'écran d'accueil |
-| PC, Mac, Android | Le même site, installable depuis Chrome ou Edge |
+| Android | APK ci-dessus, ou le site dans Chrome |
+| iPhone, iPad | Le site dans Safari, puis Partager, Sur l'écran d'accueil |
+| PC, Mac | Le site, installable depuis Chrome ou Edge |
 
-## Obtenir l'APK et le site, sans rien installer
+À l'installation de l'APK, Android demande d'autoriser les applis de source inconnue : il ne vient pas du Play Store.
 
-1. Crée un compte sur github.com, puis un dépôt **public** vide.
-2. Dans le dépôt : Add file, Upload files, envoie `compagnon-jdr.zip`, puis Commit.
-3. Settings, Pages, Source : choisis **GitHub Actions**.
-4. Add file, Create new file. Nom : `.github/workflows/publier.yml`. Colle le contenu du fichier `publier.yml`, puis Commit.
-5. Onglet Actions : attends la fin (quelques minutes). L'APK est dans Releases, l'adresse du site dans Settings, Pages.
-
-À l'installation, Android demande d'autoriser les applis de source inconnue : l'APK ne vient pas du Play Store.
+Chaque modification envoyée sur la branche `main` recompile l'APK et met le site à jour, en quelques minutes.
 
 ## Jouer à plusieurs
 
@@ -26,6 +24,20 @@ Menu, Table, Partager cette table : tu obtiens un code de 8 caractères. Les aut
 - Quiconque a le code peut lire et modifier les fiches de la table. Pour changer de code, crée une nouvelle table.
 - Ces relais n'offrent aucune garantie de disponibilité. Sans eux, l'appli reste utilisable et se resynchronise plus tard.
 - Pour utiliser ton propre relais, change la liste `RELAIS` dans `web/synchro.js`.
+
+## Rôles et visibilité
+
+- Chaque table a un seul MJ. À l'arrivée, chacun choisit son rôle ; un joueur ne peut plus passer MJ. Le MJ garde une clé (Table de jeu, Clé MJ) pour reprendre son rôle sur un autre appareil.
+- Un joueur choisit ce que les autres voient de sa fiche : PV exacts, sac et bourse, sorts, caractéristiques, notes. En combat, les autres ne voient qu'un état, de « pleine santé » à « à terre ».
+- Ces protections sont celles de l'interface. La table n'a pas de serveur : quelqu'un qui modifie le code de l'appli et possède le code de table peut les contourner. Les secrets du MJ, eux, ne quittent jamais son appareil.
+
+## Vie de la table
+
+- Échanges : objets, argent et messages, avec accord de l'autre joueur.
+- Fin de combat : bilan prérempli (issue, initiative, état, ennemis abattus), historique et statistiques.
+- Objets sur mesure : effets chiffrés appliqués à la fiche quand l'objet est équipé, charges, dés à l'utilisation.
+- PNJ : générateur à cases à cocher (type, lieu, âge, tempérament, marchandises), fiche, boutique, historique. Prix de base tirés du SRD, prix des objets magiques propres à l'appli.
+- Mode démo depuis l'accueil : un MJ, quatre joueurs, une campagne en cours.
 
 ## Importer un personnage d'AideDD
 
@@ -49,6 +61,7 @@ Tout est enregistré sur l'appareil. Menu, Sauvegarder dans un fichier crée une
 - `web/moteur.js` : calculs et dés
 - `web/ecrans.js`, `web/feuilles.js`, `web/actions.js`, `web/style.css` : interface
 - `web/en-donnees.js`, `web/en-interface.js`, `web/i18n.js` : version anglaise
+- `web/pnj.js` : générateur de PNJ. `web/table.js` : rôles, visibilité, échanges, bilans, objets sur mesure, démo
 - `web/aidedd.js` : import AideDD. `web/images.js` : photos et recadrage
 - `web/synchro.js` : stockage et synchro
 - Après une modification du site, change `VERSION` dans `web/sw.js`.
