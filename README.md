@@ -25,6 +25,20 @@ Menu, Table, Partager cette table : tu obtiens un code de 8 caractères. Les aut
 - Ces relais n'offrent aucune garantie de disponibilité. Sans eux, l'appli reste utilisable et se resynchronise plus tard.
 - Pour utiliser ton propre relais, change la liste `RELAIS` dans `web/synchro.js`.
 
+## Rôles et visibilité
+
+- Chaque table a un seul MJ. À l'arrivée, chacun choisit son rôle ; un joueur ne peut plus passer MJ. Le MJ garde une clé (Table de jeu, Clé MJ) pour reprendre son rôle sur un autre appareil.
+- Un joueur choisit ce que les autres voient de sa fiche : PV exacts, sac et bourse, sorts, caractéristiques, notes. En combat, les autres ne voient qu'un état, de « pleine santé » à « à terre ».
+- Ces protections sont celles de l'interface. La table n'a pas de serveur : quelqu'un qui modifie le code de l'appli et possède le code de table peut les contourner. Les secrets du MJ, eux, ne quittent jamais son appareil.
+
+## Vie de la table
+
+- Échanges : objets, argent et messages, avec accord de l'autre joueur.
+- Fin de combat : bilan prérempli (issue, initiative, état, ennemis abattus), historique et statistiques.
+- Objets sur mesure : effets chiffrés appliqués à la fiche quand l'objet est équipé, charges, dés à l'utilisation.
+- PNJ : générateur à cases à cocher (type, lieu, âge, tempérament, marchandises), fiche, boutique, historique. Prix de base tirés du SRD, prix des objets magiques propres à l'appli.
+- Mode démo depuis l'accueil : un MJ, quatre joueurs, une campagne en cours.
+
 ## Importer un personnage d'AideDD
 
 Dans le Character Builder d'AideDD, enregistre le personnage en local (fichier XML). Dans l'appli : Menu, Table, Importer d'AideDD.
@@ -47,6 +61,7 @@ Tout est enregistré sur l'appareil. Menu, Sauvegarder dans un fichier crée une
 - `web/moteur.js` : calculs et dés
 - `web/ecrans.js`, `web/feuilles.js`, `web/actions.js`, `web/style.css` : interface
 - `web/en-donnees.js`, `web/en-interface.js`, `web/i18n.js` : version anglaise
+- `web/pnj.js` : générateur de PNJ. `web/table.js` : rôles, visibilité, échanges, bilans, objets sur mesure, démo
 - `web/aidedd.js` : import AideDD. `web/images.js` : photos et recadrage
 - `web/synchro.js` : stockage et synchro
 - Après une modification du site, change `VERSION` dans `web/sw.js`.

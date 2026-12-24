@@ -4,10 +4,13 @@ if (!globalThis.structuredClone) globalThis.structuredClone = x => x === undefin
    La fusion se fait champ par champ, la valeur la plus récente gagne : le MJ peut changer les PV
    pendant que le joueur coche un emplacement de sort sans rien écraser. */
 const CLE = "jdr.v1", CLE_IMG = "jdr.i.";
-const TYPES = ["pj","quete","pnj","lieu","note","combat","jets","table","fight","monstre","img"];
-const PARTAGES = { pj:1, combat:1, jets:1, table:1 };              // toujours partagés
-const AVEC_PUB = { quete:1, pnj:1, lieu:1, note:1, img:1 };               // partagés si « visible par les joueurs »
-const PRIVES = { secret:1, sync:1 };                                       // champs jamais envoyés à la table
+const TYPES = ["pj","quete","pnj","lieu","note","combat","jets","table","fight","monstre","img","ech","bilan","gens","objet"];
+const PARTAGES = { pj:1, combat:1, jets:1, table:1, ech:1, bilan:1 };              // toujours partagés
+const AVEC_PUB = { quete:1, pnj:1, lieu:1, note:1, img:1, gens:1 };               // partagés si « visible par les joueurs »
+const PRIVES = { secret:1, sync:1, mjk:1, fic:1 };                                       // champs jamais envoyés à la table
+
+/* Rubriques qu'un joueur peut cacher aux autres, et champs concernés */
+const CACHES = { pv: ["pv", "pvm", "pvt"], sac: ["inv", "or", "arm"], sorts: ["sorts", "psorts", "emp"], car: ["base", "aut", "comp", "sv"], notes: ["notes", "langues", "hist"] };
 
 const uid = (p="") => p + [...crypto.getRandomValues(new Uint8Array(8))].map(x=>(x%36).toString(36)).join("");
 const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -49,6 +52,13 @@ const Store = {
     delete this.cache[id]; this.apres(id);
   },
   apres(id) { this.sauver(); for (const t of this.pousse) t.envoyer(id); this.cb(id, false); },
+  /* Suppression réelle si personne d'autre n'a la fiche, sinon fiche vidée et marquée supprimée */
+  oublier(id) {
+    const d = this.s.docs[id]; if (!d) return;
+    if (!this.miroir && !d.sh && !(this.s.tables[d.c]?.sync && this.partageable(d))) { delete this.s.docs[id]; delete this.cache[id]; try { localStorage.removeItem(CLE_IMG + id); } catch {} this.sauver(); return; }
+    const f = { del: true }; for (const k in d.f) if (!["del", "pub", "cree"].includes(k)) { const v = d.f[k][0]; f[k] = Array.isArray(v) ? [] : typeof v === "string" ? "" : typeof v === "object" ? {} : v; } this.mettre(id, f);
+  },
+  viderTable(c) { for (const [k, d] of Object.entries(this.s.docs)) if (d.c === c) { delete this.s.docs[k]; delete this.cache[k]; try { localStorage.removeItem(CLE_IMG + k); } catch {} } delete this.s.moi[c]; delete this.s.tables[c]; this.ecrire(); },
   partageable(d) { return !!(d && (PARTAGES[d.t] || (AVEC_PUB[d.t] && (d.f.pub?.[0] || d.sh)))); },
   /* Version envoyée à la table : sans secrets, et vidée si la fiche est redevenue privée */
   publique(d) {
@@ -78,21 +88,24 @@ const Store = {
     const p = prive ? d : this.publique(d);
     for (const k in p.f) if (!r.f[k]) devant = true;
     if (AVEC_PUB[d.t] && !d.m && d.f.pub && !d.f.pub[0]) d.f = { pub: d.f.pub, ...(d.f.del ? { del: d.f.del } : {}) };
-    if (prive && d.t === "table" && normCode(d.c) === d.c && !this.s.tables[d.c]) this.s.tables[d.c] = { nom: String(d.f.nom?.[0] || "Table"), sync: !!d.f.sync?.[0] };
+    if (prive && d.t === "table" && normCode(d.c) === d.c && !this.s.tables[d.c]) this.s.tables[d.c] = { nom: String(d.f.nom?.[0] || "Table"), sync: !!d.f.sync?.[0], role: d.f.mjk?.[0] ? "mj" : "" };
+    if (prive && !this.s.camp && this.s.tables[d.c]) { this.s.camp = d.c; this.s.role = this.s.tables[d.c].role || ""; }
     if (change) { if (d.t === "img") this.imgs.add(r.id); delete this.cache[r.id]; this.sauver(); this.cb(r.id, true); if (!prive) this.miroir?.envoyer(r.id); else for (const t of this.pousse) if (t !== this.miroir) t.envoyer(r.id); }
     return devant;
   },
   de(t) { const c = this.s.camp; return Object.values(this.s.docs).filter(d => d.t === t && d.c === c && !d.f.del?.[0]); },
   exporter(tout) {
-    const docs = Object.values(this.s.docs).filter(d => tout || d.c === this.s.camp);
-    const tables = tout ? this.s.tables : { [this.s.camp]: this.s.tables[this.s.camp] };
+    /* Un joueur n'exporte pas ce que les autres ont choisi de cacher */
+    const montrer = d => { const v = d.t === "pj" && !d.m && this.s.tables[d.c]?.role !== "mj" && d.f.vis?.[0]; if (!v || typeof v !== "object") return d; const f = { ...d.f }; for (const k in CACHES) if (v[k]) for (const x of CACHES[k]) delete f[x]; return { ...d, f }; };
+    const docs = Object.values(this.s.docs).filter(d => (tout || d.c === this.s.camp) && !this.s.tables[d.c]?.demo).map(montrer);
+    const tables = tout ? Object.fromEntries(Object.entries(this.s.tables).filter(([, t]) => !t.demo)) : { [this.s.camp]: this.s.tables[this.s.camp] };
     return JSON.stringify({ app: "compagnon-jdr", v: 1, tables, docs }, null, 1);
   },
   importer(txt) {
     const o = JSON.parse(txt);
     if (o.app !== "compagnon-jdr" || !Array.isArray(o.docs)) throw new Error("format");
     let n = 0;
-    for (const c in o.tables || {}) if (normCode(c) === c) this.s.tables[c] = this.s.tables[c] || { nom: String(o.tables[c]?.nom || "Table"), sync: false };
+    for (const c in o.tables || {}) if (normCode(c) === c) this.s.tables[c] = this.s.tables[c] || { nom: String(o.tables[c]?.nom || "Table"), sync: false, ...(o.tables[c]?.role === "joueur" ? { role: "joueur" } : {}) };
     for (const d of o.docs) if (this.valide(d) && this.s.tables[d.c]) { this.fusionner(d, true); if (d.m) this.s.docs[d.id].m = 1; n++; }
     if (!this.s.camp) this.s.camp = Object.keys(this.s.tables)[0] || "";
     this.ecrire(); return n;
@@ -221,7 +234,7 @@ const Synchro = {
     const use = globalThis.claude?.use; if (!use) { this.sansBase = !!globalThis.JDR_CLAUDE; return this.maj(); }
     try {
       const [db, user] = await Promise.all([use("db"), use("user")]);
-      if (db) { this.base = db; const id = await user?.id?.(); if (id) { Store.miroir = new SalonBase(db, "data/users/" + id, true, d => TYPES.includes(d.t), () => this.sur()); Store.pousse.add(Store.miroir); } }
+      if (db) { this.base = db; const id = await user?.id?.(); if (id) { Store.miroir = new SalonBase(db, "data/users/" + id, true, d => TYPES.includes(d.t) && !Store.s.tables[d.c]?.demo, () => this.sur()); Store.pousse.add(Store.miroir); } }
     } catch {}
     this.sansBase = !this.base; this.maj();
   },
@@ -240,6 +253,7 @@ const Synchro = {
     this.sur();
   },
   etat() {
+    if (Store.s.tables[Store.s.camp]?.demo) return ["local", "Mode démo"];
     if (!Store.s.tables[Store.s.camp]?.sync) return ["local", "Sur cet appareil"];
     if (this.sansBase) return ["err", "Synchro indisponible ici : connecte-toi à Claude."];
     if (this.salon?.erreur) return ["err", this.salon.erreur];
