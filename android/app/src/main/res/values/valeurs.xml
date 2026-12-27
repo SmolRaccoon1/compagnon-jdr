@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nom">Compagnon JDR</string>
-    <color name="grenat">#8C1A35</color>
+    <color name="grenat">#5A1A2E</color>
+    <color name="barre">#1F1016</color>
     <style name="Theme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">@color/grenat</item>
-        <item name="android:navigationBarColor">@color/grenat</item>
-        <item name="android:windowBackground">@color/grenat</item>
+        <item name="android:statusBarColor">@color/barre</item>
+        <item name="android:navigationBarColor">@color/barre</item>
+        <item name="android:windowBackground">@color/barre</item>
     </style>
 </resources>

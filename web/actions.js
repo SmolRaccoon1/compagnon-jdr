@@ -15,7 +15,10 @@ const ACT = {
   rejoindre() { const c = normCode(UI.d.code || $("#u_code")?.value); if (!c) return dire("Le code compte 8 caractères, par exemple ABCD-EFGH."); nouvelleTable("Table " + c, c, true); UI.tab = estMJ() ? "groupe" : "fiche"; UI.sh = null; UI.pile = []; UI.d = {}; Synchro.maj(); rendre(); dire("Table rejointe."); },
   ouvrir(n, ...a) { if (UI.sh) UI.pile.push([UI.sh, UI.d]); UI.sh = [n, ...a]; UI.d = {}; UI.voir = 60; if (n === "ajsorts" || n === "tsorts") { UI.q = ""; UI.fn = ""; UI.fe = ""; UI.fx = ""; UI.fc = n === "tsorts" ? "*" : ""; } if (n === "magie") { UI.qm = ""; UI.mr = ""; UI.mc = ""; } if (n === "aide") UI.aq = ""; haut = true; cacher(); rendre(); },
   fermer() { const x = UI.pile.pop(); UI.sh = x ? x[0] : null; UI.d = x ? x[1] : {}; rendre(); },
-  tab(t) { UI.tab = t; UI.sh = null; UI.pile = []; UI.voir = 60; cacher(); rendre(); scrollTo(0, 0); },
+  tab(t) { UI.tab = t; UI.ot = ""; UI.nv = 1; UI.sh = null; UI.pile = []; UI.voir = 60; cacher(); rendre(); scrollTo(0, 0); },
+  st(k, v = "") { UI.st = { ...UI.st, [k]: v }; UI.voir = 60; UI.nv = 1; rendre(); }, ot(k = "") { UI.ot = k; UI.nv = 1; UI.noms = null; rendre(); scrollTo(0, 0); },
+  compris(c) { const o = Store.s.opt; o.vus = [...new Set([...(o.vus || []), c])]; Store.sauver(); rendre(); },
+  faire(i, c, n) { const p = D(i); M(i, { tr: { ...p.tr, [c]: 1, ...(n === "Foncer" ? { m: p.tr.m - calc(p).vit } : {}) } }); ACT.fermer(); dire(T(n) + " : " + T("c'est noté.")); },
   av(v) { UI.av = +v; rendre(); }, but(v = "") { UI.but = v; rendre(); }, bf(v = "") { UI.bf = v; UI.voir = 60; rendre(); }, cf(v = "") { UI.cf = v; rendre(); },
   brou(k, v) { UI.d[k] = v; rendre(); }, mettren(v, w = "") { UI.d.n = v; UI.src = w; rendre(); }, gf(v = "") { UI.gf = v; rendre(); }, gtout() { UI.gt = 1; rendre(); }, plusvoir() { UI.voir += 80; rendre(); },
   /* personnage */
@@ -114,7 +117,7 @@ const ACT = {
   camp(c) { Store.s.camp = c; Store.s.role = Store.s.tables[c]?.role || ""; Store.sauver(); Synchro.maj(); UI.sh = null; UI.pile = []; UI.hist = []; UI.vu = ""; if (estMJ()) publier(); rendre(); }, nouvtable(r) { nouvelleTable("Table " + (Object.keys(Store.s.tables).length + 1), "", false, r); ACT.camp(Store.s.camp); dire("Nouvelle table créée."); },
   copier(t) { copier(t); }, copiertxt() { copier(UI.d.txt); },
   export() { const t = Store.exporter(true), d = new Date(); enregistrer(`jdr-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`, t); },
-  importer(txt) { try { const n = Store.importer(typeof txt === "string" && txt ? txt : UI.d.imp || ""); UI.sh = null; UI.pile = []; rolesAnciens(); UI.tab = TABS[Store.s.role]?.[0][0] || ""; Synchro.maj(); rendre(); dire(n + " fiches restaurées."); } catch { dire("Ce texte n'est pas une sauvegarde de l'appli."); } },
+  importer(txt) { try { const n = Store.importer(typeof txt === "string" && txt ? txt : UI.d.imp || ""); UI.sh = null; UI.pile = []; rolesAnciens(); UI.tab = (Store.s.role ? "tour" : ""); Synchro.maj(); rendre(); dire(n + " fiches restaurées."); } catch { dire("Ce texte n'est pas une sauvegarde de l'appli."); } },
   /* images et AideDD */
   imgpub(o) { M("img-" + o, { pub: !D("img-" + o)?.pub }); }, imgsup(o) { M("img-" + o, { d: "", pub: true }); ACT.fermer(); dire("Image retirée."); }, tourner() { if (CR) tournerCR(); }, garderphoto() { garderPhoto(); },
   adlire() { analyserAidedd(UI.d.xt || ""); },
@@ -150,9 +153,9 @@ async function enregistrer(nom, txt) {
 /* ---------- Résultats et messages ---------- */
 let trs, tms, haut = false;
 function montrer(r, bs) {
-  const e = $("#res"), c = r.k === "crit" ? "#1d6b42" : r.k === "rate" ? "#b3261e" : r.k === "soin" ? "#1c57c9" : "#8c1a35"; ($("#dlg").open ? $("#dlg") : document.body).append(e);
-  e.innerHTML = `<span class="gd" style="background:${c}">${esc(r.t)}</span><div class="tx"><b>${esc(r.l)}</b><small>${esc(r.d)}</small></div><button class="ib" data-do="cacher" aria-label="Fermer">${ic("x")}</button><div class="bs">${bs.map(([l, d]) => btn(esc(l), d)).join("")}</div>`;
-  traduire(e); e.classList.remove("v"); void e.offsetWidth; e.classList.add("v"); vibre(); clearTimeout(trs); trs = setTimeout(cacher, bs.length ? 20000 : 7000);
+  const e = $("#res"), bo = r.n != null ? r.t - r.n : null; ($("#dlg").open ? $("#dlg") : document.body).append(e);
+  e.className = "k-" + (r.k || "nor"); e.innerHTML = `<div class="rz">${bo != null ? `<span class="bx">${r.n}<small>d20</small></span><i>${bo < 0 ? "\u2212" : "+"}</i><span class="bx bb">${Math.abs(bo)}<small>bonus</small></span><i>=</i>` : ""}<span class="gd">${esc(r.t)}</span></div><div class="tx"><b>${esc(r.l)}</b><small>${esc(r.d)}</small></div><button class="ib" data-do="cacher" aria-label="Fermer">${ic("x")}</button><div class="bs">${bs.map(([l, d]) => btn(esc(l), d, "pl")).join("")}</div>`;
+  traduire(e); void e.offsetWidth; e.classList.add("v"); vibre(); clearTimeout(trs); trs = setTimeout(cacher, bs.length ? 20000 : 7000);
 }
 const cacher = () => $("#res").classList.remove("v"); ACT.cacher = cacher;
 function dire(t) { $(".msg")?.remove(); const m = document.createElement("div"); m.className = "msg"; m.setAttribute("role", "status"); m.textContent = T(t); ($("#dlg").open ? $("#dlg") : document.body).append(m); clearTimeout(tms); tms = setTimeout(() => m.remove(), 3500); }
@@ -163,16 +166,15 @@ let attente = false;
 function rendre() {
   attente = false; const S = Store.s, app = $("#app"), nav = $("nav"), dlg = $("#dlg"), ac = document.activeElement, fid = ac?.id, sel = champActif() && ac.type !== "search" ? [ac.selectionStart, ac.selectionEnd] : null;
   const acc = !S.role || !S.camp || !S.tables[S.camp], choix = acc && S.camp && S.tables[S.camp]; document.body.className = (S.role === "mj" ? "mj" : "") + (acc ? " acc" : "");
-  $("#de").hidden = nav.hidden = $(".top").hidden = acc; app.style.paddingBottom = acc ? "0" : "";
+  $("#de").hidden = nav.hidden = $(".top").hidden = acc; app.style.paddingBottom = acc ? "0" : ""; Fond.ton(S.role === "mj" ? "mj" : "joueur"); app.classList.toggle("nv", !!UI.nv); UI.nv = 0;
   try {
     if (acc) app.innerHTML = choix ? vRole() : vAccueil();
     else {
-      const tabs = TABS[S.role]; if (!tabs.some(t => t[0] === UI.tab)) UI.tab = tabs[0][0]; const [e, x] = Synchro.etat(), t = S.tables[S.camp], p = moi();
+      const tabs = TABS[S.role]; if (!tabs.some(t => t[0] === UI.tab)) UI.tab = "tour"; const t = S.tables[S.camp], p = moi();
       const nm = D(TB())?.nom || t.nom; if (nm !== t.nom) { t.nom = nm; Store.sauver(); }
-      $(".top").innerHTML = `<div><button class="ib" data-do="ouvrir|menu" aria-label="Menu">${ic("menu")}</button><button class="nt ib" style="width:auto" data-do="ouvrir|table"><b>${esc(t.nom)}</b><small><span class="pt ${e}"></span>${{ local: "Local", ok: "En ligne", att: "Connexion…", err: "Erreur" }[e]}</small></button><button class="ib" data-do="ouvrir|aide" aria-label="Aide de jeu">${ic("aide")}</button></div>${barreDemo()}`;
-      const sansPj = !estMJ() && !p && UI.tab !== "groupe";
-      app.innerHTML = sansPj ? `<div class="g"><div class="sec">${vide(`<span class="an" style="font-size:44px;line-height:1.05;color:var(--ink)">Qui joues-tu ?</span><br>Crée ton personnage, importe-le d'AideDD, ou reprends-en un déjà présent à la table.`, btn(ic("plus") + "Créer un personnage", "nouveau", "p") + btn("Importer d'AideDD (XML)", "ouvrir|aidedd") + (groupe().length || Object.values(S.docs).some(d => d.t === "pj" && d.m) ? btn("Choisir un personnage", "ouvrir|choix") : ""))}</div></div>` : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => vFiche(p), tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]();
-      const nl = nonLus(); nav.innerHTML = `<div>${tabs.map(([k, n]) => `<button data-do="tab|${k}" ${UI.tab === k ? 'aria-current="page"' : ""}>${ic(k)}${n}${k === "groupe" && nl ? `<i class="nb1">${nl}</i>` : ""}</button>`).join("")}</div>`; $("#de").innerHTML = ic("de");
+      $(".top").innerHTML = vHaut(); const sansPj = !estMJ() && !p && UI.tab !== "groupe";
+      app.innerHTML = `<main class="ec">${sansPj ? vSansPj() : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => `<div class="g">${bulle("fiche")}${vFiche(p)}</div>`, tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]()}</main>`;
+      nav.innerHTML = vNav(); $("#de").innerHTML = ic("de");
     }
     if (UI.sh) {
       const [t, h] = SH[UI.sh[0]](...UI.sh.slice(1)); if (!t && !h) { UI.sh = null; UI.pile = []; } else {
@@ -213,7 +215,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("focusout", () => setTimeout(() => { if (attente && !champActif()) planifier(); }, 80));
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "u_code") ACT.rejoindre(); if (e.key === "Enter" && e.target.id === "u_km") ACT.cleok(); if (e.key === "Enter" && e.target.matches("input[data-f]")) e.target.blur(); });
-globalThis.retour = () => { if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } const t = Store.s.role && TABS[Store.s.role][0][0]; if (t && UI.tab !== t) { ACT.tab(t); return true; } return false; };
+globalThis.retour = () => { if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } if (UI.ot) { ACT.ot(""); return true; } const t = Store.s.role && "tour"; if (t && Store.s.camp && UI.tab !== t) { ACT.tab(t); return true; } return false; };
 
 const X = (f, e) => LANG === "en" ? e : f;
 Object.assign(ACT, ACT_PNJ, ACT_TABLE);
@@ -222,6 +224,6 @@ Object.assign(ACT, ACT_PNJ, ACT_TABLE);
 $("#dlg").addEventListener("cancel", e => { if (e.target !== $("#dlg")) return; /* le sélecteur de fichiers émet aussi « cancel » */ e.preventDefault(); ACT.fermer(); });
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) { UI.pile = []; ACT.fermer(); } });
 Synchro.sur = () => { if (champActif()) attente = true; else planifier(); };
-function demarrer(etat) { if (etat && typeof etat === "object" && etat.UI) Object.assign(UI, etat.UI); Store.charger(); choisirLangue(Store.s.opt.lang || (/^fr/i.test(navigator.language || "fr") ? "fr" : "en"), false); rolesAnciens(); if (!UI.tab && Store.s.role) UI.tab = TABS[Store.s.role]?.[0][0] || ""; rendre(); Synchro.demarrer(); }
+function demarrer(etat) { if (etat && typeof etat === "object" && etat.UI) Object.assign(UI, etat.UI); Store.charger(); choisirLangue(Store.s.opt.lang || (/^fr/i.test(navigator.language || "fr") ? "fr" : "en"), false); rolesAnciens(); if (!UI.tab && Store.s.role) UI.tab = (Store.s.role ? "tour" : ""); Fond.lancer(); rendre(); Synchro.demarrer(); }
 { const h = globalThis.claude?.hot; h?.snapshot?.(() => ({ UI: JSON.parse(JSON.stringify({ ...UI, sh: UI.sh?.[0] === "cadre" ? null : UI.sh })) })); if (h?.ready) h.ready(demarrer); else demarrer(h?.data); }
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !WEBC() && !globalThis.JDR_CLAUDE && !globalThis.AndroidJDR && globalThis.top === globalThis) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -1,5 +1,73 @@
 /* English interface: French|English pairs, then sentence patterns */
-const EN_UI = `Joueur|Player
+const EN_UI = `Qui es-tu à cette table ?|Who are you at this table?
+Compagnon de table|Tabletop companion
+Ton rôle à cette table|Your role at this table
+Jouer|Play
+Où trouver quoi ?|What is where?
+Rubriques|Sections
+Compris|Got it
+Choisis ton héros pour commencer. Tu pourras en changer dans le menu.|Pick your hero to start. You can change it later in the menu.
+En quelques réglages|With a few settings
+Ta fiche AideDD, déjà remplie|Your AideDD sheet, already filled in
+Déjà présent à la table|Already at the table
+Ton personnage : caractéristiques, attaques, pouvoirs et notes.|Your character: abilities, attacks, powers and notes.
+Tes cristaux de magie et tes sorts en cartes. Touche une carte pour la lancer.|Your magic crystals and your spells as cards. Tap a card to cast it.
+Le plateau. Choisis Action, Bonus ou Réaction, puis joue une carte.|The board. Pick Action, Bonus or Reaction, then play a card.
+Ta bourse, tes potions et ton équipement. Touche une carte pour la modifier.|Your purse, potions and gear. Tap a card to edit it.
+Tes alliés, les échanges, ce que vous savez et le journal.|Your allies, trades, what you know and the log.
+Les fiches de tes joueurs, leurs PV et les échanges.|Your players' sheets, their HP and the trades.
+Les créatures. Le bouton + prépare une rencontre, puis envoie-la au combat.|The creatures. The + button builds an encounter, then send it to combat.
+Le plateau : ennemis en haut, héros en bas. Touche un pion pour agir dessus.|The board: enemies on top, heroes below. Tap a token to act on it.
+Quêtes, PNJ, lieux et notes. Tu choisis ce que les joueurs voient.|Quests, NPCs, places and notes. You choose what players see.
+PNJ, trésors, noms, pièges : tout pour improviser.|NPCs, treasure, names, traps: everything to improvise.
+En haut : ta table, l'aide et le menu. Le dé lance n'importe quel jet.|At the top: your table, help and the menu. The die makes any roll.
+En haut : tes PV, ta CA et ta magie. Touche-les pour les changer. Le dé lance n'importe quel jet.|At the top: your HP, AC and magic. Tap them to change them. The die makes any roll.
+Règles, actions et états|Rules, actions and conditions
+Stats|Stats
+Pouvoirs|Powers
+Carnet|Notebook
+Équipe|Team
+Infos|Info
+Journal|Log
+Le MJ n'a encore rien révélé.|The GM hasn't revealed anything yet.
+Aucun ennemi en vue.|No enemy in sight.
+Aucun héros.|No hero.
+Avant le combat|Before the fight
+Hors combat. Choisis une carte à jouer.|Not in combat. Pick a card to play.
+libre|free
+Une action par tour.|One action per turn.
+Un seul bonus par tour.|One bonus action per turn.
+Une réaction par round, même hors de ton tour.|One reaction per round, even outside your turn.
+Un objet et quelques mots, sans rien dépenser.|One object and a few words, at no cost.
+Marquer utilisée|Mark as used
+Rendre|Undo
+Se déplacer de 1,5 m|Move 5 ft
+Tout le monde peut faire|Anyone can do
+Aucune carte pour ce filtre.|No card for this filter.
+Préparé|Prepared
+Magie|Magic
+Rien ici pour l'instant.|Nothing here yet.
+Puissance|Power
+Rencontre|Encounter
+Ordre|Order
+Ordre du tour|Turn order
+Gobelin, 3 loups, un joueur, un PNJ…|Goblin, 3 wolves, a player, an NPC…
+Pas d'attaque détaillée : ouvre sa fiche.|No detailed attack: open its sheet.
+Je le fais|I do it
+Déjà utilisée ce tour.|Already used this turn.
+c'est noté.|noted.
+← Outils|← Tools
+Citoyen, garde, vendeur…|Citizen, guard, merchant…
+Avec leurs effets|With their effects
+Pièces et objets magiques|Coins and magic items
+Taverne, lieu, complication|Tavern, place, complication
+Six noms par peuple|Six names per people
+De facile à impossible|From easy to impossible
+Pièges, chutes, dangers|Traps, falls, hazards
+Jet de groupe, PX, sorts|Group check, XP, spells
+Cachés ou non|Hidden or not
+bonus|bonus
+Joueur|Player
 Maître du jeu|Game Master
 MJ|GM
 Compagnon|Tabletop
@@ -973,7 +1041,7 @@ Neutre mauvais|Neutral evil
 Chaotique bon|Chaotic good
 Chaotique neutre|Chaotic neutral
 Chaotique mauvais|Chaotic evil
-Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Anton et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Anton and Fira Sans fonts, OFL. AideDD is an independent website: the app reads its files and links to its pages, without copying its texts.
+Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Jersey 15 et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Jersey 15 and Fira Sans fonts, OFL. AideDD is an independent website: the app reads its files and links to its pages, without copying its texts.
 Démo|Demo
 Visibilité|Visibility
 Palmarès|Record
@@ -1205,6 +1273,7 @@ const EN_ENS = { "Le Cerf": "Stag", "La Chope": "Tankard", "Le Dragon": "Dragon"
 const EN_DIFF = { "mortelle": "Deadly", "difficile": "Hard", "moyenne": "Medium", "facile": "Easy", "négligeable": "Trivial" };
 const s_ = (n, a) => n + " " + a + (+n > 1 ? "s" : "");
 const EN_REGLES = [
+  [/^Tu joues (.+)$/, a => "You act " + trc(a, 1)], [/^Emplacements de sorts restants : (\d+)$/, "Spell slots left: $1"], [/^Niv\. (\d)$/, "Lvl $1"], [/^(.+) préparé$/, a => trc(a, 1) + " prepared"], [/^(\d+) attaques par action Attaquer$/, "$1 attacks per Attack action"], [/^(.+), (\p{Ll}+) (\d+)\. Perc\. (\d+)$/u, (r, c, n, p) => trc(r, 1) + ", " + trc(c, 1) + " " + n + ". Perc. " + p], [/^(.+), (\p{Ll}+) (\d+)\. (?:DD de sorts (\d+)\.)?$/u, (r, c, n, d) => trc(r, 1) + ", " + trc(c, 1) + " " + n + "." + (d ? " Spell DC " + d + "." : "")], [/^Rencontre (facile|moyenne|difficile|mortelle|négligeable)$/, d => (EN_DIFF[d] || trc(d, 1)) + " encounter"],
   [/^Donner (\d+) PX à chacun$/, "Give $1 XP to each"], [/^(\d+) dégâts subis$/, "$1 damage taken"], [/^(\d+) PV soignés$/, "$1 HP healed"], [/^(\d+) PX chacun$/, "$1 XP each"], [/^Marchander : Persuasion DD (\d+), 10 % de moins si réussi, 20 % avec 5 de plus\.$/, "Haggling: Persuasion DC $1, 10% off on a success, 20% if beaten by 5."], [/^À supprimer : (\d+)$/, "To delete: $1"], [/^Supprimer (.+)$/, "Delete $1"],
   [/^(.+) n'a plus : (.+)\.$/, "$1 no longer has: $2."], [/^(.+) n'a pas assez d'argent\.$/, "$1 doesn't have enough money."], [/^(.+) modifié\.$/, "$1 updated."], [/^(\d+) (.+) : ajoutés au combat\.$/, "$1 $2 added to the fight."], [/^Initiative (-?\d+)$/, "Initiative $1"], [/^Jour (\d+)$/, "Day $1"],
   [/^Attaque sournoise : \+(\d+)d6 une fois ce tour, avec l'avantage ou un allié au contact de la cible\.$/, "Sneak Attack: +$1d6 once this turn, with advantage or an ally next to the target."],
