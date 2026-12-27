@@ -16,6 +16,18 @@ Appli de jeu de rôle compatible 5e, règles 2014 (SRD 5.1), en français et en 
 
 Chaque modification envoyée sur la branche `main` recompile l'APK et met le site à jour, en quelques minutes.
 
+## Se repérer
+
+L'interface est un jeu de cartes. La barre du haut montre toujours le héros : PV, CA et cristaux de magie, à toucher pour les changer. En bas, la carte du milieu ouvre l'écran principal.
+
+| Rôle | Écrans |
+|---|---|
+| Joueur | Héros, Sorts, **Jouer**, Sac, Groupe |
+| MJ | Groupe, Bestiaire, **Combat**, Campagne, Outils |
+
+- Le cadre d'une carte donne son type d'action : or pour l'action, bleu pour le bonus, violet pour la réaction, vert pour le gratuit.
+- Le bouton « ? » de chaque écran rappelle où trouver quoi.
+
 ## Jouer à plusieurs
 
 Menu, Table, Partager cette table : tu obtiens un code de 8 caractères. Les autres l'entrent sur leur appareil.
@@ -41,7 +53,7 @@ Menu, Table, Partager cette table : tu obtiens un code de 8 caractères. Les aut
 
 ## Importer un personnage d'AideDD
 
-Dans le Character Builder d'AideDD, enregistre le personnage en local (fichier XML). Dans l'appli : Menu, Table, Importer d'AideDD.
+Dans le Character Builder d'AideDD, enregistre le personnage en local (fichier XML). Dans l'appli : Menu, Personnages, Importer d'AideDD.
 
 - Repris : caractéristiques, niveau, PV, compétences, armure, armes, équipement, monnaie, sorts, langues, textes.
 - Pas repris, et signalé à l'import : le nom des dons (le fichier ne contient qu'un numéro), une partie des choix de classe, les bonus des races hors SRD, le texte des sorts hors SRD.
@@ -59,6 +71,7 @@ Tout est enregistré sur l'appareil. Menu, Sauvegarder dans un fichier crée une
 
 - `web/sorts.js`, `web/donnees.js` : sorts, classes, races, bestiaire, règles
 - `web/moteur.js` : calculs et dés
+- `web/cartes.js` : cartes, gemmes, pions, onglets, fond animé
 - `web/ecrans.js`, `web/feuilles.js`, `web/actions.js`, `web/style.css` : interface
 - `web/en-donnees.js`, `web/en-interface.js`, `web/i18n.js` : version anglaise
 - `web/pnj.js` : générateur de PNJ. `web/table.js` : rôles, visibilité, échanges, bilans, objets sur mesure, démo
@@ -76,6 +89,6 @@ Compatible avec la cinquième édition. Outil non officiel.
 
 Une pastille bleue signale ce qui a été renommé ou réécrit pour droits d'auteur : 17 sorts, 6 peuples, un objet magique, un jeu, le barème de difficulté, les trésors et les listes de noms.
 
-Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Anton et Fira Sans, licence OFL (textes dans `web/fonts`). Gradle Wrapper, licence Apache 2.0.
+Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Jersey 15 et Fira Sans, licence OFL (textes dans `web/fonts`). Gradle Wrapper, licence Apache 2.0.
 
 AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.

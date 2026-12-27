@@ -25,8 +25,8 @@ function rolesAnciens() {
 }
 function vRole() {
   const t = Store.s.tables[Store.s.camp], [e, x] = Synchro.etat();
-  return `<main class="ac"><div class="af">${pic("ThreeFriends")}<h1 style="font-size:46px">Ton rôle<br>à cette table</h1><p data-nt="1">${esc(t.nom)}</p>${t.sync ? `<p style="font-size:15px;display:flex;gap:9px;align-items:center"><span class="pt ${e}"></span><span>${esc(x)}</span></p>` : ""}</div>
-  <div class="ch2"><button class="j" data-do="role|joueur">${ic("fiche")}<span>Joueur<small>Choix définitif : un joueur ne peut pas devenir MJ</small></span></button><button class="m" data-do="role|mj">${ic("mj")}<span>Maître du jeu<small>Un seul par table, protégé par une clé</small></span></button></div>
+  return `<main class="ac"><div class="af">${pic("ThreeFriends")}<h1>Ton rôle à cette table</h1><p data-nt="1">${esc(t.nom)}</p>${t.sync ? `<p style="font-size:15px;display:flex;gap:9px;align-items:center"><span class="pt ${e}"></span><span>${esc(x)}</span></p>` : ""}</div>
+  <div class="ch2"><button class="j" data-do="role|joueur"><i>${ic("fiche")}</i><span>Joueur<small>Choix définitif : un joueur ne peut pas devenir MJ</small></span></button><button class="m" data-do="role|mj"><i>${ic("mj")}</i><span>Maître du jeu<small>Un seul par table, protégé par une clé</small></span></button></div>
   <div class="bas"><div class="rg">${btn("Mes tables", "ouvrir|table")}</div></div></main>`;
 }
 
@@ -196,7 +196,7 @@ const ACT_TABLE = {
     else if (r === "joueur" && !t.role) { t.role = S.role = "joueur"; }
     else if (r === "mj" && !t.role) { const d = D(TB()), k = cleMJ(); if (d?.mj && !k) return ACT.ouvrir("clemj"); if (t.sync && !d && !(Synchro.etat()[0] === "ok" && Date.now() - (t.rej || 0) > 4000)) { const c = S.camp; clearTimeout(ACT_TABLE.att); ACT_TABLE.att = setTimeout(() => { if (Store.s.camp === c && !Store.s.tables[c]?.role && !UI.sh) ACT.role("mj"); }, 900); return dire("Connexion à la table en cours…"); } devenirMJ(); }
     else if (t.role === "mj") S.role = r; else return dire("Tu es joueur à cette table : ce rôle est définitif.");
-    UI.tab = TABS[S.role][0][0]; Store.sauver(); Synchro.maj(); if (estMJ()) publier(); scrollTo(0, 0); rendre();
+    UI.tab = "tour"; Store.sauver(); Synchro.maj(); if (estMJ()) publier(); scrollTo(0, 0); rendre();
   },
   async cleok() { const k = normCode(UI.d.km), h = k && await empreinte(k); if (!h || h !== D(TB())?.mj) return dire("Clé incorrecte."); devenirMJ("", k); UI.sh = null; UI.pile = []; UI.tab = "tour"; Synchro.maj(); publier(); rendre(); dire("Te voilà MJ de cette table."); },
   vis(i, k) { const p = D(i); M(i, { vis: { ...p.vis, [k]: !p.vis[k] } }); },
@@ -233,11 +233,11 @@ const ACT_TABLE = {
   /* démo */
   demo() { demo(); }, demoreset() { const v = estMJ() ? "mj" : D(moiId())?.nom; Store.viderTable(Store.s.camp); demo(); const p = groupe().find(x => x.nom === v); ACT.vue(p ? p.id : "mj"); dire("Démo remise à zéro."); },
   demofin() { const c = Store.s.camp; UI.sh = null; UI.pile = []; UI.hist = []; Store.viderTable(c); Store.s.camp = Object.keys(Store.s.tables)[0] || ""; Store.s.role = Store.s.tables[Store.s.camp]?.role || ""; UI.tab = ""; Store.sauver(); Synchro.maj(); scrollTo(0, 0); rendre(); },
-  vue(v) { const S = Store.s; if (!demoOn()) return; UI.sh = null; UI.pile = []; if (v === "mj") S.role = "mj"; else { S.role = "joueur"; S.moi[S.camp] = v; } UI.tab = TABS[S.role][0][0]; UI.vu = ""; Store.sauver(); if (estMJ()) publier(); scrollTo(0, 0); rendre(); }
+  vue(v) { const S = Store.s; if (!demoOn()) return; UI.sh = null; UI.pile = []; if (v === "mj") S.role = "mj"; else { S.role = "joueur"; S.moi[S.camp] = v; } UI.tab = "tour"; UI.vu = ""; Store.sauver(); if (estMJ()) publier(); scrollTo(0, 0); rendre(); }
 };
 
 /* ---------- Mode démo : un MJ, quatre joueurs, une campagne en cours ---------- */
-const barreDemo = () => !demoOn() ? "" : `<div class="dm"><b>Démo</b><div data-nt="1"><button aria-pressed="${estMJ()}" data-do="vue|mj">${LANG === "en" ? "GM" : "MJ"}</button>${groupe().map(p => `<button aria-pressed="${!estMJ() && p.id === moiId()}" data-do="vue|${p.id}">${esc(p.nom)}</button>`).join("")}</div><button class="ib" data-do="ouvrir|demoinfo" aria-label="À propos de la démo">${ic("aide")}</button></div>`;
+const barreDemo = () => !demoOn() ? "" : `<div class="dm"><b>Démo</b><div data-nt="1"><button aria-pressed="${estMJ()}" data-do="vue|mj">${LANG === "en" ? "GM" : "MJ"}</button>${groupe().map(p => `<button aria-pressed="${!estMJ() && p.id === moiId()}" data-do="vue|${p.id}">${esc(p.nom)}</button>`).join("")}</div><button class="ib" data-do="ouvrir|demoinfo" aria-label="À propos de la démo"><b class="rdi">i</b></button></div>`;
 SH.demoinfo = () => ["Mode démo", `<p>Une table fictive pour tout essayer : un MJ, quatre joueurs, un combat en cours. En haut, passe du MJ à chaque joueur pour voir ce que chacun voit.</p><ul class="lst"><li>MJ : tape un nom dans la barre de recherche du combat, mets un ennemi à 0 PV, puis termine le combat.</li><li>MJ, Outils : crée un garde ou un vendeur.</li><li>Lyra : un échange l'attend dans Groupe.</li><li>Brakka : son sac contient une arme sur mesure.</li><li>Nessa cache ses PV et son sac : regarde sa fiche depuis un autre joueur.</li></ul><p class="mu">Rien n'est envoyé : la démo reste sur cet appareil et n'entre pas dans tes sauvegardes.</p><div class="rg">${btn("Remettre à zéro", "demoreset")}${btn("Quitter la démo", "demofin", "d")}</div>`];
 function demo() {
   const S = Store.s, dej = Object.keys(S.tables).find(c => S.tables[c].demo); UI.sh = null; UI.pile = []; UI.hist = []; UI.renc = {}; UI.pn = null;
