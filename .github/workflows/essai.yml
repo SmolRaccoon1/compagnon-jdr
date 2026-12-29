@@ -3,7 +3,7 @@ on:
   push:
     branches: [essai-synchro]
 permissions:
-  contents: read
+  contents: write
 jobs:
   essai:
     runs-on: ubuntu-latest
@@ -12,3 +12,6 @@ jobs:
       - uses: actions/checkout@v6
       - run: npm init -y >/dev/null && npm i playwright >/dev/null && npx playwright install --with-deps chromium >/dev/null
       - run: node essai/deux-joueurs.js
+      - run: node essai/github.js
+        env:
+          CLE: ${{ github.token }}
