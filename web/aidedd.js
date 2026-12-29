@@ -67,7 +67,7 @@ function lireAidedd(txt) {
   return { f, al };
 }
 async function fichierAidedd(fi) {
-  const b = await fi.arrayBuffer(); let t = new TextDecoder("utf-8").decode(b); if (t.includes("\ufffd")) t = new TextDecoder("windows-1252").decode(b); analyserAidedd(t);
+  const b = await fi.arrayBuffer(); let t = new TextDecoder("utf-8").decode(b); if (t.includes("\ufffd")) t = new TextDecoder("windows-1252").decode(b); if (/<character[\s>]/.test(t)) analyserAidedd(t); else recevoir(t);
 }
 function analyserAidedd(t) { try { UI.d = { ad: lireAidedd(t) }; haut = true; rendre(); } catch (e) { dire("Ce fichier n'est pas un personnage du Character Builder d'AideDD."); } }
 

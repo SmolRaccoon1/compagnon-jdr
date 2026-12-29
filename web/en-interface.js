@@ -1,5 +1,148 @@
 /* English interface: French|English pairs, then sentence patterns */
-const EN_UI = `Qui es-tu à cette table ?|Who are you at this table?
+const EN_UI = `Fil du combat|Combat log
+Ton tour|Your turn
+Ce round|This round
+Ce tour|This turn
+Rien encore.|Nothing yet.
+Rien pour l'instant.|Nothing yet.
+Chaque action s'affichera ici, dans l'ordre.|Every action will show here, in order.
+Ensuite|Next
+Déroulé du combat|How the fight went
+Moi|Me
+Action utilisée|Action used
+Bonus utilisé|Bonus used
+Réaction utilisée|Reaction used
+Ce fichier ou ce texte n'est pas reconnu.|This file or text isn't recognized.
+Trop long à partager : enregistre le fichier.|Too long to share: save the file.
+Sauvegardes|Backups
+Exporter un petit fichier, copie automatique, retour en arrière|Export a small file, automatic copy, go back in time
+À l'abri dans ton compte Claude|Safe in your Claude account
+Dernière copie hors de cet appareil|Last copy outside this device
+Exporter un petit fichier|Export a small file
+Personnage|Character
+Cette table|This table
+Avec les photos|With photos
+Enregistrer le fichier|Save the file
+Partager|Share
+Copier en texte|Copy as text
+Le texte se colle dans un message ou une note. L'autre personne l'ouvre avec « Récupérer ».|Paste the text in a message or a note. The other person opens it with "Get back".
+La démo ne se sauvegarde pas.|The demo can't be backed up.
+Aucun personnage à exporter.|No character to export.
+Alléger les photos|Slim down photos
+Récupérer|Get back
+Ouvrir un fichier ou un texte|Open a file or a text
+Revenir en arrière|Go back in time
+Copie automatique|Automatic copy
+Copie en cours…|Copying…
+Range tes tables dans un dépôt GitHub privé, toutes les quelques minutes. Tu les retrouves sur n'importe quel appareil.|Stores your tables in a private GitHub repository, every few minutes. You get them back on any device.
+Réglages GitHub|GitHub settings
+Brancher GitHub|Connect GitHub
+Sur Android, une copie va aussi dans Téléchargements, dossier Compagnon JDR.|On Android, a copy also goes to Downloads, Compagnon JDR folder.
+Ouvre un personnage, une table, une sauvegarde complète ou un fichier XML d'AideDD.|Open a character, a table, a full backup or an AideDD XML file.
+Fichier|File
+Ou colle le texte|Or paste the text
+Reprendre ma copie GitHub|Get my GitHub copy back
+Rien n'est écrasé : pour une même fiche, la version la plus récente l'emporte.|Nothing is overwritten: for the same sheet, the most recent version wins.
+Récupérer une sauvegarde|Get a backup back
+Ou remplacer un personnage de cette table|Or replace a character at this table
+Exporter ce personnage|Export this character
+Lecture…|Reading…
+Une copie est gardée chaque jour d'utilisation, dix au maximum. Une autre est faite avant chaque suppression.|One copy is kept for each day of use, ten at most. Another one is made before each deletion.
+Aucune copie pour l'instant.|No copy yet.
+Avant une suppression|Before a deletion
+Avant une restauration|Before a restore
+Avant un retour en arrière|Before going back in time
+Remettre cette copie ?|Put this copy back?
+Tes fiches reviennent comme à ce moment-là, y compris celles que tu as supprimées. Ce qui a été créé depuis reste. Les photos supprimées ne reviennent pas.|Your sheets go back to what they were then, including the ones you deleted. Anything created since stays. Deleted photos don't come back.
+La table est partagée : les autres verront ce retour en arrière.|The table is shared: the others will see this change.
+Garder l'état actuel|Keep the current state
+Remettre|Put back
+Copie GitHub|GitHub copy
+Branché|Connected
+La copie part une minute après un changement, cinq minutes au plus pendant une partie. GitHub garde chaque version.|The copy leaves one minute after a change, five minutes at most during a game. GitHub keeps every version.
+Copier maintenant|Copy now
+Débrancher|Disconnect
+Débrancher retire la clé de cet appareil. Le dépôt ne change pas.|Disconnecting removes the key from this device. The repository doesn't change.
+Crée un dépôt|Create a
+privé|private
+Créer le dépôt|Create the repository
+Crée une clé. Dans « Repository access », choisis|Create a key. Under "Repository access", choose
+et ce dépôt seul. Le droit « Contents : Read and write » est déjà rempli.|and this repository only. The "Contents: Read and write" permission is already filled in.
+Créer la clé|Create the key
+Colle les deux ici.|Paste both here.
+Dépôt|Repository
+Clé|Key
+Vérification…|Checking…
+Brancher|Connect
+La clé reste sur cet appareil. Elle n'est ni dans les sauvegardes, ni envoyée à la table. Ne la donne à personne. Elle dure un an, ensuite il faut en refaire une.|The key stays on this device. It isn't in backups or sent to the table. Don't give it to anyone. It lasts one year, then you need a new one.
+Clé refusée ou expirée : crées-en une nouvelle.|Key refused or expired: create a new one.
+Cette clé n'a pas le droit d'écrire dans ce dépôt.|This key isn't allowed to write to this repository.
+Dépôt introuvable avec cette clé.|Repository not found with this key.
+Ce dépôt est public : tout le monde lirait tes fiches. Rends-le privé.|This repository is public: anyone could read your sheets. Make it private.
+Écris le dépôt sous la forme compte/depot.|Write the repository as account/repository.
+Pas de connexion : la copie partira plus tard.|No connection: the copy will leave later.
+À l'instant|Just now
+Ta dernière sauvegarde date de plus d'une semaine.|Your last backup is over a week old.
+Tes fiches ne sont que sur cet appareil.|Your sheets are only on this device.
+Sauvegarder|Back up
+Plus tard|Later
+GitHub est branché.|GitHub is connected.
+Débranché.|Disconnected.
+Rien à changer.|Nothing to change.
+Copie introuvable.|Copy not found.
+Un instant…|One moment…
+Déjà au plus léger.|Already as light as possible.
+Partage impossible ici : enregistre le fichier.|Can't share here: save the file.
+Ce texte est incomplet : copie-le en entier.|This text is incomplete: copy all of it.
+Qui peut le voir ?|Who can see it?
+Moi seul|Only me
+Son porteur|Its owner
+Le MJ voit toujours tout.|The GM always sees everything.
+Sauf pour|Except for
+Pour cacher un seul objet : Sac, touche l'objet, puis « Qui peut le voir ? ».|To hide a single item: Bag, tap the item, then "Who can see it?".
+Objets cachés :|Hidden items:
+Caché|Hidden
+Bonus à|Bonus to
+Bonus au toucher et aux dégâts|Bonus to hit and damage
+Dégâts en plus|Extra damage
+Au toucher seulement|To hit only
+Aux dégâts seulement|Damage only
+Réglages fins|Fine tuning
+Retirer ce bonus|Remove this bonus
+Ajouter ce bonus|Add this bonus
+Bonus ajouté.|Bonus added.
+Donne une valeur.|Enter a value.
+Bonus quand il est équipé|Bonuses when equipped
+Touche un bonus pour l'ajouter, puis règle sa valeur.|Tap a bonus to add it, then set its value.
+PV max|Max HP
+Compétence|Skill
+Créer un objet avec bonus|Create an item with bonuses
+Charges et utilisation|Charges and use
+Mes jets|My rolls
+Jets d'un personnage|A character's rolls
+Dés libres|Free dice
+Jets de sauvegarde|Saving throws
+Tests de caractéristique|Ability checks
+Initiative manquante|Missing initiative
+Bonus de caractéristique seul : ajoute la maîtrise si sa fiche l'indique.|Ability modifier only: add proficiency if its sheet says so.
+Fiche courte, sans caractéristiques.|Short sheet, no ability scores.
+Style des portraits|Portrait style
+Style des portraits :|Portrait style:
+Photo|Photo
+Sans retouche|Untouched
+Peinture|Painting
+Touches de pinceau, tons chauds|Brush strokes, warm tones
+Pixel|Pixel
+Grands pixels, palette commune|Big pixels, shared palette
+Encre|Ink
+Quatre tons, contours noirs|Four tones, black outlines
+Gravure|Engraving
+Traits fins sur parchemin|Fine lines on parchment
+Ajoute d'abord une photo à un personnage : tu verras chaque style dessus.|Add a photo to a character first: you'll see each style on it.
+Un seul style pour tous les héros, PNJ et créatures. Tes photos d'origine ne changent pas : tu peux revenir en arrière.|One style for all heroes, NPCs and creatures. Your original photos don't change: you can switch back.
+Toute la table verra ce style.|The whole table will see this style.
+Le style s'applique à cette table.|The style applies to this table.
+Qui es-tu à cette table ?|Who are you at this table?
 Compagnon de table|Tabletop companion
 Ton rôle à cette table|Your role at this table
 Jouer|Play
@@ -1273,6 +1416,7 @@ const EN_ENS = { "Le Cerf": "Stag", "La Chope": "Tankard", "Le Dragon": "Dragon"
 const EN_DIFF = { "mortelle": "Deadly", "difficile": "Hard", "moyenne": "Medium", "facile": "Easy", "négligeable": "Trivial" };
 const s_ = (n, a) => n + " " + a + (+n > 1 ? "s" : "");
 const EN_REGLES = [
+  [/^Il y a (\d+) (min|h|j)$/, (n, u) => n + (u === "j" ? (n === "1" ? " day ago" : " days ago") : " " + u + " ago")], [/^(\d+) personnages$/, n => n + (n === "1" ? " character" : " characters")], [/^GitHub a répondu par une erreur \((\d+)\)\.$/, "GitHub returned an error ($1)."], [/^(.+) (Ko|Mo) gagnés\.$/, (n, u) => n.replace(",", ".") + " " + (u === "Ko" ? "KB" : "MB") + " saved."], [/^Image enregistrée : (.+) (Ko|Mo)\.$/, (n, u) => "Image saved: " + n.replace(",", ".") + " " + (u === "Ko" ? "KB" : "MB") + "."], [/^(\d+) PV, CA (\d+)\. (\d+) sorts, (\d+) armes, (\d+) objets\.$/, "$1 HP, AC $2. $3 spells, $4 weapons, $5 items."], [/^(\d+) fiches remises\.$/, "$1 sheets put back."], [/^(.+) importé\.$/, "$1 imported."], [/^(.+) remplacé\.$/, "$1 replaced."],
   [/^Tu joues (.+)$/, a => "You act " + trc(a, 1)], [/^Emplacements de sorts restants : (\d+)$/, "Spell slots left: $1"], [/^Niv\. (\d)$/, "Lvl $1"], [/^(.+) préparé$/, a => trc(a, 1) + " prepared"], [/^(\d+) attaques par action Attaquer$/, "$1 attacks per Attack action"], [/^(.+), (\p{Ll}+) (\d+)\. Perc\. (\d+)$/u, (r, c, n, p) => trc(r, 1) + ", " + trc(c, 1) + " " + n + ". Perc. " + p], [/^(.+), (\p{Ll}+) (\d+)\. (?:DD de sorts (\d+)\.)?$/u, (r, c, n, d) => trc(r, 1) + ", " + trc(c, 1) + " " + n + "." + (d ? " Spell DC " + d + "." : "")], [/^Rencontre (facile|moyenne|difficile|mortelle|négligeable)$/, d => (EN_DIFF[d] || trc(d, 1)) + " encounter"],
   [/^Donner (\d+) PX à chacun$/, "Give $1 XP to each"], [/^(\d+) dégâts subis$/, "$1 damage taken"], [/^(\d+) PV soignés$/, "$1 HP healed"], [/^(\d+) PX chacun$/, "$1 XP each"], [/^Marchander : Persuasion DD (\d+), 10 % de moins si réussi, 20 % avec 5 de plus\.$/, "Haggling: Persuasion DC $1, 10% off on a success, 20% if beaten by 5."], [/^À supprimer : (\d+)$/, "To delete: $1"], [/^Supprimer (.+)$/, "Delete $1"],
   [/^(.+) n'a plus : (.+)\.$/, "$1 no longer has: $2."], [/^(.+) n'a pas assez d'argent\.$/, "$1 doesn't have enough money."], [/^(.+) modifié\.$/, "$1 updated."], [/^(\d+) (.+) : ajoutés au combat\.$/, "$1 $2 added to the fight."], [/^Initiative (-?\d+)$/, "Initiative $1"], [/^Jour (\d+)$/, "Day $1"],

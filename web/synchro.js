@@ -30,14 +30,16 @@ const Store = {
     try { navigator.storage?.persist?.(); } catch {}
   },
   ecrire() {
-    clearTimeout(this.tm); this.tm = 0;
-    try {
-      const docs = {}; for (const k in this.s.docs) if (this.s.docs[k].t !== "img") docs[k] = this.s.docs[k];
-      localStorage.setItem(CLE, JSON.stringify({ ...this.s, docs }));
-      for (const id of [...this.imgs]) { localStorage.setItem(CLE_IMG + id, JSON.stringify(this.s.docs[id])); this.imgs.delete(id); }
-      this.dispo = true;
-    } catch { this.dispo = false; }
+    clearTimeout(this.tm); this.tm = 0; const docs = {}; for (const k in this.s.docs) if (this.s.docs[k].t !== "img") docs[k] = this.s.docs[k];
+    this.s.maj = Date.now(); const txt = JSON.stringify({ ...this.s, docs }); let ok = true;
+    /* Le texte d'abord, dans la petite mémoire immédiate ; les photos et une seconde copie vont dans la grande (Coffre) */
+    try { localStorage.setItem(CLE, txt); } catch { ok = false; }
+    if (Coffre.db) { Coffre.etat(txt, this.s.maj); for (const id of [...this.imgs]) { Coffre.poser(id, this.s.docs[id]); this.imgs.delete(id); } ok = true; }
+    else try { for (const id of [...this.imgs]) { localStorage.setItem(CLE_IMG + id, JSON.stringify(this.s.docs[id])); this.imgs.delete(id); } } catch { ok = false; }
+    this.dispo = ok;
   },
+  /* Efface une photo des deux mémoires */
+  oterImg(id) { try { localStorage.removeItem(CLE_IMG + id); } catch {} Coffre.oter(id); },
   sauver() { if (!this.tm) this.tm = setTimeout(() => this.ecrire(), 150); },
   temps() { return this.last = Math.max(Date.now(), this.last + 1); },
   creer(t, f, id) {
@@ -51,14 +53,14 @@ const Store = {
     if (d.t === "img") this.imgs.add(id);
     delete this.cache[id]; this.apres(id);
   },
-  apres(id) { this.sauver(); for (const t of this.pousse) t.envoyer(id); this.cb(id, false); },
+  apres(id) { this.sauver(); for (const t of this.pousse) t.envoyer(id); Nuage.noter(this.s.docs[id]); this.cb(id, false); },
   /* Suppression réelle si personne d'autre n'a la fiche, sinon fiche vidée et marquée supprimée */
   oublier(id) {
     const d = this.s.docs[id]; if (!d) return;
-    if (!this.miroir && !d.sh && !(this.s.tables[d.c]?.sync && this.partageable(d))) { delete this.s.docs[id]; delete this.cache[id]; try { localStorage.removeItem(CLE_IMG + id); } catch {} this.sauver(); return; }
+    if (!this.miroir && !Nuage.c && !d.sh && !(this.s.tables[d.c]?.sync && this.partageable(d))) { delete this.s.docs[id]; delete this.cache[id]; this.oterImg(id); this.sauver(); return; }
     const f = { del: true }; for (const k in d.f) if (!["del", "pub", "cree"].includes(k)) { const v = d.f[k][0]; f[k] = Array.isArray(v) ? [] : typeof v === "string" ? "" : typeof v === "object" ? {} : v; } this.mettre(id, f);
   },
-  viderTable(c) { for (const [k, d] of Object.entries(this.s.docs)) if (d.c === c) { delete this.s.docs[k]; delete this.cache[k]; try { localStorage.removeItem(CLE_IMG + k); } catch {} } delete this.s.moi[c]; delete this.s.tables[c]; this.ecrire(); },
+  viderTable(c) { for (const [k, d] of Object.entries(this.s.docs)) if (d.c === c) { delete this.s.docs[k]; delete this.cache[k]; if (d.t === "img") this.oterImg(k); } delete this.s.moi[c]; delete this.s.tables[c]; this.ecrire(); },
   partageable(d) { return !!(d && (PARTAGES[d.t] || (AVEC_PUB[d.t] && (d.f.pub?.[0] || d.sh)))); },
   /* Version envoyée à la table : sans secrets, et vidée si la fiche est redevenue privée */
   publique(d) {
@@ -90,16 +92,18 @@ const Store = {
     if (AVEC_PUB[d.t] && !d.m && d.f.pub && !d.f.pub[0]) d.f = { pub: d.f.pub, ...(d.f.del ? { del: d.f.del } : {}) };
     if (prive && d.t === "table" && normCode(d.c) === d.c && !this.s.tables[d.c]) this.s.tables[d.c] = { nom: String(d.f.nom?.[0] || "Table"), sync: !!d.f.sync?.[0], role: d.f.mjk?.[0] ? "mj" : "" };
     if (prive && !this.s.camp && this.s.tables[d.c]) { this.s.camp = d.c; this.s.role = this.s.tables[d.c].role || ""; }
-    if (change) { if (d.t === "img") this.imgs.add(r.id); delete this.cache[r.id]; this.sauver(); this.cb(r.id, true); if (!prive) this.miroir?.envoyer(r.id); else for (const t of this.pousse) if (t !== this.miroir) t.envoyer(r.id); }
+    if (change) { Nuage.noter(d); if (d.t === "img") this.imgs.add(r.id); delete this.cache[r.id]; this.sauver(); this.cb(r.id, true); if (!prive) this.miroir?.envoyer(r.id); else for (const t of this.pousse) if (t !== this.miroir) t.envoyer(r.id); }
     return devant;
   },
   de(t) { const c = this.s.camp; return Object.values(this.s.docs).filter(d => d.t === t && d.c === c && !d.f.del?.[0]); },
-  exporter(tout) {
+  /* o : true (tout) ou { tables: [codes], sans: [types], compact } */
+  exporter(o) {
+    if (o === true) o = {}; const l = o?.tables || (o ? Object.keys(this.s.tables) : [this.s.camp]), codes = new Set(l.filter(c => this.s.tables[c] && !this.s.tables[c].demo)), sans = o?.sans || [];
     /* Un joueur n'exporte pas ce que les autres ont choisi de cacher */
-    const montrer = d => { const v = d.t === "pj" && !d.m && this.s.tables[d.c]?.role !== "mj" && d.f.vis?.[0]; if (!v || typeof v !== "object") return d; const f = { ...d.f }; for (const k in CACHES) if (v[k]) for (const x of CACHES[k]) delete f[x]; return { ...d, f }; };
-    const docs = Object.values(this.s.docs).filter(d => (tout || d.c === this.s.camp) && !this.s.tables[d.c]?.demo).map(montrer);
-    const tables = tout ? Object.fromEntries(Object.entries(this.s.tables).filter(([, t]) => !t.demo)) : { [this.s.camp]: this.s.tables[this.s.camp] };
-    return JSON.stringify({ app: "compagnon-jdr", v: 1, tables, docs }, null, 1);
+    const montrer = d => { const v = d.t === "pj" && !d.m && this.s.tables[d.c]?.role !== "mj" && d.f.vis?.[0]; if (!v || typeof v !== "object") return d; const f = { ...d.f }, qui = this.s.moi[d.c]; for (const k in CACHES) if (Array.isArray(v[k]) ? !v[k].includes(qui) : v[k]) for (const x of CACHES[k]) delete f[x]; return { ...d, f }; };
+    const docs = Object.values(this.s.docs).filter(d => codes.has(d.c) && !sans.includes(d.t)).map(montrer).sort((a, b) => a.id < b.id ? -1 : 1).map(d => ({ ...d, f: Object.fromEntries(Object.keys(d.f).sort().map(k => [k, d.f[k]])) }));
+    const tables = Object.fromEntries([...codes].sort().map(c => [c, this.s.tables[c]])), moi = Object.fromEntries([...codes].sort().filter(c => this.s.moi[c]).map(c => [c, this.s.moi[c]]));
+    return JSON.stringify({ app: "compagnon-jdr", v: 1, tables, moi, docs });
   },
   importer(txt) {
     const o = JSON.parse(txt);
@@ -107,6 +111,7 @@ const Store = {
     let n = 0;
     for (const c in o.tables || {}) if (normCode(c) === c) this.s.tables[c] = this.s.tables[c] || { nom: String(o.tables[c]?.nom || "Table"), sync: false, ...(o.tables[c]?.role === "joueur" ? { role: "joueur" } : {}) };
     for (const d of o.docs) if (this.valide(d) && this.s.tables[d.c]) { this.fusionner(d, true); if (d.m) this.s.docs[d.id].m = 1; n++; }
+    for (const c in o.moi || {}) if (this.s.tables[c] && !this.s.moi[c] && this.s.docs[o.moi[c]]?.t === "pj") this.s.moi[c] = o.moi[c];
     if (!this.s.camp) this.s.camp = Object.keys(this.s.tables)[0] || "";
     this.ecrire(); return n;
   }
