@@ -1,5 +1,6 @@
 /* English interface: French|English pairs, then sentence patterns */
-const EN_UI = `Cacher tes PV, ton sac, tes sorts ou tes notes|Hide your HP, bag, spells or notes
+const EN_UI = `Caché.|Hidden.
+Cacher tes PV, ton sac, tes sorts ou tes notes|Hide your HP, bag, spells or notes
 Pour être MJ, ouvre Table ci-dessous et crée la tienne.|To be the GM, open Table below and create your own.
 Déjà cachés :|Already hidden:
 Pour cacher un seul objet ou un seul sort : touche sa carte, puis « Qui peut le voir ? ».|To hide a single item or spell: tap its card, then "Who can see it?".
