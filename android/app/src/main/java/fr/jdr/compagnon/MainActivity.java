@@ -1,10 +1,16 @@
 package fr.jdr.compagnon;
 
 import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.ContentUris;
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -35,7 +41,7 @@ public class MainActivity extends Activity {
         super.onCreate(etat);
         web = new WebView(this);
         FrameLayout cadre = new FrameLayout(this);
-        cadre.setBackgroundColor(0xFF8C1A35);
+        cadre.setBackgroundColor(0xFF1F1016);
         cadre.addView(web, new FrameLayout.LayoutParams(-1, -1));
         // Android 15 dessine sous les barres système : on garde la page entre elles, clavier compris
         if (Build.VERSION.SDK_INT >= 30) cadre.setOnApplyWindowInsetsListener((v, i) -> {
@@ -101,6 +107,44 @@ public class MainActivity extends Activity {
                 aEcrire = texte;
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, nom);
                 try { startActivityForResult(i, ENREGISTRER); } catch (Exception e) { dire("Aucune appli de fichiers disponible."); }
+            });
+        }
+
+        /** Copie automatique dans Téléchargements/Compagnon JDR : elle survit à une désinstallation. Android 10 et plus. */
+        @JavascriptInterface
+        public boolean copieAuto(String nom, String texte) {
+            if (Build.VERSION.SDK_INT < 29 || nom == null || texte == null || !nom.matches("[\\w-]{1,40}\\.json")) return false;
+            try {
+                ContentResolver r = getContentResolver();
+                Uri base = MediaStore.Downloads.EXTERNAL_CONTENT_URI, u = null;
+                String dossier = Environment.DIRECTORY_DOWNLOADS + "/Compagnon JDR/";
+                try (Cursor c = r.query(base, new String[]{MediaStore.MediaColumns._ID},
+                        MediaStore.MediaColumns.DISPLAY_NAME + "=? AND " + MediaStore.MediaColumns.RELATIVE_PATH + "=?", new String[]{nom, dossier}, null)) {
+                    if (c != null && c.moveToFirst()) u = ContentUris.withAppendedId(base, c.getLong(0));
+                }
+                if (u == null) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.MediaColumns.DISPLAY_NAME, nom);
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, dossier);
+                    u = r.insert(base, v);
+                }
+                if (u == null) return false;
+                try (OutputStream o = r.openOutputStream(u, "wt")) {
+                    if (o == null) return false;
+                    o.write(texte.getBytes(StandardCharsets.UTF_8));
+                }
+                return true;
+            } catch (Exception e) { return false; }
+        }
+
+        /** Partage un texte court (un personnage) avec une autre appli. */
+        @JavascriptInterface
+        public void partager(String texte) {
+            if (texte == null || texte.length() > 200000) return;
+            runOnUiThread(() -> {
+                try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texte), null)); }
+                catch (Exception e) { dire(fr() ? "Aucune appli pour partager." : "No app to share with."); }
             });
         }
     }

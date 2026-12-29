@@ -61,11 +61,28 @@ Dans le Character Builder d'AideDD, enregistre le personnage en local (fichier X
 
 ## Images
 
-Portrait, créature, PNJ ou lieu : touche l'image, choisis un JPG, PNG ou WebP, puis recadre. La photo est réduite à 420 px. Le portrait est visible par la table. Les images du MJ restent privées tant qu'il ne les montre pas.
+Portrait, créature, PNJ ou lieu : touche l'image, choisis un JPG, PNG ou WebP, puis recadre. La photo est réduite à 420 px, puis compressée au plus juste : l'appli compare le résultat à l'original et garde la plus petite taille sans perte visible, souvent 10 à 20 Ko en WebP (JPEG si le navigateur ne sait pas écrire le WebP). Le portrait est visible par la table. Les images du MJ restent privées tant qu'il ne les montre pas.
+
+Style des portraits : photo, peinture, pixel, encre ou gravure, le même pour toute la table. Le style est calculé à l'affichage, les photos d'origine ne changent pas.
+
+## Combat
+
+Le fil du combat note chaque action dans l'ordre, par round et par tour. Pendant son tour, un joueur voit ses propres étapes numérotées. Les PV exacts des créatures et les jets cachés du MJ restent chez lui. Le déroulé est gardé avec le bilan.
 
 ## Sauvegarde
 
-Tout est enregistré sur l'appareil. Menu, Sauvegarder dans un fichier crée une copie complète, à restaurer sur n'importe quel appareil.
+Menu, Sauvegardes.
+
+| Où | Quoi |
+|---|---|
+| Sur l'appareil | Fiches en double (mémoire immédiate et IndexedDB), photos dans IndexedDB, une copie datée par jour d'utilisation (10 au maximum) et une avant chaque suppression, pour revenir en arrière |
+| Petit fichier | Un personnage (quelques Ko), une table ou tout, avec ou sans photos. Aussi en texte `JDR1:…` à coller dans un message |
+| GitHub | Copie automatique dans un dépôt privé, une minute après un changement. Sert aussi à retrouver ses tables sur un autre appareil |
+| Android 10 et plus | L'APK range une copie par jour de semaine dans Téléchargements, Compagnon JDR |
+
+Pour GitHub : un dépôt privé et une clé « fine-grained » limitée à ce dépôt, droit Contents en lecture et écriture. La clé reste sur l'appareil, hors des sauvegardes et de la synchro. L'appli refuse un dépôt public.
+
+Un objet peut être caché à tout le groupe ou montré à certains personnages seulement. Comme pour les autres réglages de visibilité, la protection est celle de l'interface.
 
 ## Modifier l'appli
 
@@ -76,7 +93,8 @@ Tout est enregistré sur l'appareil. Menu, Sauvegarder dans un fichier crée une
 - `web/en-donnees.js`, `web/en-interface.js`, `web/i18n.js` : version anglaise
 - `web/pnj.js` : générateur de PNJ. `web/table.js` : rôles, visibilité, échanges, bilans, objets sur mesure, démo
 - `web/aidedd.js` : import AideDD. `web/images.js` : photos et recadrage
-- `web/synchro.js` : stockage et synchro
+- `web/synchro.js` : stockage immédiat et synchro. `web/sauvegarde.js` : grande mémoire, copies, petits fichiers, GitHub
+- `web/fil.js` : fil du combat
 - Après une modification du site, change `VERSION` dans `web/sw.js`.
 
 La clé `android/app/debug.keystore` est une clé de test publique. Elle suffit pour un usage entre amis, pas pour le Play Store.

@@ -28,10 +28,10 @@ const LETTRE = Object.fromEntries(Object.entries(CLASSES).filter(([, c]) => c.l)
 const zero = () => ({ for: 0, dex: 0, con: 0, int: 0, sag: 0, cha: 0 });
 const DEF = {
   pj: { nom: "", joueur: "", race: "Humain", raceP: "", cl: "Guerrier", sous: false, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
-  fight: { on: false, prep: false, cid: "", rd: 1, cur: "", l: [] }, combat: { on: false, cid: "", rd: 1, cur: "", l: [] },
-  jets: { l: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "" },
+  fight: { on: false, prep: false, cid: "", rd: 1, cur: "", l: [], log: [] }, combat: { on: false, cid: "", rd: 1, cur: "", l: [] },
+  jets: { l: [], f: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "", sty: "" },
   ech: { de: "", a: "", txt: "", don: [], dor: {}, dem: [], dmo: {}, st: "att", cree: 0 },
-  bilan: { cree: 0, jour: 1, rd: 1, iss: 0, dif: 1, mvp: "", note: "", px: 0, pj: [], mo: [] },
+  bilan: { cree: 0, jour: 1, rd: 1, iss: 0, dif: 1, mvp: "", note: "", px: 0, pj: [], mo: [], fil: [] },
   objet: { o: {}, cree: 0 },
   gens: { nom: "", typ: "citoyen", lieu: 0, race: "Humain", sx: 0, age: 1, ans: 30, tmp: [], met: 0, app: [], man: 0, stock: [], prix: 1, bourse: 0, note: "", pub: false, sv: false, cree: 0, secret: {}, fic: {} },
   quete: { titre: "", txt: "", secret: "", pub: false, st: "En cours", cree: 0 }, pnj: { titre: "", txt: "", secret: "", pub: false, st: "Neutre", cree: 0 },
@@ -70,14 +70,16 @@ const groupe = () => tous("pj").sort((a, b) => a.nom.localeCompare(b.nom, "fr"))
 const estMJ = () => Store.s.role === "mj";
 const moiId = () => Store.s.moi[Store.s.camp] || "";
 /* Rubrique cachée à celui qui regarde ? Le MJ et le propriétaire voient tout */
-const cache = (p, k) => !estMJ() && p.id !== moiId() && (!!p.vis[k] || (k === "pv" && !!D(CO())?.on && D(CO()).l.some(x => x.pj === p.id)));
+const cache = (p, k) => !estMJ() && p.id !== moiId() && ((Array.isArray(p.vis[k]) ? !p.vis[k].includes(moiId()) : !!p.vis[k]) || (k === "pv" && !!D(CO())?.on && D(CO()).l.some(x => x.pj === p.id)));
+/* Objet montré à celui qui regarde ? vu absent : à tous ; liste : seulement à ces personnages */
+const voitObj = (p, x) => estMJ() || p.id === moiId() || !Array.isArray(x.vu) || x.vu.includes(moiId());
 const moi = () => D(Store.s.moi[Store.s.camp]);
 const TB = () => "table-" + Store.s.camp;
 
 /* Effets des objets portés : { ca, sv, att, deg, dd, vit, pvm, ini, "car:for", "fix:for", "comp:Discrétion" } */
 const actif = x => !!x.ac && +x.q > 0 && (!x.al || !!x.li);
 function effets(p) {
-  const e = {}; for (const x of p.inv) if (actif(x) && Array.isArray(x.ef)) for (const f of x.ef) { const k = String(f?.k || ""), v = Math.max(-30, Math.min(k === "pvm" ? 200 : 30, +f?.v || 0)); if (!k || k === "txt") continue; e[k] = k.startsWith("fix:") ? Math.max(e[k] || 0, v) : (e[k] || 0) + v; }
+  const e = {}; for (const x of [...p.inv.filter(actif), ...p.arms]) if (Array.isArray(x.ef)) for (const f of x.ef) { const k = String(f?.k || ""), v = Math.max(-30, Math.min(k === "pvm" ? 200 : 30, +f?.v || 0)); if (!k || k === "txt") continue; e[k] = k.startsWith("fix:") ? Math.max(e[k] || 0, v) : (e[k] || 0) + v; }
   return e;
 }
 /* Attaques : armes de la fiche, puis armes sur mesure équipées */
@@ -140,12 +142,14 @@ function armeCalc(p, k, a) {
   const st = CARS.some(c => c[0] === a.st) ? a.st : /distance/.test(pr) ? "dex" : /finesse/.test(pr) || (p.cl === "Moine" && !/lourde|deux mains/.test(pr)) ? (k.m.dex > k.m.for ? "dex" : "for") : "for";
   const mg = +a.m || 0, md = k.m[st] + mg + (+a.bd || 0) + (k.ef.deg || 0); let d = b.d;
   if (p.cl === "Moine" && b.n === "Mains nues") d = "1d" + [4, 6, 8, 10][k.niv >= 17 ? 3 : k.niv >= 11 ? 2 : k.niv >= 5 ? 1 : 0];
-  return { n: a.n, pr, st, b: k.m[st] + (a.np ? 0 : k.pb) + mg + (+a.bt || 0) + (k.ef.att || 0), d: d + (md ? (md > 0 ? "+" : "-") + Math.abs(md) : "") + (b.t ? " " + b.t : "") };
+  return { n: a.n, pr, st, b: k.m[st] + (a.np ? 0 : k.pb) + mg + (+a.bt || 0) + (k.ef.att || 0), d: d + (md ? (md > 0 ? "+" : "-") + Math.abs(md) : "") + (b.t ? " " + b.t : "") + (a.dx ? " + " + a.dx : "") };
 }
 
 /* ---------- Images ---------- */
 const IMG_OK = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
-const image = id => { const d = D("img-" + id); return d && IMG_OK.test(d.d) ? d.d : ""; };
+/* Photo telle qu'enregistrée, puis photo dans le style de la table (calculé à l'affichage, l'original reste intact) */
+const brute = id => { const d = D("img-" + id); return d && IMG_OK.test(d.d) ? d.d : ""; };
+const image = id => { const d = brute(id), s = d && styleTable(); return s && !["quete", "lieu", "note"].includes(Store.s.docs[id]?.t) ? Style.de(id, d, s) : d; };
 /* Picto et image d'une créature : { ty: famille, pi: picto, im: identifiant d'image } */
 const art = m => { const s = m.pi ? "h" + m.pi : P_MO[m.n] || P_MO[m.ic] || "sFangedSkull"; return { ty: s[0], pi: s.slice(1), im: m.id || "m-" + slug(m.n || "x"), fo: fondDragon(P_MO[m.n] ? m.n : m.ic || "") }; };
 const DRAGONS = { blanc: "#56788e", bleu: "#1f4fa0", airain: "#8f6a2a", argent: "#5f6b75", or: "#94700f", bronze: "#7a5a24", cuivre: "#9a4f24", noir: "#2b2631", rouge: "#a3261d", vert: "#2b6a36" };
@@ -165,10 +169,13 @@ function lancerDes(f, crit) {
 }
 const JD = () => "jets-" + Store.s.dev + "-" + Store.s.camp;
 function noter(r) {
+  filJet(r);
   const e = { w: r.qui || (estMJ() ? "MJ" : moi()?.nom || "Joueur"), l: r.l, t: r.t, d: r.d || "", ts: Date.now(), k: r.k || "" };
   if (estMJ() && Store.s.opt.cache !== false) { UI.hist = [e, ...UI.hist].slice(0, 20); return; }
-  const j = D(JD()); if (j) M(JD(), { l: [e, ...j.l].slice(0, 15) }); else Store.creer("jets", { l: [e] }, JD());
+  const j = D(JD()); if (j) M(JD(), { l: [e, ...j.l].slice(0, 15) }); else Store.creer("jets", { l: [e], f: [] }, JD());
 }
+/* Nom du dernier jet de dégâts ou de soins qui correspond au nombre appliqué */
+const derJet = n => { const j = journal().find(x => (x.k === "deg" || x.k === "soin") && Date.now() - x.ts < 180000 && (+x.t === +n || Math.floor(+x.t / 2) === +n)); return j ? j.l + (j.w && j.w !== "MJ" ? ", " + j.w : "") : ""; };
 const journal = () => [...UI.hist, ...tous("jets").flatMap(j => j.l)].filter(x => x && typeof x === "object").sort((a, b) => (+b.ts || 0) - (+a.ts || 0)).slice(0, 25);
 /* d20 : av 1 avantage, -1 désavantage */
 function d20(l, bonus, o = {}) {
@@ -201,12 +208,12 @@ function degats(id, n) {
   }
   if (p.conc && f.conc === undefined) f.cdd = Math.max(10, Math.floor(n / 2), p.cdd);
   Object.assign(f, compter(p, "d", n)); if (f.pv === 0 && p.pv > 0 && f.cs) f.cs.k++;
-  M(id, f);
+  M(id, f); filPj(id, "pv", { v: -n, e: santeDe(f.pv ?? p.pv, k.pvm), s: UI.src2 || "" }); UI.src2 = ""; if (f.pv === 0 && p.pv > 0) filPj(id, "ko");
 }
 function soigner(id, n) {
   const p = D(id); if (!p) return; n = cl01(n, 0, 9999); if (!n) return; const k = calc(p), f = { pv: Math.min(k.pvm, Math.max(0, p.pv) + n) };
   if (p.pv <= 0) { f.mort = { s: 0, e: 0 }; f.et = p.et.filter(e => e !== "Inconscient"); }
-  const g = f.pv - Math.max(0, p.pv); if (g > 0) Object.assign(f, compter(p, "s", g)); M(id, f);
+  const g = f.pv - Math.max(0, p.pv); if (g > 0) Object.assign(f, compter(p, "s", g)); M(id, f); if (g > 0) filPj(id, "pv", { v: g, e: santeDe(f.pv, k.pvm), s: UI.src2 || "" }); UI.src2 = "";
 }
 function jetMort(id) {
   const p = D(id), r = d20("Jet contre la mort", 0, { dd: 10, qui: p.nom }), m = { ...p.mort };
@@ -234,7 +241,7 @@ function publier() {
 function attendreIni() { const f = fight(); if (!f.on || !f.prep) return; const l = tri(f), manque = f.l.some(x => iniDe(x, f) == null); if (l[0] && (l[0].id !== f.cur || !manque)) setFight({ cur: l[0].id, prep: manque }); }
 function suivant(sens = 1) {
   const f = fight(), l = tri(f).filter(x => x.pj || x.pv > 0 || x.id === f.cur); if (!l.length) return; let i = l.findIndex(x => x.id === f.cur) + sens, rd = f.rd;
-  if (i >= l.length) { i = 0; rd++; } if (i < 0) { i = l.length - 1; rd = Math.max(1, rd - 1); } setFight({ cur: l[i].id, rd, prep: false });
+  if (i >= l.length) { i = 0; rd++; } if (i < 0) { i = l.length - 1; rd = Math.max(1, rd - 1); } setFight({ cur: l[i].id, rd, prep: false }); if (sens > 0) filCb(l[i], "tour");
 }
 function ajouterMonstre(m, n) {
   const f = fight(), dx = m.st ? mod(m.st[1]) : 0, ini = de(20) + dx, l = [...f.l];
