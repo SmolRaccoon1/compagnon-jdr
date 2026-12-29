@@ -107,7 +107,7 @@ function vTour(p) {
 }
 const apres = (co, x) => { const a = co.l.findIndex(y => y.id === co.cur), b = co.l.indexOf(x), n = (b - a + co.l.length) % co.l.length; return n === 1 ? "juste après" : "dans " + n + " tours"; };
 const dispoS = (p, k, e, s) => s.niv === 0 ? 1 : e.filter(x => x.niv >= s.niv).reduce((a, x) => a + x.max - x.pris, 0) || (k.cl.type === "pacte" && s.niv > 5 && k.res.some(r => r.k === "arc" + s.niv && !(+p.res[r.k])));
-const carteSort = (p, k, e, s, f, c = "") => { const a = artSort(s); return carte({ k: TEINTE[s.t] || "n", pi: P_SO[a] || "SpellBook", ac: "d-" + plat(a), n: s.n, tx: `<span>${esc(s.tx)}</span>`, d: `ouvrir|sort|${p.id}|${s.n}`, g: gemme("mana", s.niv || "∞") + (s.c || s.r ? `<span class="mq">${s.c ? `<i title="Concentration">C</i>` : ""}${s.r ? `<i title="Rituel">R</i>` : ""}</span>` : ""), f, c: c + (dispoS(p, k, e, s) ? "" : " ko") }); };
+const carteSort = (p, k, e, s, f, c = "") => { const a = artSort(s); return carte({ k: TEINTE[s.t] || "n", pi: P_SO[a] || "SpellBook", ac: "d-" + plat(a), n: s.n, tx: `<span>${esc(s.tx)}</span>`, d: `ouvrir|sort|${p.id}|${s.n}`, g: gemme("mana", s.niv || "∞") + (s.c || s.r ? `<span class="mq">${s.c ? `<i title="Concentration">C</i>` : ""}${s.r ? `<i title="Rituel">R</i>` : ""}</span>` : "") + (Array.isArray(p.sorts.find(y => y.n === s.n)?.vu) ? `<span class="ocu b" title="Caché">${pic("Hidden")}</span>` : ""), f, c: c + (dispoS(p, k, e, s) ? "" : " ko") }); };
 
 /* ---------- Joueur : sorts ---------- */
 function vSorts(p) {
@@ -129,7 +129,7 @@ function vSac(p) {
   const i = p.id, k = calc(p), w = p.inv.reduce((a, x) => a + (+x.w || 0) * (+x.q || 0), 0) + p.arms.reduce((a, x) => a + (ARMES.find(y => y.n === x.b)?.k || 0), 0), f = st_("sac", ""), l = p.inv.filter(x => f === "p" ? estPot(x) : f === "m" ? estMag(x) && !estPot(x) : f === "e" ? !estPot(x) && !estMag(x) : 1), lies = p.inv.filter(x => x.li).length;
   return hero("Sac", `${lies ? "Objets liés " + lies + " sur 3. " : ""}${String(Math.round(w * 10) / 10).replace(".", ",")} kg sur ${String(k.car.for * 7.5).replace(".", ",")} kg`, { a: btn(ic("plus") + "Objet", "ouvrir|objet|" + i, "v") }) + `<div class="g">${bulle("sac")}
   <div class="or">${[["pp", "Platine"], ["po", "Or"], ["pe", "Électr."], ["pa", "Argent"], ["pc", "Cuivre"]].map(([c, n]) => `<button class="m-${c} ${+p.or[c] ? "" : "v"}" data-do="ouvrir|or|${i}"><b>${+p.or[c] || 0}</b><small>${n}</small></button>`).join("")}</div>
-  <div class="rg" style="margin-top:12px">${btn(pic("Trade") + "Échanger", "ouvrir|echange", "a")}${btn("Créer un objet", "ouvrir|creeobj|" + i)}</div>
+  <div class="rg" style="margin-top:12px">${btn(pic("Trade") + "Échanger", "ouvrir|echange", "a")}${btn("Créer un objet", "ouvrir|creeobj|" + i)}${btn("Visibilité", "ouvrir|vis|" + i)}</div>
   ${onglets("sac", f, [["", "Tout"], ["p", "Potions"], ["e", "Équipement"], ["m", "Magie"]])}
   ${f === "" || f === "e" ? `<ul class="li"><li class="ligne">${gemme("ca", k.ca)}<button class="x" data-do="ouvrir|perso|${i}"><b>${esc(p.arm)}</b><br><small>${p.bcl ? "Avec bouclier. " : ""}CA ${k.ca}</small></button></li></ul>` : ""}
   ${l.length ? grille(l.map(x => carteObj(p, x))) : `<div class="sec">${vide("Rien ici pour l'instant.", f === "p" || !f ? btn(ic("plus") + "Potion de guérison", `ajobj|${i}|0`, "v") : btn(ic("plus") + "Objet", "ouvrir|objet|" + i, "v"))}</div>`}</div>`;

@@ -100,7 +100,7 @@ const Store = {
   exporter(o) {
     if (o === true) o = {}; const l = o?.tables || (o ? Object.keys(this.s.tables) : [this.s.camp]), codes = new Set(l.filter(c => this.s.tables[c] && !this.s.tables[c].demo)), sans = o?.sans || [];
     /* Un joueur n'exporte pas ce que les autres ont choisi de cacher */
-    const montrer = d => { const v = d.t === "pj" && !d.m && this.s.tables[d.c]?.role !== "mj" && d.f.vis?.[0]; if (!v || typeof v !== "object") return d; const f = { ...d.f }, qui = this.s.moi[d.c]; for (const k in CACHES) if (Array.isArray(v[k]) ? !v[k].includes(qui) : v[k]) for (const x of CACHES[k]) delete f[x]; return { ...d, f }; };
+    const montrer = d => { if (d.t !== "pj" || d.m || this.s.tables[d.c]?.role === "mj") return d; const v = d.f.vis?.[0] || {}, f = { ...d.f }, qui = this.s.moi[d.c]; for (const k in CACHES) if (Array.isArray(v[k]) ? !v[k].includes(qui) : v[k]) for (const x of CACHES[k]) delete f[x]; for (const k of ["inv", "sorts"]) if (Array.isArray(f[k]?.[0])) f[k] = [f[k][0].filter(x => Array.isArray(x?.vu) ? x.vu.includes(qui) : !x?.hi), f[k][1]]; return { ...d, f }; };
     const docs = Object.values(this.s.docs).filter(d => codes.has(d.c) && !sans.includes(d.t)).map(montrer).sort((a, b) => a.id < b.id ? -1 : 1).map(d => ({ ...d, f: Object.fromEntries(Object.keys(d.f).sort().map(k => [k, d.f[k]])) }));
     const tables = Object.fromEntries([...codes].sort().map(c => [c, this.s.tables[c]])), moi = Object.fromEntries([...codes].sort().filter(c => this.s.moi[c]).map(c => [c, this.s.moi[c]]));
     return JSON.stringify({ app: "compagnon-jdr", v: 1, tables, moi, docs });

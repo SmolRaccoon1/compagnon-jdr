@@ -55,7 +55,9 @@ function D(id) {
     else if (Array.isArray(w)) v = v.filter(x => x != null); else if (typeof w === "object") v = { ...w, ...v };
     o[k] = v;
   }
-  if (d.t === "pj") { for (const k of ["caps", "sorts", "psorts", "inv", "arms"]) o[k] = o[k].filter(x => typeof x === "object" && typeof x.n === "string"); o.et = o.et.filter(x => typeof x === "string");
+  if (d.t === "pj") { for (const k of ["caps", "sorts", "psorts", "inv", "arms"]) o[k] = o[k].filter(x => typeof x === "object" && typeof x.n === "string");
+    /* hi : première façon de cacher un objet ou un sort, reprise ici en liste vide */
+    for (const k of ["inv", "sorts"]) if (o[k].some(x => "hi" in x)) o[k] = o[k].map(({ hi, ...x }) => hi && !Array.isArray(x.vu) ? { ...x, vu: [] } : x); o.et = o.et.filter(x => typeof x === "string");
     const libre = n => SORTS[n] || o.psorts.some(x => x.n === n) ? n : nomLibre(n) || n; o.sorts = o.sorts.map(x => { const n = libre(x.n); return n === x.n ? x : { ...x, n }; }); if (o.conc) o.conc = libre(o.conc);
     if (!RACES[o.race]) { const r = AD_RACE[plat(o.race)]; if (!r) o.raceP = o.race; o.race = r || "Autre"; } }
   if (d.t === "ech") for (const k of ["don", "dem"]) o[k] = o[k].filter(x => typeof x === "object" && typeof x.n === "string");
@@ -71,7 +73,7 @@ const estMJ = () => Store.s.role === "mj";
 const moiId = () => Store.s.moi[Store.s.camp] || "";
 /* Rubrique cachée à celui qui regarde ? Le MJ et le propriétaire voient tout */
 const cache = (p, k) => !estMJ() && p.id !== moiId() && ((Array.isArray(p.vis[k]) ? !p.vis[k].includes(moiId()) : !!p.vis[k]) || (k === "pv" && !!D(CO())?.on && D(CO()).l.some(x => x.pj === p.id)));
-/* Objet montré à celui qui regarde ? vu absent : à tous ; liste : seulement à ces personnages */
+/* Objet ou sort montré à celui qui regarde ? vu absent : à tous ; liste : seulement à ces personnages */
 const voitObj = (p, x) => estMJ() || p.id === moiId() || !Array.isArray(x.vu) || x.vu.includes(moiId());
 const moi = () => D(Store.s.moi[Store.s.camp]);
 const TB = () => "table-" + Store.s.camp;
