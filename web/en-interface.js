@@ -1,5 +1,21 @@
 /* English interface: French|English pairs, then sentence patterns */
-const EN_UI = `Feuille classique|Classic sheet
+const EN_UI = `Sous-classe|Subclass
+Sous-classes|Subclasses
+Nouvelle sous-classe|New subclass
+Ses capacités arrivent toutes seules avec les niveaux.|Its features come by themselves as you level up.
+Autres sous-classes sur AideDD|Other subclasses on AideDD
+Autre lien, extension|Another link, supplement
+Modifier la sous-classe|Edit the subclass
+Créer à la main|Create by hand
+Prendre cette sous-classe|Take this subclass
+Elle donne des sorts : tes emplacements sont calculés.|It grants spells: your slots are worked out.
+Elle donne des sorts de magicien (un tiers du niveau)|It grants wizard spells (a third of the level)
+Cette page parle d'une autre classe que la tienne.|This page is about another class than yours.
+Supprimer la sous-classe|Delete the subclass
+Choisir|Choose
+Colle le lien d'un sort, d'un objet magique, d'une race ou d'une sous-classe, extensions comprises.|Paste the link of a spell, a magic item, a race or a subclass, supplements included.
+Page lue, mais je n'y trouve ni sort, ni objet magique, ni race, ni sous-classe.|Page read, but I found no spell, magic item, race or subclass in it.
+Feuille classique|Classic sheet
 Mode complet|Full mode
 Toute ta fiche sur une page, comme sur papier|Your whole sheet on one page, like on paper
 Retrouver les cartes, le combat et le groupe|Back to cards, combat and the party
@@ -1466,6 +1482,7 @@ const EN_ENS = { "Le Cerf": "Stag", "La Chope": "Tankard", "Le Dragon": "Dragon"
 const EN_DIFF = { "mortelle": "Deadly", "difficile": "Hard", "moyenne": "Medium", "facile": "Easy", "négligeable": "Trivial" };
 const s_ = (n, a) => n + " " + a + (+n > 1 ? "s" : "");
 const EN_REGLES = [
+  [/^Elle se choisit au niveau (\d+)\.$/, "You choose it at level $1."],
   [/^Il y a (\d+) (min|h|j)$/, (n, u) => n + (u === "j" ? (n === "1" ? " day ago" : " days ago") : " " + u + " ago")], [/^(\d+) personnages$/, n => n + (n === "1" ? " character" : " characters")], [/^GitHub a répondu par une erreur \((\d+)\)\.$/, "GitHub returned an error ($1)."], [/^(.+) (Ko|Mo) gagnés\.$/, (n, u) => n.replace(",", ".") + " " + (u === "Ko" ? "KB" : "MB") + " saved."], [/^Image enregistrée : (.+) (Ko|Mo)\.$/, (n, u) => "Image saved: " + n.replace(",", ".") + " " + (u === "Ko" ? "KB" : "MB") + "."], [/^(\d+) PV, CA (\d+)\. (\d+) sorts, (\d+) armes, (\d+) objets\.$/, "$1 HP, AC $2. $3 spells, $4 weapons, $5 items."], [/^(\d+) fiches remises\.$/, "$1 sheets put back."], [/^(.+) importé\.$/, "$1 imported."], [/^(.+) remplacé\.$/, "$1 replaced."],
   [/^Tu joues (.+)$/, a => "You act " + trc(a, 1)], [/^Emplacements de sorts restants : (\d+)$/, "Spell slots left: $1"], [/^Niv\. (\d)$/, "Lvl $1"], [/^(.+) préparé$/, a => trc(a, 1) + " prepared"], [/^(\d+) attaques par action Attaquer$/, "$1 attacks per Attack action"], [/^(.+), (\p{Ll}+) (\d+)\. Perc\. (\d+)$/u, (r, c, n, p) => trc(r, 1) + ", " + trc(c, 1) + " " + n + ". Perc. " + p], [/^(.+), (\p{Ll}+) (\d+)\. (?:DD de sorts (\d+)\.)?$/u, (r, c, n, d) => trc(r, 1) + ", " + trc(c, 1) + " " + n + "." + (d ? " Spell DC " + d + "." : "")], [/^Rencontre (facile|moyenne|difficile|mortelle|négligeable)$/, d => (EN_DIFF[d] || trc(d, 1)) + " encounter"],
   [/^Donner (\d+) PX à chacun$/, "Give $1 XP to each"], [/^(\d+) dégâts subis$/, "$1 damage taken"], [/^(\d+) PV soignés$/, "$1 HP healed"], [/^(\d+) PX chacun$/, "$1 XP each"], [/^Marchander : Persuasion DD (\d+), 10 % de moins si réussi, 20 % avec 5 de plus\.$/, "Haggling: Persuasion DC $1, 10% off on a success, 20% if beaten by 5."], [/^À supprimer : (\d+)$/, "To delete: $1"], [/^Supprimer (.+)$/, "Delete $1"],

@@ -34,8 +34,9 @@ function lireAidedd(txt) {
   f.comp = {}; for (const { v } of tousB("skillsProf")) for (const x of v.split(",")) { const c = COMPS[parseInt(x, 10)]; if (c) f.comp[c[0]] = 1; }
   const choix = tousB("classCustom").filter(x => x.v !== "" && +x.v >= 0);
   if (f.cl === "Roublard") { for (const { a, v } of choix) if (+attr(a, "id") < 4) { const c = COMPS[+v]; if (c) f.comp[c[0]] = 2; } } else if (choix.length) al.push(X("Certains choix de classe (expertise, terrain, invocations…) ne sont pas repris : vérifie tes compétences et capacités.", "Some class choices (expertise, terrain, invocations…) aren't imported: check your skills and features."));
-  const cp = un("classPath"), k0 = CLASSES[f.cl]; f.sous = !!cp && (plat(k0.sous).includes(plat(cp)) || plat(cp).includes(plat(k0.sous))); if (cp && !f.sous && /[a-z]/i.test(cp)) al.push(X(`Sous-classe « ${cp} » hors SRD : ajoute ses capacités à la main.`, `Subclass "${cp}" is outside the SRD: add its features by hand.`));
-  else if (!cp && niv >= 3) al.push(X(`Sous-classe non indiquée dans le fichier : coche « ${k0.sous} » si c'est la tienne, sinon ajoute ses capacités.`, `No subclass in the file: tick "${T(k0.sous)}" if it's yours, otherwise add its features.`));
+  const cp = un("classPath"), k0 = CLASSES[f.cl]; f.sous = !!cp && (plat(k0.sous).includes(plat(cp)) || plat(cp).includes(plat(k0.sous))); if (cp && !f.sous && /[a-z]/i.test(cp)) al.push(X(`Sous-classe « ${cp} » hors SRD : ajoute ses capacités par un lien AideDD, dans Modifier.`, `Subclass "${cp}" is outside the SRD: add its features by hand.`));
+  f.sc = cp && !f.sous && /[a-z]/i.test(cp) ? { n: cp.replace(/\|/g, "/").slice(0, 80), cl: f.cl, cap: [] } : null;
+  if (!cp && niv >= 3) al.push(X(`Sous-classe non indiquée dans le fichier : coche « ${k0.sous} » si c'est la tienne, sinon ajoute ses capacités.`, `No subclass in the file: tick "${T(k0.sous)}" if it's yours, otherwise add its features.`));
   /* Équipement */
   const ar = nb("armor"); f.arm = AD_ARMURE[ar] || "Aucune"; if (f.arm === "Aucune" && f.cl === "Barbare") f.arm = "Défense sans armure (CON)"; if (f.arm === "Aucune" && f.cl === "Moine") f.arm = "Défense sans armure (SAG)"; if (f.arm === "Aucune" && f.cl === "Ensorceleur" && f.sous) f.arm = "Armure de mage / draconique";
   f.bcl = nb("shield") > 0; f.cab = 0; f.arms = []; f.inv = []; f.caps = [];

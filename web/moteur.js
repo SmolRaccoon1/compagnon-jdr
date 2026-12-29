@@ -27,7 +27,7 @@ const LETTRE = Object.fromEntries(Object.entries(CLASSES).filter(([, c]) => c.l)
 
 const zero = () => ({ for: 0, dex: 0, con: 0, int: 0, sag: 0, cha: 0 });
 const DEF = {
-  pj: { nom: "", joueur: "", race: "Humain", raceP: "", rx: null, cl: "Guerrier", sous: false, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
+  pj: { nom: "", joueur: "", race: "Humain", raceP: "", rx: null, cl: "Guerrier", sous: false, sc: null, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
   fight: { on: false, prep: false, cid: "", rd: 1, cur: "", l: [], log: [] }, combat: { on: false, cid: "", rd: 1, cur: "", l: [] },
   jets: { l: [], f: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "", sty: "" },
   ech: { de: "", a: "", txt: "", don: [], dor: {}, dem: [], dmo: {}, st: "att", cree: 0 },
@@ -88,8 +88,13 @@ function effets(p) {
 const armes = p => [...p.arms, ...p.inv.filter(x => x.am && typeof x.am === "object" && actif(x)).map(x => ({ ...x.am, n: x.n, b: "", inv: String(x.id) }))];
 /* Race ajoutée depuis un lien : bonus, vitesse et traits rangés dans la fiche */
 const raceDe = p => { const x = p.race === "Autre" && p.rx; if (!x || typeof x !== "object") return RACES[p.race] || RACES.Autre; return { b: Object.fromEntries(CARS.map(([c]) => [c, Math.max(-5, Math.min(5, +x.b?.[c] || 0))])), v: cl01(x.v || 9, 0, 60), t: (Array.isArray(x.t) ? x.t : []).map(String) }; };
+/* Sous-classe ajoutée par lien ou à la main ; sous = vrai pour celle du SRD, déjà dans l'appli */
+const scDe = p => !p.sous && p.sc && typeof p.sc === "object" && p.sc.cl === p.cl && !p.sc.off ? p.sc : null;
+const nomSous = p => p.sous ? CLASSES[p.cl]?.sous || "" : String(scDe(p)?.n || "");
+const nivSous = c => ["Clerc", "Ensorceleur", "Occultiste"].includes(c) ? 1 : ["Druide", "Magicien"].includes(c) ? 2 : 3;
+const classeDe = p => { const c = CLASSES[p.cl] || CLASSES.Guerrier; return scDe(p)?.mg && !c.type ? { ...c, type: "tiers", inc: "int" } : c; };
 function calc(p) {
-  const cl = CLASSES[p.cl] || CLASSES.Guerrier, ra = raceDe(p), niv = cl01(p.niv, 1, 20), pb = 2 + Math.floor((niv - 1) / 4), car = {}, m = {}, ef = effets(p);
+  const cl = classeDe(p), ra = raceDe(p), niv = cl01(p.niv, 1, 20), pb = 2 + Math.floor((niv - 1) / 4), car = {}, m = {}, ef = effets(p);
   for (const [k] of CARS) { car[k] = cl01((+p.base[k] || 0) + (ra.b[k] || 0) + (+p.aut[k] || 0) + (ef["car:" + k] || 0), 1, 30); if (ef["fix:" + k] > car[k]) car[k] = Math.min(30, ef["fix:" + k]); m[k] = mod(car[k]); }
   const aura = p.cl === "Paladin" && niv >= 6 ? Math.max(1, m.cha) : 0;
   const mait = k => cl.sv.includes(k) || !!p.sv[k] || (p.cl === "Moine" && niv >= 14), sv = {};
@@ -110,7 +115,7 @@ function calc(p) {
 }
 function emplacements(p, k = calc(p)) {
   const o = [], c = k.cl; let t = [];
-  if (c.type === "plein") t = EMPL[k.niv]; else if (c.type === "demi" && k.niv >= 2) t = EMPL[Math.ceil(k.niv / 2)];
+  if (c.type === "plein") t = EMPL[k.niv]; else if (c.type === "demi" && k.niv >= 2) t = EMPL[Math.ceil(k.niv / 2)]; else if (c.type === "tiers" && k.niv >= 3) t = EMPL[Math.ceil(k.niv / 3)];
   for (let i = 1; i <= 9; i++) { const max = (t[i - 1] || 0) + cl01(p.empx[i], 0, 9); if (max) o.push({ k: String(i), niv: i, max, pris: cl01(p.emp[i], 0, max) }); }
   if (c.type === "pacte") { const [n, v] = PACTE[k.niv]; o.push({ k: "p", niv: v, max: n, pris: cl01(p.emp.p, 0, n), pacte: 1 }); }
   return o;
@@ -118,6 +123,7 @@ function emplacements(p, k = calc(p)) {
 function capacites(p, k = calc(p)) {
   const o = [];
   for (const l of k.cl.cap.split("\n")) { const [n, t, nom, tx, res] = l.trim().split("|"); if (+n > k.niv) continue; const s = t.startsWith("S-"); if (s && !p.sous) continue; o.push({ t: s ? t.slice(2) : t, n: nom, tx, res, s }); }
+  for (const c of [].concat(scDe(p)?.cap || [])) if (c && typeof c === "object" && cl01(c.niv, 1, 20) <= k.niv) o.push({ t: "ABRGP".includes(c.t || "P") ? c.t || "P" : "P", n: String(c.n || ""), tx: String(c.tx || ""), sc: 1 });
   for (const c of k.ra.c || []) o.push({ t: c[0], n: c[1], tx: c[2], res: c[3] });
   for (const c of p.caps) o.push({ t: c.t || "P", n: c.n, tx: c.tx || "", res: +c.max > 0 ? String(c.id) : "", id: c.id });
   return o;
