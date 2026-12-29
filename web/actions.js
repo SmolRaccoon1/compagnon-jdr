@@ -53,7 +53,7 @@ const ACT = {
   emp(i, k, d) { const p = D(i); M(i, { emp: { ...p.emp, [k]: Math.max(0, (+p.emp[k] || 0) + +d) } }); },
   prep(i, n) { const p = D(i), k = calc(p), x = p.sorts.find(s => s.n === n); if (!x.p && k.cl.prep && p.sorts.filter(s => s.p && SORT(p, s.n)?.niv).length >= k.prep) dire("Tu dépasses tes " + k.prep + " sorts préparés."); M(i, { sorts: p.sorts.map(s => s.n === n ? { ...s, p: !s.p } : s) }); },
   ajsort(i, n) { const p = D(i), a = p.sorts.some(s => s.n === n), k = calc(p); M(i, { sorts: a ? p.sorts.filter(s => s.n !== n) : [...p.sorts, { n, p: !k.cl.prep || p.sorts.filter(s => s.p && SORT(p, s.n)?.niv).length < k.prep }], ...(a && p.psorts.some(s => s.n === n) ? { psorts: p.psorts.filter(s => s.n !== n) } : {}) }); if (a && UI.sh?.[0] === "sort") ACT.fermer(); },
-  ajpsort(i) { const d = UI.d, p = D(i), n = String(d.sn || "").trim().replace(/\|/g, "/"); if (!n) return dire("Donne un nom au sort."); M(i, { psorts: [...p.psorts.filter(s => s.n !== n), { n, niv: +(d.sniv ?? 1), tps: d.stps || "A", po: d.spo || "", du: d.sdu || "", us: d.sus || "d", jet: d.sjet || "", dg: d.sdg || "", up: d.sup || "", c: !!d.sc, tx: d.stx || "", ad: d.sad || 0 }], sorts: [...p.sorts.filter(s => s.n !== n), { ...p.sorts.find(s => s.n === n), n, p: true }] }); ACT.fermer(); dire(n + " ajouté."); },
+  ajpsort(i) { const d = UI.d, p = D(i), n = String(d.sn || "").trim().replace(/\|/g, "/"); if (!n) return dire("Donne un nom au sort."); M(i, { psorts: [...p.psorts.filter(s => s.n !== n), { ...p.psorts.find(s => s.n === n), n, niv: +(d.sniv ?? 1), tps: d.stps || "A", po: d.spo || "", du: d.sdu || "", us: d.sus || "d", jet: d.sjet || "", dg: d.sdg || "", up: d.sup || "", c: !!d.sc, tx: d.stx || "", ad: d.sad || 0 }], sorts: [...p.sorts.filter(s => s.n !== n), { ...p.sorts.find(s => s.n === n), n, p: true }] }); ACT.fermer(); dire(n + " ajouté."); },
   lance(i, n, e) {
     const p = D(i), s = SORT(p, n), f = {}; if (e.startsWith("arc")) { if (!depenser(i, e)) return; } else if (e !== "0" && e !== "r") f.emp = { ...p.emp, [e]: (+p.emp[e] || 0) + 1 };
     let m = n + (e === "r" ? " lancé en rituel." : " lancé."); if (s.c) { if (p.conc && p.conc !== n) m += " Concentration sur " + p.conc + " terminée."; f.conc = n; f.cdd = 0; } UI.d = { emp: e }; const nv = emplacements(p).find(x => x.k === e)?.niv || s.niv; M(i, f); filPj(i, "sort", { n, v: nv }); if (e !== "r") utiliser(i, s.t); dire(m);
@@ -163,16 +163,16 @@ const champActif = () => { const a = document.activeElement; return a && a.match
 let attente = false;
 function rendre() {
   attente = false; const S = Store.s, app = $("#app"), nav = $("nav"), dlg = $("#dlg"), ac = document.activeElement, fid = ac?.id, sel = champActif() && ac.type !== "search" ? [ac.selectionStart, ac.selectionEnd] : null;
-  const acc = !S.role || !S.camp || !S.tables[S.camp], choix = acc && S.camp && S.tables[S.camp]; document.body.className = (S.role === "mj" ? "mj" : "") + (acc ? " acc" : "");
-  $("#de").hidden = nav.hidden = $(".top").hidden = acc; app.style.paddingBottom = acc ? "0" : ""; Fond.ton(S.role === "mj" ? "mj" : "joueur"); app.classList.toggle("nv", !!UI.nv); UI.nv = 0;
+  const acc = !S.role || !S.camp || !S.tables[S.camp], choix = acc && S.camp && S.tables[S.camp]; document.body.className = (S.role === "mj" ? "mj" : "") + (acc ? " acc" : "") + (!acc && simple() ? " simple" : ""); if (Bulle.de) { if (UI.sh || !simple()) Bulle.cacher(); }
+  $("#de").hidden = $("#fcl").hidden = nav.hidden = $(".top").hidden = acc; app.style.paddingBottom = acc ? "0" : ""; Fond.ton(S.role === "mj" ? "mj" : "joueur"); app.classList.toggle("nv", !!UI.nv); UI.nv = 0;
   try {
     if (acc) app.innerHTML = choix ? vRole() : vAccueil();
     else {
       const tabs = TABS[S.role]; if (!tabs.some(t => t[0] === UI.tab)) UI.tab = "tour"; const t = S.tables[S.camp], p = moi();
       const nm = D(TB())?.nom || t.nom; if (nm !== t.nom) { t.nom = nm; Store.sauver(); }
       $(".top").innerHTML = vHaut(); const sansPj = !estMJ() && !p && UI.tab !== "groupe";
-      app.innerHTML = `<main class="ec">${sansPj ? vSansPj() : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => `<div class="g">${rappel()}${bulle("fiche")}${vFiche(p)}</div>`, tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]()}</main>`;
-      nav.innerHTML = vNav(); $("#de").innerHTML = ic("de");
+      app.innerHTML = `<main class="ec">${simple() ? vSimple(p) : sansPj ? vSansPj() : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => `<div class="g">${rappel()}${bulle("fiche")}${vFiche(p)}</div>`, tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]()}</main>`;
+      nav.innerHTML = vNav(); $("#de").innerHTML = ic("de"); const fc = $("#fcl"), si = simple(); fc.hidden = estMJ() || !p; fc.dataset.do = "simple|" + (si ? 0 : 1); fc.setAttribute("aria-label", T(si ? "Mode complet" : "Feuille classique")); fc.innerHTML = `${ic(si ? "tour" : "fiche")}<span>${si ? "Mode complet" : "Feuille classique"}</span>`; traduire(fc);
     }
     if (UI.sh) {
       const [t, h] = SH[UI.sh[0]](...UI.sh.slice(1)); if (!t && !h) { UI.sh = null; UI.pile = []; } else {
@@ -213,10 +213,10 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("focusout", () => setTimeout(() => { if (attente && !champActif()) planifier(); }, 80));
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "u_code") ACT.rejoindre(); if (e.key === "Enter" && e.target.id === "u_km") ACT.cleok(); if (e.key === "Enter" && e.target.matches("input[data-f]")) e.target.blur(); });
-globalThis.retour = () => { if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } if (UI.ot) { ACT.ot(""); return true; } const t = Store.s.role && "tour"; if (t && Store.s.camp && UI.tab !== t) { ACT.tab(t); return true; } return false; };
+globalThis.retour = () => { if (Bulle.de) { Bulle.cacher(); return true; } if (simple() && !UI.sh && !$("#res").classList.contains("v")) return false; if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } if (UI.ot) { ACT.ot(""); return true; } const t = Store.s.role && "tour"; if (t && Store.s.camp && UI.tab !== t) { ACT.tab(t); return true; } return false; };
 
 const X = (f, e) => LANG === "en" ? e : f;
-Object.assign(ACT, ACT_PNJ, ACT_TABLE, ACT_SAUVE, ACT_JETS, ACT_FIL);
+Object.assign(ACT, ACT_PNJ, ACT_TABLE, ACT_SAUVE, ACT_JETS, ACT_FIL, ACT_LIEN, ACT_SIMPLE);
 
 /* ---------- Démarrage ---------- */
 $("#dlg").addEventListener("cancel", e => { if (e.target !== $("#dlg")) return; /* le sélecteur de fichiers émet aussi « cancel » */ e.preventDefault(); ACT.fermer(); });

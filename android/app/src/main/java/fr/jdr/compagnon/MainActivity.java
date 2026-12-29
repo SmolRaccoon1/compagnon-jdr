@@ -22,10 +22,14 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 
 /** Affiche l'appli web embarquée. Fonctionne sans connexion ; Internet ne sert qu'à la synchro. */
 public class MainActivity extends Activity {
@@ -136,6 +140,39 @@ public class MainActivity extends Activity {
                 }
                 return true;
             } catch (Exception e) { return false; }
+        }
+
+        /** Lit une page d'aidedd.org collée par l'utilisateur, et rien d'autre. Réponse par pageLue(id, texte). */
+        @JavascriptInterface
+        public void lirePage(String adresse, String id) {
+            if (adresse == null || id == null || !id.matches("p\\d{1,9}")) return;
+            new Thread(() -> {
+                String t = null;
+                HttpURLConnection c = null;
+                try {
+                    URL u = new URL(adresse);
+                    for (int saut = 0; saut < 4; saut++) {
+                        boolean sur = "https".equals(u.getProtocol()) && ("www.aidedd.org".equals(u.getHost()) || "aidedd.org".equals(u.getHost())) && u.getPort() == -1;
+                        if (!sur) break;
+                        c = (HttpURLConnection) u.openConnection();
+                        c.setInstanceFollowRedirects(false);
+                        c.setConnectTimeout(10000);
+                        c.setReadTimeout(10000);
+                        int n = c.getResponseCode();
+                        if (n >= 300 && n < 400 && c.getHeaderField("Location") != null) { u = new URL(u, c.getHeaderField("Location")); c.disconnect(); continue; }
+                        if (n != 200) break;
+                        try (InputStream f = c.getInputStream()) {
+                            ByteArrayOutputStream o = new ByteArrayOutputStream();
+                            byte[] b = new byte[8192];
+                            for (int l; (l = f.read(b)) > 0 && o.size() < 2000000; ) o.write(b, 0, l);
+                            t = new String(o.toByteArray(), StandardCharsets.UTF_8);
+                        }
+                        break;
+                    }
+                } catch (Exception e) { t = null; } finally { if (c != null) c.disconnect(); }
+                String js = "pageLue('" + id + "'," + (t == null ? "null" : JSONObject.quote(t)) + ")";
+                runOnUiThread(() -> web.evaluateJavascript(js, null));
+            }).start();
         }
 
         /** Partage un texte court (un personnage) avec une autre appli. */

@@ -17,7 +17,7 @@ function lireAidedd(txt) {
   const tousB = t => [...txt.matchAll(new RegExp("<" + t + "(\\s[^>]*)?>([\\s\\S]*?)</" + t + ">", "g"))].map(m => ({ a: m[1] || "", v: deco(m[2]), b: m[2] })), un = t => tousB(t)[0]?.v || "", nb = (t, d = 0) => { const v = parseInt(un(t), 10); return isNaN(v) ? d : v; };
   const attr = (a, n) => { const m = a.match(new RegExp(n + '="([^"]*)"')); return m ? m[1] : ""; }, liste = t => un(t).split(",").map(x => parseInt(x, 10) || 0);
   const al = [], f = {}, rx = un("race"), rp = plat(rx), cx = un("class"), niv = cl01(nb("level", 1), 1, 20);
-  f.race = Object.keys(RACES).find(r => plat(r) === rp) || AD_RACE[rp] || Object.keys(RACES).find(r => r !== "Humain" && r !== "Autre" && rp.includes(plat(r))) || "Autre"; f.raceP = "";
+  f.race = Object.keys(RACES).find(r => plat(r) === rp) || AD_RACE[rp] || Object.keys(RACES).find(r => r !== "Humain" && r !== "Autre" && rp.includes(plat(r))) || "Autre"; f.raceP = ""; f.rx = null;
   if (f.race === "Autre") { f.raceP = rx || "Race inconnue"; al.push(X(`Race « ${f.raceP} » hors liste : ajoute ses bonus fixes de caractéristiques dans la colonne Autres, et ses traits en capacités.`, `Race "${f.raceP}" isn't in the list: add its fixed ability bonuses in the Other column, and its traits as features.`)); }
   f.cl = Object.keys(CLASSES).find(c => plat(c) === plat(cx)) || AD_CLASSE[plat(cx)] || "";
   if (!f.cl) { f.cl = "Guerrier"; al.push(X(`Classe « ${cx || "?"} » non gérée : Guerrier est mis à la place, à corriger.`, `Class "${cx || "?"}" isn't supported: Fighter is used instead, please fix it.`)); }

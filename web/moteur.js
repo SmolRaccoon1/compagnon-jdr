@@ -27,7 +27,7 @@ const LETTRE = Object.fromEntries(Object.entries(CLASSES).filter(([, c]) => c.l)
 
 const zero = () => ({ for: 0, dex: 0, con: 0, int: 0, sag: 0, cha: 0 });
 const DEF = {
-  pj: { nom: "", joueur: "", race: "Humain", raceP: "", cl: "Guerrier", sous: false, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
+  pj: { nom: "", joueur: "", race: "Humain", raceP: "", rx: null, cl: "Guerrier", sous: false, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
   fight: { on: false, prep: false, cid: "", rd: 1, cur: "", l: [], log: [] }, combat: { on: false, cid: "", rd: 1, cur: "", l: [] },
   jets: { l: [], f: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "", sty: "" },
   ech: { de: "", a: "", txt: "", don: [], dor: {}, dem: [], dmo: {}, st: "att", cree: 0 },
@@ -86,8 +86,10 @@ function effets(p) {
 }
 /* Attaques : armes de la fiche, puis armes sur mesure équipées */
 const armes = p => [...p.arms, ...p.inv.filter(x => x.am && typeof x.am === "object" && actif(x)).map(x => ({ ...x.am, n: x.n, b: "", inv: String(x.id) }))];
+/* Race ajoutée depuis un lien : bonus, vitesse et traits rangés dans la fiche */
+const raceDe = p => { const x = p.race === "Autre" && p.rx; if (!x || typeof x !== "object") return RACES[p.race] || RACES.Autre; return { b: Object.fromEntries(CARS.map(([c]) => [c, Math.max(-5, Math.min(5, +x.b?.[c] || 0))])), v: cl01(x.v || 9, 0, 60), t: (Array.isArray(x.t) ? x.t : []).map(String) }; };
 function calc(p) {
-  const cl = CLASSES[p.cl] || CLASSES.Guerrier, ra = RACES[p.race] || RACES.Autre, niv = cl01(p.niv, 1, 20), pb = 2 + Math.floor((niv - 1) / 4), car = {}, m = {}, ef = effets(p);
+  const cl = CLASSES[p.cl] || CLASSES.Guerrier, ra = raceDe(p), niv = cl01(p.niv, 1, 20), pb = 2 + Math.floor((niv - 1) / 4), car = {}, m = {}, ef = effets(p);
   for (const [k] of CARS) { car[k] = cl01((+p.base[k] || 0) + (ra.b[k] || 0) + (+p.aut[k] || 0) + (ef["car:" + k] || 0), 1, 30); if (ef["fix:" + k] > car[k]) car[k] = Math.min(30, ef["fix:" + k]); m[k] = mod(car[k]); }
   const aura = p.cl === "Paladin" && niv >= 6 ? Math.max(1, m.cha) : 0;
   const mait = k => cl.sv.includes(k) || !!p.sv[k] || (p.cl === "Moine" && niv >= 14), sv = {};
@@ -120,7 +122,7 @@ function capacites(p, k = calc(p)) {
   for (const c of p.caps) o.push({ t: c.t || "P", n: c.n, tx: c.tx || "", res: +c.max > 0 ? String(c.id) : "", id: c.id });
   return o;
 }
-const SORT = (p, n) => SORTS[n] || p.psorts.map(s => ({ n: s.n, niv: cl01(s.niv, 0, 9), ec: "", cl: "", t: s.tps || "A", po: s.po || "", co: "", du: s.du || "", us: s.us || "u", jet: s.jet || "", dg: s.dg || "", up: s.up || "", tx: s.tx || "", c: !!s.c, r: false, m: false, perso: 1, ad: s.ad })).find(s => s.n === n);
+const SORT = (p, n) => SORTS[n] || p.psorts.map(s => ({ n: s.n, niv: cl01(s.niv, 0, 9), ec: ECOLES[s.ec] ? s.ec : "", src: lienAide(s.src), cl: "", t: s.tps || "A", po: s.po || "", co: String(s.co || "").replace(/[^VSM]/g, ""), du: s.du || "", us: s.us || "u", jet: s.jet || "", dg: s.dg || "", up: s.up || "", tx: s.tx || "", c: !!s.c, r: !!s.r, m: false, perso: 1, ad: s.ad })).find(s => s.n === n);
 const utilisable = (p, k, e) => { const s = SORT(p, e.n); return s && (s.niv === 0 || !k.cl.prep || e.p); };
 function sortDes(s, niv, p, k) {
   if (!s.dg) return ""; let b = s.dg.replace(/\bM\b/, k.inc ? k.m[k.inc] : 0).replace("+-", "-");

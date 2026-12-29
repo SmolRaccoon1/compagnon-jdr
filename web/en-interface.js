@@ -1,5 +1,50 @@
 /* English interface: French|English pairs, then sentence patterns */
-const EN_UI = `Caché.|Hidden.
+const EN_UI = `Feuille classique|Classic sheet
+Mode complet|Full mode
+Toute ta fiche sur une page, comme sur papier|Your whole sheet on one page, like on paper
+Retrouver les cartes, le combat et le groupe|Back to cards, combat and the party
+Ajouter depuis AideDD|Add from AideDD
+Depuis un lien AideDD|From an AideDD link
+Race depuis un lien AideDD|Race from an AideDD link
+Lien AideDD|AideDD link
+Colle le lien d'un sort, d'un objet magique ou d'une race.|Paste the link of a spell, a magic item or a race.
+Lire la page|Read the page
+Lecture de la page…|Reading the page…
+Je préfère coller le texte de la page|I'd rather paste the page text
+Ouvrir la page|Open the page
+Ouvre la page sur AideDD.|Open the page on AideDD.
+Sélectionne tout son texte et copie-le.|Select all its text and copy it.
+Colle-le ici.|Paste it here.
+Texte de la page|Page text
+Lire ce texte|Read this text
+Le texte va seulement dans ta fiche. Si ta table est partagée, les autres le voient aussi, sauf si tu le caches.|The text only goes into your sheet. If your table is shared, the others see it too, unless you hide it.
+Page AideDD|AideDD page
+Voir sur AideDD|See on AideDD
+Charger le texte complet|Load the full text
+Autre lien|Another link
+Laquelle ?|Which one?
+Prendre cette race|Take this race
+Mettre dans le sac|Put in the bag
+Cette page suit les règles 2024. Ta fiche suit celles de 2014.|This page follows the 2024 rules. Your sheet follows the 2014 ones.
+Ce sort existe déjà dans l'appli : ses jets sont gardés, le texte complet est ajouté.|This spell is already in the app: its rolls are kept, the full text is added.
+Jets et dés sont devinés d'après le texte. Vérifie-les ensuite avec « Compléter ce sort ».|Rolls and dice are guessed from the text. Check them afterwards with "Complete this spell".
+Bonus reconnus, comptés une fois l'objet équipé|Bonuses found, counted once the item is equipped
+Bonus au choix : ajoute-les dans la colonne Autres de ta fiche.|Bonuses of your choice: add them in the Other column of your sheet.
+Ce n'est pas un lien d'aidedd.org.|This isn't an aidedd.org link.
+Page lue, mais je n'y trouve ni sort, ni objet magique, ni race.|Page read, but I found no spell, magic item or race in it.
+Le site n'est pas lisible directement d'ici. Copie le texte de la page, ça marche aussi.|The site can't be read directly from here. Copy the page text, that works too.
+Je ne reconnais pas ce texte. Copie la page entière, du titre jusqu'en bas.|I don't recognize this text. Copy the whole page, from the title to the bottom.
+Classe et niveau|Class and level
+Bonus de maîtrise|Proficiency bonus
+Temporaires|Temporary
+Tape 12, ou -5 pour des dégâts, +8 pour un soin.|Type 12, or -5 for damage, +8 for healing.
+Tape un nombre, par exemple 12, -5 ou +8.|Type a number, for example 12, -5 or +8.
+Capacités et traits|Features and traits
+Sac vide.|Empty bag.
+Pas de description. Touche Modifier pour en écrire une.|No description. Tap Edit to write one.
+au toucher|to hit
+avec bouclier|with shield
+Caché.|Hidden.
 Cacher tes PV, ton sac, tes sorts ou tes notes|Hide your HP, bag, spells or notes
 Pour être MJ, ouvre Table ci-dessous et crée la tienne.|To be the GM, open Table below and create your own.
 Déjà cachés :|Already hidden:
@@ -1189,7 +1234,7 @@ Neutre mauvais|Neutral evil
 Chaotique bon|Chaotic good
 Chaotique neutre|Chaotic neutral
 Chaotique mauvais|Chaotic evil
-Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Jersey 15 et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Jersey 15 and Fira Sans fonts, OFL. AideDD is an independent website: the app reads its files and links to its pages, without copying its texts.
+Ce travail comprend la documentation tirée du Document de Référence du Système 5.1 (« SRD 5.1 ») par Wizards of the Coast LLC et disponible à l'adresse https://dnd.wizards.com/fr/resources/systems-reference-document. Le SRD 5.1 est distribué en vertu de la licence Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode.fr. Textes résumés et adaptés. Compatible avec la cinquième édition. Outil non officiel. Les éléments marqués d'une pastille bleue ont été renommés ou réécrits pour droits d'auteur. Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Jersey 15 et Fira Sans, licence OFL. AideDD est un site indépendant : l'appli ne contient pas ses textes. Ceux que tu ajoutes par un lien restent dans ta fiche.|This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Texts summarized and adapted. Compatible with fifth edition. Unofficial tool. Items marked with a blue dot were renamed or rewritten for copyright reasons. Drawings from https://game-icons.net, by Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker and Faithtoken, rounded paths, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Jersey 15 and Fira Sans fonts, OFL. AideDD is an independent website: the app does not contain its texts. The ones you add from a link stay in your sheet.
 Démo|Demo
 Visibilité|Visibility
 Palmarès|Record
