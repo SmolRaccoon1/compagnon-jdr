@@ -46,7 +46,7 @@ function revenir(o) {
   for (const d of Object.values(o.docs)) {
     const t = S.tables[d.c]; if (!t || t.demo || !Store.valide(d) || d.t === "combat" || !(t.role === "mj" || d.m)) continue;
     const a = S.docs[d.id]; if (!a) { S.docs[d.id] = structuredClone(d); Store.apres(d.id); n++; continue; }
-    const f = {}; for (const k in d.f) if (!["sync", "mj", "mjk"].includes(k) && JSON.stringify(a.f[k]?.[0]) !== JSON.stringify(d.f[k][0])) f[k] = structuredClone(d.f[k][0]); if (a.f.del?.[0] && !d.f.del?.[0]) f.del = false;
+    const f = {}; for (const k in d.f) if (!["sync", "mj", "mjk", "vr", "ve"].includes(k) && JSON.stringify(a.f[k]?.[0]) !== JSON.stringify(d.f[k][0])) f[k] = structuredClone(d.f[k][0]); if (a.f.del?.[0] && !d.f.del?.[0]) f.del = false;
     if (Object.keys(f).length) { M(d.id, f); n++; }
   }
   for (const c in o.moi || {}) if (S.tables[c] && !D(S.moi[c]) && S.docs[o.moi[c]]) S.moi[c] = o.moi[c];
@@ -150,7 +150,7 @@ async function recevoir(brut) {
 
 /* Rappel discret quand rien n'est à l'abri depuis une semaine */
 function rappel() {
-  const o = Store.s.opt, t = Date.now(); if (demoOn() || Nuage.c || Store.miroir || !Store.s.camp) return ""; if (!o.deb) { o.deb = t; Store.sauver(); return ""; }
+  const o = Store.s.opt, t = Date.now(); if (demoOn() || (!estMJ() && Store.s.tables[Store.s.camp]?.sync) || Nuage.c || Store.miroir || !Store.s.camp) return ""; if (!o.deb) { o.deb = t; Store.sauver(); return ""; }
   const v = Math.max(o.sauv || 0, o.deb), J = 864e5; if (t - v < (o.sauv ? 7 : 2) * J || t - (o.rap || 0) < 3 * J) return "";
   return `<div class="bul"><p>${o.sauv ? "Ta dernière sauvegarde date de plus d'une semaine." : "Tes fiches ne sont que sur cet appareil."}</p>${btn("Sauvegarder", "ouvrir|sauve", "s pl")}${btn(ic("x"), "rapplus", "s", 'aria-label="Plus tard"')}</div>`;
 }
@@ -160,6 +160,7 @@ Object.assign(SH, {
   sauve() {
     const x = aExporter(), der = Math.max(Store.s.opt.sauv || 0, Nuage.c?.der || 0), vert = Store.miroir || (der && Date.now() - der < 7 * 864e5), g = estMJ() ? groupe() : [moi()].filter(Boolean), partage = !!(globalThis.AndroidJDR?.partager || navigator.share);
     const seg = (l, cur, k) => `<div class="sg">${l.map(([v, t]) => `<button aria-pressed="${cur === v}" data-do="brou|${k}|${v}">${t}</button>`).join("")}</div>`;
+    const suivi = !estMJ() && !WEBC() && Store.s.tables[Store.s.camp]?.sync && !demoOn(); if (suivi && !UI.d.tt) return ["Sauvegardes", `<div class="etq ok"><b>Ta fiche est gardée par la table</b><span>${esc(T(Synchro.etat()[1]))}</span></div><p>L'appareil du MJ garde la sauvegarde commune. Sur un nouvel appareil, entre le code de la table et choisis ton personnage.</p>${x.txt ? btn("Exporter mon personnage", "xfic", "a") : ""}${btn("Autres options", "brou|tt|1", "s gh")}`];
     return ["Sauvegardes", `<div class="etq ${vert ? "ok" : "ko"}"><b>${Store.miroir ? "À l'abri dans ton compte Claude" : "Dernière copie hors de cet appareil"}</b>${Store.miroir ? "" : `<span>${quand(der)}</span>`}</div>
     <div class="gp"><h3>Exporter un petit fichier</h3>${seg([["pj", "Personnage"], ["table", "Cette table"], ["tout", "Tout"]], x.q, "xq")}${x.q === "pj" && g.length > 1 ? `<div class="et">${g.map(p => `<button class="tg" aria-pressed="${x.i === p.id}" data-do="brou|xp|${p.id}">${esc(p.nom || T("Sans nom"))}</button>`).join("")}</div>` : ""}
     ${x.txt ? `<label class="ck"><input type="checkbox" data-uc="xf" data-r2="1" ${UI.d.xf ? "checked" : ""}><span>Avec les photos</span></label>${btn(`<span>Enregistrer le fichier</span> <span data-nt="1">(${poids(te.encode(x.txt).length)})</span>`, "xfic", "pl")}<div class="rg">${partage ? btn("Partager", "xpart", "a") : ""}${btn("Copier en texte", "xtxt", "a")}</div><p class="mu">Le texte se colle dans un message ou une note. L'autre personne l'ouvre avec « Récupérer ».</p>` : `<p class="mu">${demoOn() ? "La démo ne se sauvegarde pas." : "Aucun personnage à exporter."}</p>`}</div>

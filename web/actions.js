@@ -17,8 +17,7 @@ const ACT = {
   fermer() { const x = UI.pile.pop(); UI.sh = x ? x[0] : null; UI.d = x ? x[1] : {}; rendre(); },
   tab(t) { UI.tab = t; UI.ot = ""; UI.nv = 1; UI.sh = null; UI.pile = []; UI.voir = 60; cacher(); rendre(); scrollTo(0, 0); },
   st(k, v = "") { UI.st = { ...UI.st, [k]: v }; UI.voir = 60; UI.nv = 1; rendre(); }, ot(k = "") { UI.ot = k; UI.nv = 1; UI.noms = null; rendre(); scrollTo(0, 0); },
-  compris(c) { const o = Store.s.opt; o.vus = [...new Set([...(o.vus || []), c])]; Store.sauver(); rendre(); },
-  faire(i, c, n) { const p = D(i); filPj(i, "geste", { n }); M(i, { tr: { ...p.tr, [c]: 1, ...(n === "Foncer" ? { m: p.tr.m - calc(p).vit } : {}) } }); ACT.fermer(); dire(T(n) + " : " + T("c'est noté.")); },
+  faire(i, c, n) { const p = D(i); filPj(i, "geste", { n }); M(i, { ...(n === "Se tenir prêt" ? { pret: true } : n === "Se cacher" ? { furt: true } : {}), tr: { ...p.tr, [c]: 1, ...(n === "Foncer" ? { m: p.tr.m - calc(p).vit } : {}) } }); ACT.fermer(); dire(T(n) + " : " + T("c'est noté.")); },
   av(v) { UI.av = +v; rendre(); }, but(v = "") { UI.but = v; rendre(); }, bf(v = "") { UI.bf = v; UI.voir = 60; rendre(); }, cf(v = "") { UI.cf = v; rendre(); },
   brou(k, v) { UI.d[k] = v; rendre(); }, mettren(v, w = "") { UI.d.n = v; UI.src = w; rendre(); }, gf(v = "") { UI.gf = v; rendre(); }, gtout() { UI.gt = 1; rendre(); }, plusvoir() { UI.voir += 80; rendre(); },
   /* personnage */
@@ -39,7 +38,7 @@ const ACT = {
   sauv(i, c) { const p = D(i), k = calc(p); d20("Sauvegarde de " + CARS.find(x => x[0] === c)[1], k.sv[c], { qui: p.nom, auto: (p.ep >= 3 ? -1 : 0) + (c === "dex" && p.et.includes("Entravé") ? -1 : 0) }); },
   comp(i, n) { const p = D(i), k = calc(p); d20(n, k.comp(n), { qui: p.nom, auto: tAuto(p) + (n === "Discrétion" && k.disc ? -1 : 0) }); },
   ini(i) { const p = D(i), k = calc(p), co = D(CO()), r = d20("Initiative", k.ini + (p.cl === "Barde" && k.niv > 1 ? Math.floor(k.pb / 2) : 0), { qui: p.nom, auto: (p.cl === "Barbare" && k.niv >= 7 ? 1 : 0) + tAuto(p) }); M(i, { ini: r.t, iniC: co?.cid || fight().cid || "" }); },
-  att(i, j) { const p = D(i), k = calc(p), a = armes(p)[j], c = armeCalc(p, k, a); utiliser(i, "A"); d20(a.n, c.b, { att: 1, crit: k.crit, auto: autoAv(p, k), qui: p.nom, bs: r => r.k === "rate" ? [] : [[r.k === "crit" ? "Dégâts critiques" : "Dégâts " + c.d, `degarme|${i}|${j}${r.k === "crit" ? "|1" : ""}`]] }); },
+  att(i, j) { const p = D(i), k = calc(p), a = armes(p)[j], c = armeCalc(p, k, a); utiliser(i, "A"); if (p.main !== a.n || p.furt) M(i, { main: a.n, furt: false }); d20(a.n, c.b, { att: 1, crit: k.crit, auto: autoAv(p, k), qui: p.nom, bs: r => r.k === "rate" ? [] : [[r.k === "crit" ? "Dégâts critiques" : "Dégâts " + c.d, `degarme|${i}|${j}${r.k === "crit" ? "|1" : ""}`]] }); },
   degarme(i, j, cr) { const p = D(i), a = armes(p)[j], c = armeCalc(p, calc(p), a); jetDes(a.n, c.d, !!cr, { qui: p.nom, bs: appl }); },
   res(i, r, d) { const p = D(i), x = calc(p).res.find(y => y.k === r); M(i, { res: { ...p.res, [r]: cl01((+p.res[r] || 0) + +d, 0, x?.max || 0) } }); },
   cap(i, r, t, n) { if (!depenser(i, r)) return; filPj(i, "cap", { n }); utiliser(i, t); const p = D(i), k = calc(p); if (r === "sec") return jetDes(n, "1d10+" + k.niv, false, { soin: 1, qui: p.nom, bs: x => [["Récupérer " + x.t + " PV", `cible|${i}|${x.t}|s`]] }); if (r === "fou") M(i, { tr: { ...p.tr, a: 0 } }); if (r === "imp") return ACT.ouvrir("cible", "1", "s"); if (r === "souffle") return jetDes("Souffle, DD " + (8 + k.pb + k.m.con), (k.niv >= 16 ? 5 : k.niv >= 11 ? 4 : k.niv >= 6 ? 3 : 2) + "d6", false, { qui: p.nom, bs: appl }); if (r === "endurance") M(i, { pv: 1, mort: { s: 0, e: 0 }, et: p.et.filter(e => e !== "Inconscient" && e !== "À terre") }); dire(n + " : utilisé."); },
@@ -165,13 +164,14 @@ function rendre() {
   attente = false; const S = Store.s, app = $("#app"), nav = $("nav"), dlg = $("#dlg"), ac = document.activeElement, fid = ac?.id, sel = champActif() && ac.type !== "search" ? [ac.selectionStart, ac.selectionEnd] : null;
   const acc = !S.role || !S.camp || !S.tables[S.camp], choix = acc && S.camp && S.tables[S.camp]; document.body.className = (S.role === "mj" ? "mj" : "") + (acc ? " acc" : "") + (!acc && simple() ? " simple" : ""); if (Bulle.de) { if (UI.sh || !simple()) Bulle.cacher(); }
   $("#de").hidden = $("#fcl").hidden = nav.hidden = $(".top").hidden = acc; app.style.paddingBottom = acc ? "0" : ""; Fond.ton(S.role === "mj" ? "mj" : "joueur"); app.classList.toggle("nv", !!UI.nv); UI.nv = 0;
+  if (!UI.sh && verrou() && UI.plusT !== S.camp + ":" + (S.docs["table-" + S.camp]?.f.vr?.[0] || 0)) { UI.sh = ["mdpdem"]; UI.d = {}; haut = true; }
   try {
     if (acc) app.innerHTML = choix ? vRole() : vAccueil();
     else {
       const tabs = TABS[S.role]; if (!tabs.some(t => t[0] === UI.tab)) UI.tab = "tour"; const t = S.tables[S.camp], p = moi();
       const nm = D(TB())?.nom || t.nom; if (nm !== t.nom) { t.nom = nm; Store.sauver(); }
       $(".top").innerHTML = vHaut(); const sansPj = !estMJ() && !p && UI.tab !== "groupe";
-      app.innerHTML = `<main class="ec">${simple() ? vSimple(p) : sansPj ? vSansPj() : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => `<div class="g">${rappel()}${bulle("fiche")}${vFiche(p)}</div>`, tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]()}</main>`;
+      app.innerHTML = `<main class="ec">${simple() ? vSimple(p) : sansPj ? vSansPj() : (estMJ() ? { tour: vCombat, groupe: vGroupe, bete: vBete, camp: vCamp, outils: vOutils } : { fiche: () => `<div class="g">${rappel()}${vFiche(p)}</div>`, tour: () => vTour(p), sorts: () => vSorts(p), sac: () => vSac(p), groupe: vGroupe })[UI.tab]()}</main>`;
       nav.innerHTML = vNav(); $("#de").innerHTML = ic("de"); const fc = $("#fcl"), si = simple(); fc.hidden = estMJ() || !p; fc.dataset.do = "simple|" + (si ? 0 : 1); fc.setAttribute("aria-label", T(si ? "Mode complet" : "Feuille classique")); fc.innerHTML = `${ic(si ? "tour" : "fiche")}<span>${si ? "Mode complet" : "Feuille classique"}</span>`; traduire(fc);
     }
     if (UI.sh) {
@@ -187,10 +187,12 @@ function rendre() {
 }
 let raf = 0; const planifier = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; rendre(); }); setTimeout(() => { if (raf) { cancelAnimationFrame(raf); raf = 0; rendre(); } }, 120); };
 Store.cb = (id, distant) => {
+  if (Plan.ouvert) { clearTimeout(Plan.tj); Plan.tj = setTimeout(() => Plan.maj(), 40); }
   const d = Store.s.docs[id]; if (!d) return;
   if (d.c === Store.s.camp) {
     if (d.t === "pj" && estMJ()) { const f = D(FI()); if (f?.on) { const x = f.l.find(y => y.id === f.cur); if (distant && x?.pj === id && D(id)?.fin === f.cid + ":" + f.rd) { suivant(1); dire((D(id).nom || "Le joueur") + " a fini son tour."); } else { publier(); attendreIni(); } } }
-    if (d.t === "combat" && !estMJ()) { const co = D(id), p = moi(), x = co?.on && co.l.find(y => y.id === co.cur), v = co ? co.cid + ":" + co.rd + ":" + co.cur : ""; if (x && p && x.pj === p.id && UI.vu !== v) { UI.vu = v; M(p.id, { tr: { a: 0, b: 0, r: 0, m: 0 } }); dire("À toi de jouer !"); vibre(); } }
+    if (d.t === "table" && distant) { const t = Store.s.tables[d.c], v = +d.f.vr?.[0] || 0; if (t && v > (t.vr || 0) && !d.f.ve?.[0]) { t.vr = v; t.mdp = ""; Store.sauver(); setTimeout(() => Synchro.maj(), 50); } }
+    if (d.t === "combat" && !estMJ()) { const co = D(id), p = moi(), x = co?.on && co.l.find(y => y.id === co.cur), v = co ? co.cid + ":" + co.rd + ":" + co.cur : ""; if (x && p && x.pj === p.id && UI.vu !== v) { UI.vu = v; M(p.id, { tr: { a: 0, b: 0, r: 0, m: 0 }, ...(p.pret ? { pret: false } : {}) }); annonce("À toi de jouer !"); dire("À toi de jouer !"); vibre(); } }
   }
   if (distant && d.c === Store.s.camp && d.t === "ech") { const e = D(id), v = e && e.st + ego(); if (e && UI.ve?.[id] !== v) { (UI.ve ??= {})[id] = v; if (pourMoi(e) && Date.now() - e.cree < 6e5 && (e.st === "att" || e.st === "msg") && !Store.s.lu?.[cleLu(id)]) { dire(T(nomDe(e.de)) + (e.st === "att" ? " " + T("te propose un échange.") : " " + T("t'a écrit."))); vibre(); } else if (e.de === ego() && (e.st === "ok" || e.st === "non") && Date.now() - e.cree < 864e5) dire(T(nomDe(e.a)) + (e.st === "ok" ? " " + T("a accepté ton offre.") : " " + T("a refusé ton offre."))); } }
   if (distant && champActif()) attente = true; else planifier();
@@ -213,10 +215,10 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("focusout", () => setTimeout(() => { if (attente && !champActif()) planifier(); }, 80));
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "u_code") ACT.rejoindre(); if (e.key === "Enter" && e.target.id === "u_km") ACT.cleok(); if (e.key === "Enter" && e.target.matches("input[data-f]")) e.target.blur(); });
-globalThis.retour = () => { if (Bulle.de) { Bulle.cacher(); return true; } if (simple() && !UI.sh && !$("#res").classList.contains("v")) return false; if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } if (UI.ot) { ACT.ot(""); return true; } const t = Store.s.role && "tour"; if (t && Store.s.camp && UI.tab !== t) { ACT.tab(t); return true; } return false; };
+globalThis.retour = () => { if (Plan.ouvert && !UI.sh) { if (Plan.mode === "projo") ACT.planm("bouger"); else Plan.fermer(); return true; } if (Bulle.de) { Bulle.cacher(); return true; } if (simple() && !UI.sh && !$("#res").classList.contains("v")) return false; if ($("#res").classList.contains("v")) { cacher(); return true; } if (UI.sh) { ACT.fermer(); return true; } if (UI.ot) { ACT.ot(""); return true; } const t = Store.s.role && "tour"; if (t && Store.s.camp && UI.tab !== t) { ACT.tab(t); return true; } return false; };
 
 const X = (f, e) => LANG === "en" ? e : f;
-Object.assign(ACT, ACT_PNJ, ACT_TABLE, ACT_SAUVE, ACT_JETS, ACT_FIL, ACT_LIEN, ACT_SIMPLE);
+Object.assign(ACT, ACT_PNJ, ACT_TABLE, ACT_SAUVE, ACT_JETS, ACT_FIL, ACT_LIEN, ACT_SIMPLE, ACT_PLAN);
 
 /* ---------- Démarrage ---------- */
 $("#dlg").addEventListener("cancel", e => { if (e.target !== $("#dlg")) return; /* le sélecteur de fichiers émet aussi « cancel » */ e.preventDefault(); ACT.fermer(); });

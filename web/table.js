@@ -71,6 +71,10 @@ const quiVoit = (i, o, vu, act = "vuobj") => { const g = groupe().filter(y => y.
 function surObj(i, t, r, f) { const p = D(i), av = [p.pv, calc(p).pvm]; M(i, { [t]: p[t].map((x, j) => (t === "arms" ? j === +r : String(x.id) === r) ? f(x) : x) }); ajuster(i, av); }
 const editBonus = (i, t, r, ef) => { const k = UI.d.nk || "ca"; return `<div><h3>Bonus</h3>${ef?.length ? `<div class="et" style="margin:8px 0">${ef.map((f, n) => `<button class="tg" data-do="efmoins|${i}|${t}|${r}|${n}" aria-label="Retirer ce bonus">${f.k === "txt" ? `<span data-nt="1">${esc(f.x)}</span>` : `<span>${esc(nomEff(f.k))}</span> <span data-nt="1">${String(f.k).startsWith("fix:") ? cl01(f.v, 0, 30) : sg(+f.v || 0)}</span>`} ${ic("x")}</button>`).join("")}</div>` : ""}<div class="efl"><label class="fl">Bonus à<select id="u_nk" data-u="nk" data-r="1">${options(EFF, k)}</select></label>${k === "txt" ? brou("Texte", "nx", { ph: "Résistance au feu" }) : brou("Valeur", "nv", { v: 1 })}${btn(ic("plus"), `efplus|${i}|${t}|${r}`, "v", 'aria-label="Ajouter ce bonus"')}</div></div>`; };
 
+/* Arme tenue en main et logo au choix (t = arms ou inv, r = rang ou identifiant) */
+const enMain = (p, a) => armePr(p)?.n === a.n ? `<p class="mu">${pic("Fist")} <span>En main : elle s'affiche à côté de toi en combat.</span></p>` : btn(pic("Fist") + "Prendre en main", `enmain|${p.id}|${esc(a.n)}`, "s");
+const logoArme = (i, t, r, a) => repli("Choisir le logo", `<div class="logos">${[...new Set([...P_LA, ...Object.values(P_AR)])].map(x => `<button aria-label="${x}" aria-pressed="${artArme(a) === x}" data-do="logoarme|${i}|${t}|${r}|${x}">${pic(x)}</button>`).join("")}</div>`);
+
 /* ---------- Échanges et messages ---------- */
 const nomDe = i => i === "mj" ? "MJ" : i === "*" ? "Tout le monde" : D(i)?.nom || "?";
 const ego = () => estMJ() ? "mj" : moiId();
@@ -213,6 +217,12 @@ const ACT_TABLE = {
   vis(i, k) { const p = D(i); M(i, { vis: { ...p.vis, [k]: !p.vis[k] } }); },
   visp(i, k, j) { const p = D(i), l = Array.isArray(p.vis[k]) ? p.vis[k] : []; const n = l.includes(j) ? l.filter(x => x !== j) : [...l, j]; M(i, { vis: { ...p.vis, [k]: n.length ? n : true } }); },
   vuobj(i, o, v) { if (o === "+") { UI.d.zvu = basculeVu(UI.d.zvu, v); return rendre(); } M(i, { inv: D(i).inv.map(x => { if (String(x.id) !== o) return x; const { vu, ...r } = x, n = basculeVu(vu, v); return n ? { ...r, vu: n } : r; }) }); },
+  async mdpok() { const m = String(UI.d.mdp || "").trim(); if (m.length < 4) return dire("Quatre caractères au moins."); UI.d.att = 1; rendre(); await poserMdp(m); UI.sh = ["table"]; UI.pile = []; UI.d = {}; haut = true; rendre(); dire("Mot de passe en place."); },
+  async mdpnon() { UI.d.att = 1; rendre(); await poserMdp(""); UI.sh = ["table"]; UI.pile = []; UI.d = {}; rendre(); dire("Mot de passe retiré."); },
+  async mdpent() { const c = Store.s.camp, t = Store.s.tables[c], d = Store.s.docs["table-" + c], m = String(UI.d.mdp || "").trim(), u = UI.d; if (!m) return; u.att = 1; u.err = 0; rendre(); const ok = await controle(c, m) === d.f.ve?.[0]; u.att = 0; if (!ok) { u.err = 1; return rendre(); } t.mdp = m; t.vr = +d.f.vr[0]; Store.ecrire(); UI.sh = null; UI.pile = []; Synchro.maj(); rendre(); dire("Te voilà à la table."); },
+  mdpplus() { UI.plusT = Store.s.camp + ":" + (Store.s.docs["table-" + Store.s.camp]?.f.vr?.[0] || 0); UI.sh = null; UI.pile = []; rendre(); },
+  enmain(i, n) { M(i, { main: n }); dire(T(n) + " : " + T("en main.")); },
+  logoarme(i, t, r, x) { surObj(i, t, r, y => t === "inv" ? { ...y, am: { ...y.am, ic: x } } : { ...y, ic: x }); },
   vusort(i, n, v) { M(i, { sorts: D(i).sorts.map(x => { if (x.n !== n) return x; const { vu, ...r } = x, l = basculeVu(vu, v); return l ? { ...r, vu: l } : r; }) }); },
   /* bonus ajoutés directement sur une arme ou un objet : t = arms ou inv */
   efplus(i, t, r) {

@@ -4,8 +4,8 @@ if (!globalThis.structuredClone) globalThis.structuredClone = x => x === undefin
    La fusion se fait champ par champ, la valeur la plus récente gagne : le MJ peut changer les PV
    pendant que le joueur coche un emplacement de sort sans rien écraser. */
 const CLE = "jdr.v1", CLE_IMG = "jdr.i.";
-const TYPES = ["pj","quete","pnj","lieu","note","combat","jets","table","fight","monstre","img","ech","bilan","gens","objet"];
-const PARTAGES = { pj:1, combat:1, jets:1, table:1, ech:1, bilan:1 };              // toujours partagés
+const TYPES = ["pj","quete","pnj","lieu","note","combat","jets","table","fight","monstre","img","ech","bilan","gens","objet","plan"];
+const PARTAGES = { pj:1, combat:1, jets:1, table:1, ech:1, bilan:1, plan:1 };              // toujours partagés
 const AVEC_PUB = { quete:1, pnj:1, lieu:1, note:1, img:1, gens:1 };               // partagés si « visible par les joueurs »
 const PRIVES = { secret:1, sync:1, mjk:1, fic:1 };                                       // champs jamais envoyés à la table
 
@@ -41,7 +41,9 @@ const Store = {
   /* Efface une photo des deux mémoires */
   oterImg(id) { try { localStorage.removeItem(CLE_IMG + id); } catch {} Coffre.oter(id); },
   sauver() { if (!this.tm) this.tm = setTimeout(() => this.ecrire(), 150); },
-  temps() { return this.last = Math.max(Date.now(), this.last + 1); },
+  /* Heure de la table : décalage avec l'appareil du MJ, pour qu'une horloge mal réglée ne gagne pas toujours */
+  dec: 0,
+  temps() { return this.last = Math.max(Date.now() + this.dec, this.last + 1); },
   creer(t, f, id) {
     id = id || uid(t[0]); const ts = this.temps(), d = { id, c: this.s.camp, t, m: 1, f: {} };
     for (const k in f) d.f[k] = [f[k], ts];
@@ -102,7 +104,7 @@ const Store = {
     /* Un joueur n'exporte pas ce que les autres ont choisi de cacher */
     const montrer = d => { if (d.t !== "pj" || d.m || this.s.tables[d.c]?.role === "mj") return d; const v = d.f.vis?.[0] || {}, f = { ...d.f }, qui = this.s.moi[d.c]; for (const k in CACHES) if (Array.isArray(v[k]) ? !v[k].includes(qui) : v[k]) for (const x of CACHES[k]) delete f[x]; for (const k of ["inv", "sorts"]) if (Array.isArray(f[k]?.[0])) f[k] = [f[k][0].filter(x => Array.isArray(x?.vu) ? x.vu.includes(qui) : !x?.hi), f[k][1]]; return { ...d, f }; };
     const docs = Object.values(this.s.docs).filter(d => codes.has(d.c) && !sans.includes(d.t)).map(montrer).sort((a, b) => a.id < b.id ? -1 : 1).map(d => ({ ...d, f: Object.fromEntries(Object.keys(d.f).sort().map(k => [k, d.f[k]])) }));
-    const tables = Object.fromEntries([...codes].sort().map(c => [c, this.s.tables[c]])), moi = Object.fromEntries([...codes].sort().filter(c => this.s.moi[c]).map(c => [c, this.s.moi[c]]));
+    const tables = Object.fromEntries([...codes].sort().map(c => { const { mdp, ...t } = this.s.tables[c]; return [c, t]; })), moi = Object.fromEntries([...codes].sort().filter(c => this.s.moi[c]).map(c => [c, this.s.moi[c]]));
     return JSON.stringify({ app: "compagnon-jdr", v: 1, tables, moi, docs });
   },
   importer(txt) {
@@ -165,10 +167,10 @@ class LienMqtt {
   fermer() { this.stop = true; clearTimeout(this.rt); clearInterval(this.ping); try { this.ws?.close(); } catch {} }
 }
 class SalonCode {
-  constructor(code, etat, relais) { this.code = code; this.etatCb = etat; this.relais = relais || RELAIS; this.att = new Map(); this.vus = new Map(); this.liens = []; this.init(); }
+  constructor(code, etat, relais, mdp = "", porte = false) { this.code = code; this.mdp = mdp; this.porte = porte; this.etatCb = etat; this.relais = relais || RELAIS; this.att = new Map(); this.vus = new Map(); this.liens = []; this.init(); }
   async init() {
     if (!globalThis.crypto?.subtle || !globalThis.WebSocket) { this.erreur = "Synchro impossible ici : ouvre l'appli en https ou dans l'APK."; return this.etatCb(); }
-    const mat = await crypto.subtle.importKey("raw", te.encode(this.code), "PBKDF2", false, ["deriveBits"]);
+    const mat = await crypto.subtle.importKey("raw", te.encode(this.code + (this.mdp ? "\n" + this.mdp : "")), "PBKDF2", false, ["deriveBits"]);
     const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: te.encode("compagnon-jdr-1"), iterations: 150000 }, mat, 384));
     this.cle = await crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-GCM", false, ["encrypt", "decrypt"]);
     this.sujet = "cjdr1/" + hex(bits.slice(32));
@@ -179,9 +181,16 @@ class SalonCode {
   }
   get ok() { return this.liens.some(l => l.ok); }
   async chiffrer(o) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, this.cle, te.encode(JSON.stringify(o)))), r = new Uint8Array(12 + c.length); r.set(iv); r.set(c, 12); return r; }
-  async bonjour(l) { l.publier(this.sujet + "/h", await this.chiffrer({ h: Store.s.dev }), false); setTimeout(() => this.rattraper(), 2500); }
+  async bonjour(l) { l.publier(this.sujet + "/h", await this.chiffrer({ h: Store.s.dev, t: Date.now(), mj: Store.s.tables[this.code]?.role === "mj" ? 1 : 0 }), false); setTimeout(() => this.rattraper(), 2500); }
+  /* Réponse du MJ à une arrivée : son heure sert de référence */
+  async heure() { const c = await this.chiffrer({ k: Date.now(), h: Store.s.dev }); for (const l of this.liens) l.publier(this.sujet + "/h", c, false); }
+  /* Entrée d'une table protégée : dit seulement qu'il faut le mot de passe */
+  async talon() { const d = Store.s.docs["table-" + this.code]; if (!d) return; const f = {}; for (const k of ["vr", "ve", "nom"]) if (d.f[k]) f[k] = d.f[k]; const c = await this.chiffrer({ id: d.id, c: d.c, t: "table", f }); for (const l of this.liens) l.publier(this.sujet + "/d/" + d.id, c, true); }
+  /* Efface du relais les copies de la table laissées sous l'ancienne adresse */
+  async vider() { for (const d of Object.values(Store.s.docs)) if (d.c === this.code && Store.partageable(d) && d.t !== "table") for (const l of this.liens) l.publier(this.sujet + "/d/" + d.id, new Uint8Array(0), true); await this.talon(); }
   /* Après connexion ou à l'arrivée de quelqu'un : renvoie ce que les autres n'ont pas encore */
   rattraper(tout) {
+    if (this.porte) return void this.talon();
     let n = 0;
     for (const d of Object.values(Store.s.docs)) if (d.c === this.code && Store.partageable(d)) {
       const v = Math.max(0, ...Object.values(Store.publique(d).f).map(x => x[1])), manque = () => tout || (this.vus.get(d.id) || 0) < v;
@@ -191,14 +200,15 @@ class SalonCode {
     }
   }
   async recu(sujet, corps) {
+    if (corps.length < 13) return;
     let o; try { o = JSON.parse(td.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: corps.slice(0, 12) }, this.cle, corps.slice(12)))); } catch { return; }
-    if (sujet.endsWith("/h")) { if (o.h !== Store.s.dev) { clearTimeout(this.rat); this.vus.clear(); this.rat = setTimeout(() => this.rattraper(), 400 + Math.random() * 1500); } return; }
-    if (!Store.valide(o) || o.c !== this.code) return;
+    if (sujet.endsWith("/h")) { if (o.k) { if (o.h !== Store.s.dev && Store.s.tables[this.code]?.role !== "mj") Store.dec = Math.abs(o.k - Date.now()) > 2500 ? o.k - Date.now() : 0; return; } if (o.h !== Store.s.dev) { if (Store.s.tables[this.code]?.role === "mj") this.heure(); clearTimeout(this.rat); this.vus.clear(); this.rat = setTimeout(() => this.rattraper(), 400 + Math.random() * 1500); } return; }
+    if (this.porte || !Store.valide(o) || o.c !== this.code) return;
     this.vus.set(o.id, Math.max(this.vus.get(o.id) || 0, ...Object.values(o.f).map(x => +x?.[1] || 0)));
     if (Store.fusionner(o)) this.envoyer(o.id);
   }
   envoyer(id) {
-    const d = Store.s.docs[id]; if (!d || d.c !== this.code || !Store.partageable(d)) return;
+    if (this.porte || verrou()) return; const d = Store.s.docs[id]; if (!d || d.c !== this.code || !Store.partageable(d)) return;
     if (AVEC_PUB[d.t] && d.f.pub?.[0]) d.sh = 1;
     clearTimeout(this.att.get(id));
     this.att.set(id, setTimeout(async () => { this.att.delete(id); if (!this.ok) return; const p = await this.chiffrer(Store.publique(Store.s.docs[id])); for (const l of this.liens) l.publier(this.sujet + "/d/" + id, p, true); }, 180));
@@ -232,6 +242,18 @@ class SalonBase {
   fermer() { this.fini = true; this.fin?.(); }
 }
 
+/* ---------- Mot de passe de table ----------
+   Il change l'adresse et la clé du salon : avec le code seul, on ne voit rien et on ne peut rien envoyer.
+   La fiche de la table porte un numéro de verrou (vr) et un contrôle de frappe très court (ve), jamais le mot de passe. */
+const verrou = () => { const t = Store.s.tables[Store.s.camp], d = Store.s.docs["table-" + Store.s.camp]; if (!t?.sync || globalThis.JDR_CLAUDE) return false; const v = +d?.f.vr?.[0] || 0; return v > (t.vr || 0) && !!d.f.ve?.[0]; };
+async function controle(code, mdp) { const m = await crypto.subtle.importKey("raw", te.encode(mdp), "PBKDF2", false, ["deriveBits"]); return hex(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: te.encode("jdr-mdp-" + code), iterations: 150000 }, m, 256))).slice(0, 4); }
+async function poserMdp(mdp) {
+  const c = Store.s.camp, t = Store.s.tables[c], id = "table-" + c, anc = Synchro.salon, vr = (t.vr || 0) + 1;
+  Store.mettre(id, { vr, ve: mdp ? await controle(c, mdp) : "" }); t.vr = vr; t.mdp = mdp; if (!t.sync) { t.sync = true; Store.mettre(id, { sync: true }); } Store.ecrire();
+  /* Les présents reçoivent l'annonce dans l'ancien salon avant qu'il ferme, puis le relais est vidé */
+  if (anc?.ok) { await new Promise(r => setTimeout(r, 900)); if (mdp && anc.vider) { await anc.vider(); await new Promise(r => setTimeout(r, 400)); } } Synchro.maj();
+}
+
 const Synchro = {
   salon: null, base: null, moi: null, sur: () => {},
   async demarrer() {
@@ -245,14 +267,16 @@ const Synchro = {
   },
   /* Ouvre ou ferme le salon selon la table courante */
   maj() {
-    const c = Store.s.camp, t = Store.s.tables[c], veut = t?.sync ? c : "";
+    const c = Store.s.camp, t = Store.s.tables[c], ve = t?.sync ? c : "", veut = ve && ve + "|" + (t.mdp || "");
     if (this.cur === veut && (this.salon || !veut)) return this.sur();
-    if (this.salon) { Store.pousse.delete(this.salon); this.salon.fermer(); this.salon = null; }
+    if (this.salon) { Store.pousse.delete(this.salon); this.salon.fermer(); this.salon = null; } this.porte?.fermer(); this.porte = null; Store.dec = 0;
     this.cur = veut;
     if (veut) {
-      if (this.base) this.salon = new SalonBase(this.base, "tables/" + veut + "/docs", false, d => d.c === veut, () => this.sur());
+      if (this.base) this.salon = new SalonBase(this.base, "tables/" + ve + "/docs", false, d => d.c === ve, () => this.sur());
       else if (globalThis.JDR_CLAUDE || globalThis.claude?.use) { this.cur = null; return this.sur(); }
-      else this.salon = new SalonCode(veut, () => this.sur(), globalThis.JDR_RELAIS);
+      else { this.salon = new SalonCode(ve, () => this.sur(), globalThis.JDR_RELAIS, t.mdp || "");
+        /* Le MJ garde l'entrée : qui arrive avec le code seul apprend qu'il faut un mot de passe */
+        if (t.mdp && t.role === "mj") this.porte = new SalonCode(ve, () => {}, globalThis.JDR_RELAIS, "", true); }
       Store.pousse.add(this.salon);
     }
     this.sur();
@@ -261,6 +285,7 @@ const Synchro = {
     if (Store.s.tables[Store.s.camp]?.demo) return ["local", "Mode démo"];
     if (!Store.s.tables[Store.s.camp]?.sync) return ["local", "Sur cet appareil"];
     if (this.sansBase) return ["err", "Synchro indisponible ici : connecte-toi à Claude."];
+    if (verrou()) return ["err", "Mot de passe demandé"];
     if (this.salon?.erreur) return ["err", this.salon.erreur];
     return this.salon?.ok ? ["ok", "Table en ligne"] : ["att", "Connexion…"];
   }

@@ -27,9 +27,9 @@ const LETTRE = Object.fromEntries(Object.entries(CLASSES).filter(([, c]) => c.l)
 
 const zero = () => ({ for: 0, dex: 0, con: 0, int: 0, sag: 0, cha: 0 });
 const DEF = {
-  pj: { nom: "", joueur: "", race: "Humain", raceP: "", rx: null, cl: "Guerrier", sous: false, sc: null, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, cs: { c: "", d: 0, s: 0, k: 0 } },
+  pj: { nom: "", joueur: "", race: "Humain", raceP: "", rx: null, cl: "Guerrier", sous: false, sc: null, niv: 1, hist: "", align: "", px: 0, base: { for: 10, dex: 10, con: 10, int: 10, sag: 10, cha: 10 }, aut: zero(), sv: {}, comp: {}, arm: "Aucune", bcl: false, cab: 0, vit: 0, pva: true, pvm: 10, pv: 10, pvt: 0, dvu: 0, mort: { s: 0, e: 0 }, et: [], ep: 0, conc: "", cdd: 0, insp: false, emp: {}, empx: {}, res: {}, caps: [], sorts: [], psorts: [], inv: [], arms: [], or: { pp: 0, po: 0, pe: 0, pa: 0, pc: 0 }, notes: "", langues: "", tr: { a: 0, b: 0, r: 0, m: 0 }, ini: 0, iniC: "", fin: "", dev: "", vis: {}, main: "", pret: false, furt: false, pos: [], cs: { c: "", d: 0, s: 0, k: 0 } },
   fight: { on: false, prep: false, cid: "", rd: 1, cur: "", l: [], log: [] }, combat: { on: false, cid: "", rd: 1, cur: "", l: [] },
-  jets: { l: [], f: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "", sty: "" },
+  jets: { l: [], f: [] }, table: { nom: "", jour: 1, h: 8, met: "", sync: false, mj: "", mjk: "", sty: "", vr: 0, ve: "" },
   ech: { de: "", a: "", txt: "", don: [], dor: {}, dem: [], dmo: {}, st: "att", cree: 0 },
   bilan: { cree: 0, jour: 1, rd: 1, iss: 0, dif: 1, mvp: "", note: "", px: 0, pj: [], mo: [], fil: [] },
   objet: { o: {}, cree: 0 },
@@ -85,6 +85,7 @@ function effets(p) {
   return e;
 }
 /* Attaques : armes de la fiche, puis armes sur mesure équipées */
+const armePr = p => { const l = armes(p); return l.find(a => a.n === p.main) || l[0]; };
 const armes = p => [...p.arms, ...p.inv.filter(x => x.am && typeof x.am === "object" && actif(x)).map(x => ({ ...x.am, n: x.n, b: "", inv: String(x.id) }))];
 /* Race ajoutée depuis un lien : bonus, vitesse et traits rangés dans la fiche */
 const raceDe = p => { const x = p.race === "Autre" && p.rx; if (!x || typeof x !== "object") return RACES[p.race] || RACES.Autre; return { b: Object.fromEntries(CARS.map(([c]) => [c, Math.max(-5, Math.min(5, +x.b?.[c] || 0))])), v: cl01(x.v || 9, 0, 60), t: (Array.isArray(x.t) ? x.t : []).map(String) }; };
@@ -128,7 +129,7 @@ function capacites(p, k = calc(p)) {
   for (const c of p.caps) o.push({ t: c.t || "P", n: c.n, tx: c.tx || "", res: +c.max > 0 ? String(c.id) : "", id: c.id });
   return o;
 }
-const SORT = (p, n) => SORTS[n] || p.psorts.map(s => ({ n: s.n, niv: cl01(s.niv, 0, 9), ec: ECOLES[s.ec] ? s.ec : "", src: lienAide(s.src), cl: "", t: s.tps || "A", po: s.po || "", co: String(s.co || "").replace(/[^VSM]/g, ""), du: s.du || "", us: s.us || "u", jet: s.jet || "", dg: s.dg || "", up: s.up || "", tx: s.tx || "", c: !!s.c, r: !!s.r, m: false, perso: 1, ad: s.ad })).find(s => s.n === n);
+const SORT = (p, n) => SORTS[n] || p.psorts.filter(s => s.n === n).map(horsSrd).map(s => ({ n: s.n, niv: cl01(s.niv, 0, 9), ec: ECOLES[s.ec] ? s.ec : "", src: lienAide(s.src), cl: "", t: s.tps || "A", po: s.po || "", co: String(s.co || "").replace(/[^VSM]/g, ""), du: s.du || "", us: s.us || "u", jet: s.jet || "", dg: s.dg || "", up: s.up || "", tx: s.ad ? "Résumé à ajouter : ouvre la carte et colle son lien AideDD." : s.tx || "", c: !!s.c, r: !!s.r, m: !!s.m, perso: 1, ad: s.ad, hs: s.hs }))[0];
 const utilisable = (p, k, e) => { const s = SORT(p, e.n); return s && (s.niv === 0 || !k.cl.prep || e.p); };
 function sortDes(s, niv, p, k) {
   if (!s.dg) return ""; let b = s.dg.replace(/\bM\b/, k.inc ? k.m[k.inc] : 0).replace("+-", "-");
@@ -243,7 +244,7 @@ function setFight(f) { if (D(FI())) M(FI(), f); else Store.creer("fight", { ...s
 const setCb = (id, g) => setFight({ l: fight().l.map(x => x.id === id ? { ...x, ...g } : x) });
 function publier() {
   if (!estMJ()) return; const f = fight();
-  const o = { on: f.on, cid: f.cid, rd: f.rd, cur: f.l.find(x => x.id === f.cur)?.h ? "" : f.cur, l: f.on ? tri(f).filter(x => !x.h).map(x => ({ id: x.id, n: x.n, k: x.k, pj: x.pj || "", ini: iniDe(x, f), e: x.pj ? -1 : santeDe(x.pv, x.max), tu: x.tu || "", st: x.pj ? [] : x.st || [], ...(x.pj ? {} : art(monstre(x.mo) || { n: x.mo || "" })) })) : [] };
+  const o = { on: f.on, cid: f.cid, rd: f.rd, cur: f.l.find(x => x.id === f.cur)?.h ? "" : f.cur, l: f.on ? tri(f).filter(x => !x.h).map(x => ({ id: x.id, n: x.n, k: x.k, pj: x.pj || "", ini: iniDe(x, f), e: x.pj ? -1 : santeDe(x.pv, x.max), tu: x.tu || "", st: x.pj ? [] : x.st || [], ...(x.pj ? {} : { ...(x.po ? { po: x.po } : {}), tc: tailleMo(monstre(x.mo)) }), ...(x.pj ? {} : art(monstre(x.mo) || { n: x.mo || "" })) })) : [] };
   const a = D(CO()); if (!a) { if (f.on) Store.creer("combat", o, CO()); return; }
   const g = {}; for (const k in o) if (JSON.stringify(a[k]) !== JSON.stringify(o[k])) g[k] = o[k]; if (Object.keys(g).length) M(CO(), g);
 }

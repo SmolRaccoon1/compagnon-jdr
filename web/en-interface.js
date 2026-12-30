@@ -1,5 +1,215 @@
 /* English interface: French|English pairs, then sentence patterns */
-const EN_UI = `Sous-classe|Subclass
+const EN_UI = `Sort|Spell
+Défaire|Undo
+Plateau|Board
+Herbe|Grass
+Terre|Dirt
+Sable|Sand
+Dalles|Flagstones
+Plancher|Wooden floor
+Mur|Wall
+Eau|Water
+Glace|Ice
+Boue|Mud
+Cailloux|Rubble
+Trou|Pit
+Lave|Lava
+Feu|Fire
+Ronces|Brambles
+Arbre|Tree
+Sapin|Fir
+Buisson|Bush
+Caisse|Crate
+Porte|Door
+Coffre|Chest
+Colonne|Pillar
+Feu de camp|Campfire
+Forêt|Forest
+Plaine|Plains
+Donjon|Dungeon
+Grotte|Cave
+Taverne|Tavern
+Désert|Desert
+Marais|Swamp
+Volcan|Volcano
+Dessiner|Draw
+Mesurer|Measure
+Projeter|Project
+Voir tout|Fit all
+Approcher|Zoom in
+Gomme|Eraser
+Décors|Scenes
+Quitter|Exit
+Réduire|Exit full screen
+Plein écran|Full screen
+Pions|Tokens
+Résumé des persos|Character summary
+Tourner vers les côtés|Turn toward the sides
+Quadrillage|Grid
+Taille d'une case|Square size
+Cases plus petites|Smaller squares
+Cases plus grandes|Bigger squares
+Ajuster|Fit
+Pose une figurine et règle la taille jusqu'à ce que son socle remplisse une case.|Put a miniature down and adjust the size until its base fills a square.
+Seul le MJ déplace les ennemis.|Only the GM moves enemies.
+Le plein écran est bloqué ici.|Full screen is blocked here.
+États visibles sur le plateau|Conditions shown on the board
+Se tient prêt|Ready
+Furtif|Stealthy
+Concentré|Concentrating
+Voir la fiche|See the sheet
+Décors et réglages|Scenes and settings
+Décor tout fait|Ready-made scene
+Tiré au hasard, à retoucher ensuite. Il remplace le terrain actuel, « Défaire » le fait revenir.|Random, to touch up afterwards. It replaces the current terrain, "Undo" brings it back.
+Sol de base|Base ground
+Taille du terrain|Board size
+Largeur|Width
+Hauteur|Height
+En cases de 1,5 m.|In 5 ft squares.
+Les joueurs peuvent dessiner|Players can draw
+Tout effacer|Clear all
+Projeter le plateau|Project the board
+Écran de la table ou rétroprojecteur, sans personnage|Table screen or projector, without a character
+Une seule sauvegarde pour tous : l'appareil du MJ fait foi, les autres se mettent à jour dessus.|One save for everyone: the GM's device is the reference, the others follow it.
+Protégée par un mot de passe|Protected by a password
+Ajouter un mot de passe|Add a password
+À donner avec le code :|To give with the code:
+Le code seul ne suffira plus pour entrer. Les fiches restent en place.|The code alone won't be enough to get in. The sheets stay in place.
+Changer ou retirer|Change or remove
+Mettre un mot de passe|Set a password
+Table protégée par un mot de passe.|Table protected by a password.
+Quiconque a le code peut modifier les fiches.|Anyone with the code can edit the sheets.
+Changer le mot de passe|Change the password
+Mot de passe de la table|Table password
+Mot de passe|Password
+Choisis-en un pour cette table seulement, pas un de tes mots de passe personnels : les joueurs le verront.|Pick one for this table only, not one of your personal passwords: the players will see it.
+Mise en place…|Setting up…
+Tous les joueurs doivent avoir la dernière version de l'appli.|All players need the latest version of the app.
+Rien n'est perdu : chacun retape juste le mot de passe, une fois.|Nothing is lost: everyone just types the password once.
+Pour exclure quelqu'un, change le mot de passe.|To exclude someone, change the password.
+Retirer le mot de passe|Remove the password
+Table protégée|Protected table
+Le MJ a mis un mot de passe sur cette table. Demande-le-lui : ta fiche est intacte.|The GM set a password on this table. Ask for it: your sheet is intact.
+Ce n'est pas le bon mot de passe.|That's not the right password.
+Entrer|Enter
+Quatre caractères au moins.|At least four characters.
+Mot de passe en place.|Password set.
+Mot de passe retiré.|Password removed.
+Te voilà à la table.|You're at the table.
+Mot de passe demandé|Password required
+Ta fiche est gardée par la table|Your sheet is kept by the table
+L'appareil du MJ garde la sauvegarde commune. Sur un nouvel appareil, entre le code de la table et choisis ton personnage.|The GM's device keeps the shared save. On a new device, enter the table code and pick your character.
+Exporter mon personnage|Export my character
+Autres options|Other options
+Les autres entrent ce code sur leur appareil. Les échanges sont chiffrés avec le code et passent par des relais publics gratuits.|The others enter this code on their device. Traffic is encrypted with the code and goes through free public relays.
+Arsenal|Arsenal
+Aide|Help
+Sur cet écran|On this screen
+Les autres écrans|The other screens
+Ton personnage : caractéristiques, pouvoirs, repos et notes.|Your character: abilities, features, rests and notes.
+Tes armes et tes sorts en cartes.|Your weapons and spells as cards.
+Ton tour de jeu et le plateau de combat.|Your turn and the battle board.
+Ta bourse, tes potions et ton équipement.|Your purse, potions and gear.
+Tes alliés, les échanges, les infos et le journal.|Your allies, trades, info and the log.
+Les créatures et la préparation des rencontres.|Creatures and encounter building.
+Le combat et le plateau.|Combat and the board.
+Quêtes, PNJ, lieux et notes.|Quests, NPCs, places and notes.
+Lancer un test|Roll a check
+Touche une caractéristique, une sauvegarde ou une compétence.|Tap an ability, a saving throw or a skill.
+Perdre ou gagner des PV|Lose or gain HP
+Boutons −5 PV à +5 PV, ou « Dégâts, soins » pour un nombre précis.|−5 HP to +5 HP buttons, or "Damage, healing" for an exact number.
+Changer de niveau, de race, de classe|Change level, race or class
+Bouton Modifier.|Edit button.
+Se reposer|Rest
+Onglet Repos.|Rest tab.
+Cacher des choses aux autres|Hide things from others
+Bouton Visibilité.|Visibility button.
+Attaquer avec une arme|Attack with a weapon
+Touche le chiffre jaune pour le jet, le rouge pour les dégâts.|Tap the yellow number to roll to hit, the red one for damage.
+Touche sa carte, puis « Lancer ».|Tap its card, then "Cast".
+Lire une carte|Read a card
+En haut, le niveau du sort. En bas, les dés et le jet demandé. Le « + » annonce une suite.|Top: the spell level. Bottom: the dice and the save or attack. The "+" means there's more to read.
+Choisir l'arme en main|Choose the weapon in hand
+Touche le nom de l'arme, puis « En main ». Elle s'affiche à côté de toi en combat.|Tap the weapon's name, then "Hold". It shows next to you in combat.
+Rendre un emplacement|Restore a slot
+Touche un cristal éteint.|Tap a dark crystal.
+Jouer ton tour|Play your turn
+Choisis Action, Bonus ou Réaction, puis une carte.|Pick Action, Bonus or Reaction, then a card.
+Finir|Finish
+Bouton jaune « Fin de mon tour ».|Yellow "End my turn" button.
+Voir le terrain|See the battlefield
+Bouton Plateau : déplace ton pion au doigt.|Board button: drag your token.
+Savoir ce qui s'est passé|See what happened
+Fil du combat, sous les cartes.|Combat log, below the cards.
+Payer ou recevoir de l'argent|Pay or receive money
+Touche une pièce.|Tap a coin.
+Boire une potion|Drink a potion
+Bouton Boire, sur sa carte.|Drink button, on its card.
+Donner un objet|Give an item
+Bouton Échanger, ou ouvre sa carte.|Trade button, or open its card.
+Ajouter un bonus à un objet|Add a bonus to an item
+Ouvre sa carte, rubrique Bonus.|Open its card, Bonus section.
+Trouver tes armes|Find your weapons
+Elles sont dans Arsenal, avec tes sorts.|They are in Arsenal, with your spells.
+Voir la fiche d'un allié|See an ally's sheet
+Touche son nom.|Tap their name.
+Soigner ou blesser quelqu'un|Heal or hurt someone
+« Dégâts, soins » sous son nom.|"Damage, healing" under their name.
+Donner ou demander un objet|Give or ask for an item
+Onglet Échanges.|Trades tab.
+Relire ce que le MJ a révélé|Re-read what the GM revealed
+Onglet Infos.|Info tab.
+Inviter quelqu'un|Invite someone
+Bouton Code, en haut.|Code button, at the top.
+Blesser ou soigner un joueur|Hurt or heal a player
+Repos, PX, jet pour tous|Rest, XP, roll for everyone
+Bouton « Pour tout le groupe ».|"For the whole party" button.
+Inviter, mettre un mot de passe|Invite, set a password
+Préparer une rencontre|Build an encounter
+Bouton « + Rencontre » sur les cartes, puis « Envoyer au combat ».|"+ Encounter" button on the cards, then "Send to combat".
+Créer une créature|Create a creature
+Bouton Créer.|Create button.
+Lancer un combat|Start a fight
+Ajoute le groupe et des créatures, puis « Commencer le combat ».|Add the party and creatures, then "Start combat".
+Agir sur quelqu'un|Act on someone
+Touche son pion.|Tap their token.
+Passer au suivant|Go to the next one
+Bouton jaune « Tour suivant ».|Yellow "Next turn" button.
+Dessiner le terrain|Draw the battlefield
+Bouton Plateau, puis Dessiner.|Board button, then Draw.
+Projeter sur la table|Project onto the table
+Bouton Plateau, puis Projeter.|Board button, then Project.
+Noter une quête, un lieu, un PNJ|Write down a quest, a place, an NPC
+Boutons verts.|Green buttons.
+Révéler aux joueurs|Reveal to the players
+Ouvre la fiche, puis « Visible par les joueurs ».|Open it, then "Visible to players".
+Faire avancer le temps|Move time forward
+Chaque tuile ouvre un outil.|Each tile opens a tool.
+Repos|Rest
+Armes|Weapons
+En main|In hand
+Prendre en main|Hold
+En main : elle s'affiche à côté de toi en combat.|In hand: it shows next to you in combat.
+en main.|in hand.
+pour toucher|to hit
+Choisir le logo|Choose the icon
+Rangée dans le sac|Stored in the bag
+Rangées dans Arsenal, avec tes sorts|Stored in Arsenal, with your spells
+Un objet ou un don te donne un sort ?|An item or a feat gives you a spell?
+Pour tout le groupe|For the whole party
+PV, sorts et capacités reviennent|HP, spells and features come back
+À partager ou pour chacun|Shared or for each
+Le même jet pour tous|The same roll for everyone
+Le même rendu pour toutes les photos|The same look for every photo
+Résumé maison d'un sort hors SRD.|Home-made summary of a non-SRD spell.
+Lire sa page AideDD|Read its AideDD page
+Résumé à ajouter : ouvre la carte et colle son lien AideDD.|Summary to add: open the card and paste its AideDD link.
+−1 PV|−1 HP
++1 PV|+1 HP
+Tranchant|Slashing
+Perforant|Piercing
+Contondant|Bludgeoning
+Sous-classe|Subclass
 Sous-classes|Subclasses
 Nouvelle sous-classe|New subclass
 Ses capacités arrivent toutes seules avec les niveaux.|Its features come by themselves as you level up.
@@ -1482,6 +1692,9 @@ const EN_ENS = { "Le Cerf": "Stag", "La Chope": "Tankard", "Le Dragon": "Dragon"
 const EN_DIFF = { "mortelle": "Deadly", "difficile": "Hard", "moyenne": "Medium", "facile": "Easy", "négligeable": "Trivial" };
 const s_ = (n, a) => n + " " + a + (+n > 1 ? "s" : "");
 const EN_REGLES = [
+  [/^Dégâts de (.+)$/, n => T(n) + " damage"],
+  [/^Pinceau de (.+) case$/, "Brush, $1 square"],
+  [/^(\d+) armes$/, "$1 weapons"], [/^Sorts : DD (\d+), attaque ([+−]\d+)$/, "Spells: DC $1, attack $2"], [/^Attaque ([+−]\d+)$/, "Attack $1"],
   [/^Elle se choisit au niveau (\d+)\.$/, "You choose it at level $1."],
   [/^Il y a (\d+) (min|h|j)$/, (n, u) => n + (u === "j" ? (n === "1" ? " day ago" : " days ago") : " " + u + " ago")], [/^(\d+) personnages$/, n => n + (n === "1" ? " character" : " characters")], [/^GitHub a répondu par une erreur \((\d+)\)\.$/, "GitHub returned an error ($1)."], [/^(.+) (Ko|Mo) gagnés\.$/, (n, u) => n.replace(",", ".") + " " + (u === "Ko" ? "KB" : "MB") + " saved."], [/^Image enregistrée : (.+) (Ko|Mo)\.$/, (n, u) => "Image saved: " + n.replace(",", ".") + " " + (u === "Ko" ? "KB" : "MB") + "."], [/^(\d+) PV, CA (\d+)\. (\d+) sorts, (\d+) armes, (\d+) objets\.$/, "$1 HP, AC $2. $3 spells, $4 weapons, $5 items."], [/^(\d+) fiches remises\.$/, "$1 sheets put back."], [/^(.+) importé\.$/, "$1 imported."], [/^(.+) remplacé\.$/, "$1 replaced."],
   [/^Tu joues (.+)$/, a => "You act " + trc(a, 1)], [/^Emplacements de sorts restants : (\d+)$/, "Spell slots left: $1"], [/^Niv\. (\d)$/, "Lvl $1"], [/^(.+) préparé$/, a => trc(a, 1) + " prepared"], [/^(\d+) attaques par action Attaquer$/, "$1 attacks per Attack action"], [/^(.+), (\p{Ll}+) (\d+)\. Perc\. (\d+)$/u, (r, c, n, p) => trc(r, 1) + ", " + trc(c, 1) + " " + n + ". Perc. " + p], [/^(.+), (\p{Ll}+) (\d+)\. (?:DD de sorts (\d+)\.)?$/u, (r, c, n, d) => trc(r, 1) + ", " + trc(c, 1) + " " + n + "." + (d ? " Spell DC " + d + "." : "")], [/^Rencontre (facile|moyenne|difficile|mortelle|négligeable)$/, d => (EN_DIFF[d] || trc(d, 1)) + " encounter"],

@@ -110,3 +110,12 @@ Une pastille bleue signale ce qui a été renommé ou réécrit pour droits d'au
 Dessins de https://game-icons.net, par Lorc, Delapouite, Skoll, Cathelineau, Caro Asercion, Carl Olsen, DarkZaitzev, Sparker et Faithtoken, tracés arrondis, licence CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Polices Jersey 15 et Fira Sans, licence OFL (textes dans `web/fonts`). Gradle Wrapper, licence Apache 2.0.
 
 AideDD est un site indépendant : l'appli lit ses fichiers et renvoie vers ses pages, sans copier ses textes.
+
+
+## Nouveautés du 31 décembre 2026
+
+- **Arsenal** : armes et sorts en cartes, un dessin par sort, dés et jet dans les coins, logo d'arme au choix.
+- **Plateau** (bouton dans Jouer ou Combat) : terrain dessiné au doigt et animé, pions déplaçables, états et santé, mesure en cases.
+- **Projeter** : plein écran pour un rétroprojecteur, avec ou sans pions, résumé sur les bords, taille de case réglable pour des figurines.
+- **Mot de passe de table** : Groupe > Code. Il s'ajoute en cours de partie ; chaque joueur le tape une fois.
+- **Une seule sauvegarde** : l'appareil du MJ fait foi, et son heure sert de référence à la table.

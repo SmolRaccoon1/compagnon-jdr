@@ -27,7 +27,7 @@ function vSimple(p) {
     ${p.langues ? boite("Langues et maîtrises", `<p class="dsc" data-nt="1">${esc(p.langues)}</p>`) : ""}
     ${boite("Notes", `<textarea id="notes_s" data-f="${i}/notes" aria-label="Notes du personnage" placeholder="Historique, objectifs, liens…">${esc(p.notes)}</textarea>`)}
   </div></div>
-  <div class="rg fs-p">${btn(ic("plus") + "Lien AideDD", "ouvrir|lien|" + i, "v")}${btn(ic("plus") + X("Sort", "Spell"), "ouvrir|ajsorts|" + i)}${btn(ic("plus") + "Objet", "ouvrir|objet|" + i)}${btn(ic("ed") + "Modifier", "ouvrir|perso|" + i)}${btn("Repos court", "ouvrir|repos|" + i)}${btn("Repos long", "reposlong|" + i)}</div></div>`;
+  <div class="rg fs-p">${btn(pic("TreasureMap") + "Plateau", "plan", "a")}${btn(ic("plus") + "Lien AideDD", "ouvrir|lien|" + i, "v")}${btn(ic("plus") + X("Sort", "Spell"), "ouvrir|ajsorts|" + i)}${btn(ic("plus") + "Objet", "ouvrir|objet|" + i)}${btn(ic("ed") + "Modifier", "ouvrir|perso|" + i)}${btn("Repos court", "ouvrir|repos|" + i)}${btn("Repos long", "reposlong|" + i)}</div></div>`;
 }
 const titreTrait = t => { const m = String(t).match(/^([^.:]{2,48})[.:]\s/); return m ? m[1] : String(t).length > 46 ? String(t).slice(0, 44) + "…" : String(t); };
 

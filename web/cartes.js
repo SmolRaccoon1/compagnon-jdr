@@ -14,11 +14,13 @@ const TYD = /(feu|froid|foudre|tonnerre|acide|poison|nécrotiques|radiants|psych
 const artSort = s => { const m = TYD.exec(s.dg || ""); return m ? m[1] : s.us === "s" ? "soins" : s.us === "m" ? "m" : s.ec || "div"; };
 const OBR = Object.entries(P_OB).map(([k, v]) => [new RegExp("(^|[^a-zà-ÿœ])(" + k + ")", "i"), v]);
 const artObj = n => (OBR.find(([r]) => r.test(n)) || [0, "Knapsack"])[1];
-const artArme = a => P_AR[a.b] || P_AR[ARMES.find(x => a.n?.toLowerCase().startsWith(x.n.toLowerCase()))?.n] || (OBR.find(([r]) => r.test(a.n)) || [0, "Broadsword"])[1];
+const artArme = a => PICTOS[a.ic] ? a.ic : P_AR[a.b] || P_AR[ARMES.find(x => a.n?.toLowerCase().startsWith(x.n.toLowerCase()))?.n] || (OBR.find(([r]) => r.test(a.n)) || [0, "Broadsword"])[1];
 const TEINTE = { A: "a", B: "b", R: "r", G: "g" };
 
 /* Carte : k cadre (a action, b bonus, r réaction, g gratuit, n neutre), pi ou im dessin, ac teinte du dessin, n nom, tx texte, g gemmes, d clic, f boutons */
-const carte = o => `<article class="ct k-${o.k || "n"} ${o.c || ""}"><${o.d ? `button data-do="${esc(o.d)}"` : "div"} class="cb"><span class="ar ${o.ac || ""}">${o.im || pic(o.pi)}</span><b class="nm ${o.n.length > 17 ? "lg" : ""}" ${o.nt ? 'data-nt="1"' : ""}>${esc(o.n)}</b><span class="tx">${o.tx || ""}</span></${o.d ? "button" : "div"}>${o.g || ""}${o.f ? `<div class="cf">${o.f}</div>` : ""}</article>`;
+const carte = o => `<article class="ct k-${o.k || "n"} ${o.c || ""}"><${o.d ? `button data-do="${esc(o.d)}"` : "div"} class="cb"><span class="ar ${o.ac || ""}">${o.im || pic(o.pi)}</span><b class="nm ${o.n.length > 17 ? "lg" : ""}" ${o.nt ? 'data-nt="1"' : ""}>${esc(o.n)}</b>${o.ma || ""}<span class="tx">${o.tx || ""}</span>${o.ty ? `<span class="tyl">${o.ty}</span>` : ""}</${o.d ? "button" : "div"}>${o.g || ""}${o.f ? `<div class="cf">${o.f}</div>` : ""}</article>`;
+/* Texte de carte : raccourci à la fin d'un mot, avec un « + » qui dit qu'il y a une suite */
+const abrege = (t, n = 92) => { t = T(String(t || "").trim()); if (t.length <= n) return `<span data-nt="1">${esc(t)}</span>`; const c = t.slice(0, n - 8).replace(/[\s,;:.]+\S*$/, ""); return `<span data-nt="1">${esc(c)}…</span> <i class="pls" title="${esc(X("Lire la suite", "Read more"))}">+</i>`; };
 const grille = l => `<div class="mn">${l.join("")}</div>`;
 
 /* Pion du plateau */
@@ -28,12 +30,30 @@ const pion = o => `<div class="pn ${o.c || ""}">${o.d ? `<button class="pf" data
 const st_ = (k, d) => UI.st[k] ?? d;
 const onglets = (k, cur, l) => `<div class="ong" role="group" aria-label="Rubriques">${l.map(([v, t, i, n]) => `<button aria-pressed="${cur === v}" data-do="st|${k}|${v}">${i ? pic(i) : ""}<span>${t}</span>${n ? `<i class="nb1">${n}</i>` : ""}</button>`).join("")}</div>`;
 
-/* ---------- Repères : où trouver quoi ---------- */
+/* ---------- Aide de chaque écran : ce qu'on peut y faire, et comment ---------- */
 const REPERES = {
-  joueur: { fiche: "Ton personnage : caractéristiques, attaques, pouvoirs et notes.", sorts: "Tes cristaux de magie et tes sorts en cartes. Touche une carte pour la lancer.", tour: "Le plateau. Choisis Action, Bonus ou Réaction, puis joue une carte.", sac: "Ta bourse, tes potions et ton équipement. Touche une carte pour la modifier.", groupe: "Tes alliés, les échanges, ce que vous savez et le journal." },
-  mj: { groupe: "Les fiches de tes joueurs, leurs PV et les échanges.", bete: "Les créatures. Le bouton + prépare une rencontre, puis envoie-la au combat.", tour: "Le plateau : ennemis en haut, héros en bas. Touche un pion pour agir dessus.", camp: "Quêtes, PNJ, lieux et notes. Tu choisis ce que les joueurs voient.", outils: "PNJ, trésors, noms, pièges : tout pour improviser." }
+  joueur: { fiche: "Ton personnage : caractéristiques, pouvoirs, repos et notes.", sorts: "Tes armes et tes sorts en cartes.", tour: "Ton tour de jeu et le plateau de combat.", sac: "Ta bourse, tes potions et ton équipement.", groupe: "Tes alliés, les échanges, les infos et le journal." },
+  mj: { groupe: "Les fiches de tes joueurs, leurs PV et les échanges.", bete: "Les créatures et la préparation des rencontres.", tour: "Le combat et le plateau.", camp: "Quêtes, PNJ, lieux et notes.", outils: "PNJ, trésors, noms, pièges : tout pour improviser." }
 };
-const bulle = k => { const c = Store.s.role + "." + k; return Store.s.opt.vus?.includes(c) ? "" : `<div class="bul"><p>${REPERES[Store.s.role][k]}</p>${btn("Compris", "compris|" + c, "s pl")}</div>`; };
+const AIDES = {
+  joueur: {
+    fiche: [["Lancer un test", "Touche une caractéristique, une sauvegarde ou une compétence."], ["Perdre ou gagner des PV", "Boutons −5 PV à +5 PV, ou « Dégâts, soins » pour un nombre précis."], ["Changer de niveau, de race, de classe", "Bouton Modifier."], ["Se reposer", "Onglet Repos."], ["Cacher des choses aux autres", "Bouton Visibilité."]],
+    sorts: [["Attaquer avec une arme", "Touche le chiffre jaune pour le jet, le rouge pour les dégâts."], ["Lancer un sort", "Touche sa carte, puis « Lancer »."], ["Lire une carte", "En haut, le niveau du sort. En bas, les dés et le jet demandé. Le « + » annonce une suite."], ["Choisir l'arme en main", "Touche le nom de l'arme, puis « En main ». Elle s'affiche à côté de toi en combat."], ["Rendre un emplacement", "Touche un cristal éteint."]],
+    tour: [["Jouer ton tour", "Choisis Action, Bonus ou Réaction, puis une carte."], ["Finir", "Bouton jaune « Fin de mon tour »."], ["Voir le terrain", "Bouton Plateau : déplace ton pion au doigt."], ["Savoir ce qui s'est passé", "Fil du combat, sous les cartes."]],
+    sac: [["Payer ou recevoir de l'argent", "Touche une pièce."], ["Boire une potion", "Bouton Boire, sur sa carte."], ["Donner un objet", "Bouton Échanger, ou ouvre sa carte."], ["Ajouter un bonus à un objet", "Ouvre sa carte, rubrique Bonus."], ["Trouver tes armes", "Elles sont dans Arsenal, avec tes sorts."]],
+    groupe: [["Voir la fiche d'un allié", "Touche son nom."], ["Soigner ou blesser quelqu'un", "« Dégâts, soins » sous son nom."], ["Donner ou demander un objet", "Onglet Échanges."], ["Relire ce que le MJ a révélé", "Onglet Infos."], ["Inviter quelqu'un", "Bouton Code, en haut."]]
+  },
+  mj: {
+    groupe: [["Blesser ou soigner un joueur", "« Dégâts, soins » sous son nom."], ["Repos, PX, jet pour tous", "Bouton « Pour tout le groupe »."], ["Inviter, mettre un mot de passe", "Bouton Code, en haut."]],
+    bete: [["Préparer une rencontre", "Bouton « + Rencontre » sur les cartes, puis « Envoyer au combat »."], ["Créer une créature", "Bouton Créer."]],
+    tour: [["Lancer un combat", "Ajoute le groupe et des créatures, puis « Commencer le combat »."], ["Agir sur quelqu'un", "Touche son pion."], ["Passer au suivant", "Bouton jaune « Tour suivant »."], ["Dessiner le terrain", "Bouton Plateau, puis Dessiner."], ["Projeter sur la table", "Bouton Plateau, puis Projeter."]],
+    camp: [["Noter une quête, un lieu, un PNJ", "Boutons verts."], ["Révéler aux joueurs", "Ouvre la fiche, puis « Visible par les joueurs »."], ["Faire avancer le temps", "+1 h, +8 h."]],
+    outils: [["Improviser", "Chaque tuile ouvre un outil."]]
+  }
+};
+
+/* Grande annonce qui traverse l'écran */
+function annonce(t, c = "") { if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; $("#ann")?.remove(); const e = document.createElement("div"); e.id = "ann"; e.className = c; e.setAttribute("aria-hidden", "true"); e.innerHTML = `<b>${esc(T(t))}</b>`; document.body.append(e); setTimeout(() => e.remove(), 1700); }
 
 /* ---------- Table animée : volutes lentes sur un tout petit canevas agrandi ---------- */
 const Fond = (() => {
